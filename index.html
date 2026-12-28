@@ -51,8 +51,8 @@
     .view.active { display: block; animation: viewEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
-    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active { transform: scale(0.97); }
+    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
+    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active { transform: scale(0.97); }
     .fab:active { transform: translateY(-13px) scale(0.93) rotate(15deg); }
 
     .update-banner { display: none; background: #1e293b; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; }
@@ -69,8 +69,7 @@
     .backup-badge { font-size: 10px; background: rgba(255, 255, 255, 0.18); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
     .top-actions { display: flex; gap: 8px; align-items: center; }
     .top-btn { background: none; border: none; color: #fff; display: flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; }
-    .currency-select { background: rgba(255, 255, 255, 0.18); color: #fff; border: none; border-radius: 8px; padding: 4px 8px; font-weight: 700; font-size: 12px; }
-    .currency-select option { color: #111; }
+    .currency-pill { background: rgba(255, 255, 255, 0.18); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
     .sub-tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 6px; gap: 2px; }
     .sub-tabs::-webkit-scrollbar { display: none; }
@@ -193,12 +192,16 @@
     .chip-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
     .field-card { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .field-card label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
-    .field-card input, .field-card select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; font-weight: 700; }
-    .wallet-bal-hint { font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 6px; }
+    .field-card label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; font-weight: 700; }
+    .field-card input { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 15px; font-weight: 700; }
+    .wallet-bal-hint { font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 8px; }
     body.dark .wallet-bal-hint { color: #4ade80; }
 
-    /* Segmented Pills inside Dialog (replaces native Android radio picker) */
+    .pick-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pick-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .pick-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .pick-btn.to.active { background: #0284c7; border-color: #0284c7; }
+
     .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .seg-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; text-align: center; }
     .seg-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
@@ -245,12 +248,7 @@
         <span class="backup-badge" id="backupBadge">محلي</span>
       </div>
       <div class="top-actions">
-        <select class="currency-select" id="currencySelect" onchange="updateCurrency()">
-          <option value="ج.م">ج.م</option>
-          <option value="EGP">EGP</option>
-          <option value="SAR">ريال</option>
-          <option value="USD">USD</option>
-        </select>
+        <button class="currency-pill" id="currencyPill" onclick="openCurrencyDialog()">ج.م ▾</button>
         <button class="top-btn" onclick="exportBackup()" title="نسخة احتياطية">
           <svg class="svg-ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         </button>
@@ -492,9 +490,9 @@
           <button class="calc-btn eq" onclick="calcEval()">=</button>
         </div>
       </div>
-      <div class="field-card" id="mCatCard"><label>القسم</label><select id="mCategory" onchange="syncChipActive()"></select></div>
-      <div class="field-card"><label id="mWalletLabel">المحفظة</label><select id="mWallet" onchange="updateWalletHint()"></select><div class="wallet-bal-hint" id="walletBalHint"></div></div>
-      <div class="field-card" id="mToWalletCard" style="display:none;"><label>إلى محفظة</label><select id="mToWallet"></select></div>
+      <div class="field-card" id="mCatCard"><label>القسم</label><div class="pick-row" id="mCategoryPills"></div></div>
+      <div class="field-card"><label id="mWalletLabel">المحفظة</label><div class="pick-row" id="mWalletPills"></div><div class="wallet-bal-hint" id="walletBalHint"></div></div>
+      <div class="field-card" id="mToWalletCard" style="display:none;"><label>إلى محفظة</label><div class="pick-row" id="mToWalletPills"></div></div>
       <div class="field-card"><label>ملاحظة / اسم الشخص</label><input type="text" id="mNote" placeholder="تفاصيل إضافية..." /></div>
       <div class="two-col">
         <div class="field-card" style="margin:0;"><label>التاريخ</label><input type="date" id="mDate" /></div>
@@ -518,7 +516,7 @@
   </div>
 
   <script>
-    const KEY = 'money_master_v8';
+    const KEY = 'money_master_v10';
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
       transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
@@ -566,10 +564,13 @@
       templates: [], commitments: [], transactions: []
     };
 
-    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v7')) || defaultData;
+    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v8')) || defaultData;
     if (!Array.isArray(db.commitments)) db.commitments = [];
 
     let modalType = 'expense', editingTxId = null, commitFilter = 'all', waitingSW = null;
+    let selectedCategory = db.categories[0] || 'أخرى';
+    let selectedWallet = db.wallets[0]?.id || 'cash';
+    let selectedToWallet = db.wallets[1]?.id || db.wallets[0]?.id || 'instapay';
 
     function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
     function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -588,41 +589,51 @@
 
       const state = {};
       document.getElementById('dialogFields').innerHTML = fields.map(f => {
-        if (f.type === 'segmented') {
-          state[f.id] = f.value ?? f.options[0]?.value;
-          return `<div class="field-card"><label>${f.label}</label><div class="seg-grid" id="seg_${f.id}">${f.options.map(o => `<button type="button" class="seg-btn ${o.value === state[f.id] ? 'active' : ''}" data-val="${o.value}" onclick="pickSeg('${f.id}','${o.value}',this)">${o.label}</button>`).join('')}</div></div>`;
-        }
-        if (f.type === 'select') {
-          return `<div class="field-card"><label>${f.label}</label><select id="df_${f.id}">${f.options.map(o => `<option value="${o.value}" ${o.value === f.value ? 'selected' : ''}>${o.label}</option>`).join('')}</select></div>`;
-        }
-        return `<div class="field-card"><label>${f.label}</label><input type="${f.type || 'text'}" id="df_${f.id}" value="${f.value ?? ''}" placeholder="${f.placeholder || ''}" ${f.type === 'number' ? 'step="0.01"' : ''} /></div>`;
+        state[f.id] = f.value ?? f.options?.[0]?.value;
+        return `<div class="field-card"><label>${f.label}</label><div class="seg-grid" id="seg_${f.id}">${f.options.map(o => `<button type="button" class="seg-btn ${o.value === state[f.id] ? 'active' : ''}" data-val="${o.value}" onclick="pickSeg('${f.id}','${o.value}',this)">${o.label}</button>`).join('')}</div></div>`;
       }).join('');
 
-      window.__dialogSegState = state;
+      // Support inputs alongside segmented fields if needed
+      const rawInputs = fields.filter(f => !f.options);
+      if (rawInputs.length) {
+        document.getElementById('dialogFields').innerHTML = fields.map(f => {
+          if (f.options) {
+            state[f.id] = f.value ?? f.options[0]?.value;
+            return `<div class="field-card"><label>${f.label}</label><div class="seg-grid" id="seg_${f.id}">${f.options.map(o => `<button type="button" class="seg-btn ${o.value === state[f.id] ? 'active' : ''}" data-val="${o.value}" onclick="pickSeg('${f.id}','${o.value}',this)">${o.label}</button>`).join('')}</div></div>`;
+          }
+          return `<div class="field-card"><label>${f.label}</label><input type="${f.type || 'text'}" id="df_${f.id}" value="${f.value ?? ''}" placeholder="${f.placeholder || ''}" ${f.type === 'number' ? 'step="0.01"' : ''} /></div>`;
+        }).join('');
+      }
 
+      window.__dialogSegState = state;
       const btn = document.getElementById('dialogConfirmBtn');
-      btn.textContent = confirmText;
-      btn.className = 'action-btn ' + confirmClass;
+      btn.textContent = confirmText; btn.className = 'action-btn ' + confirmClass;
       btn.onclick = () => {
         const values = { ...window.__dialogSegState };
-        fields.forEach(f => {
-          if (f.type !== 'segmented') values[f.id] = document.getElementById('df_' + f.id).value;
-        });
+        fields.forEach(f => { if (!f.options) values[f.id] = document.getElementById('df_' + f.id).value; });
         if (onConfirm(values) !== false) closeDialog();
       };
       document.getElementById('dialogOverlay').classList.add('open');
     }
 
-    function pickSeg(id, val, btn) {
-      window.__dialogSegState[id] = val;
-      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-    }
-
+    function pickSeg(id, val, btn) { window.__dialogSegState[id] = val; btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn)); }
     function closeDialog() { document.getElementById('dialogOverlay').classList.remove('open'); }
     function applyTheme() { document.body.classList.toggle('dark', db.theme === 'dark'); }
     function toggleTheme() { db.theme = db.theme === 'dark' ? 'light' : 'dark'; saveDB(); applyTheme(); }
-    function updateCurrency() { db.currency = document.getElementById('currencySelect').value; saveDB(); render(); }
     function toggleFilter() { db.filterMonthOnly = !db.filterMonthOnly; saveDB(); render(); }
+
+    function openCurrencyDialog() {
+      openDialog({
+        title: 'اختيار العملة',
+        fields: [{ id: 'cur', label: 'العملة', value: db.currency || 'ج.م', options: [
+          { value: 'ج.م', label: 'الجنيه المصري (ج.م)' },
+          { value: 'EGP', label: 'EGP' },
+          { value: 'SAR', label: 'ريال (SAR)' },
+          { value: 'USD', label: 'USD' }
+        ]}],
+        onConfirm: ({ cur }) => { db.currency = cur; saveDB(); render(); showToast('تم تغيير العملة'); }
+      });
+    }
 
     function switchTab(tab) {
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
@@ -635,35 +646,24 @@
     function switchSubTab(sub) {
       document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + sub).classList.add('active');
-      render();
+      document.getElementById('view-' + sub).classList.add('active'); render();
     }
 
-    function setCommitFilter(cf) {
-      commitFilter = cf;
-      document.querySelectorAll('#commitFilterChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.cf === cf));
-      renderCommitments();
-    }
+    function setCommitFilter(cf) { commitFilter = cf; document.querySelectorAll('#commitFilterChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.cf === cf)); renderCommitments(); }
 
     function openAddCommitmentDialog() {
-      const walletOpts = [{ value: 'none', label: 'معزول عن الرصيد' }, ...db.wallets.map(w => ({ value: w.id, label: `خصم/إضافة: ${w.name}` }))];
+      const walletOpts = [{ value: 'none', label: 'معزول عن الرصيد' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
       openDialog({
         title: 'إضافة التزام جديد',
         fields: [
-          { id: 'kind', label: 'النوع', type: 'segmented', value: 'installment', options: [
-            { value: 'installment', label: 'قسط' },
-            { value: "gam'eya", label: 'جمعية' },
-            { value: 'debt_owed', label: 'دين عليك' },
-            { value: 'debt_due', label: 'دين ليك' }
-          ]},
+          { id: 'kind', label: 'النوع', value: 'installment', options: [{ value: 'installment', label: 'قسط' }, { value: "gam'eya", label: 'جمعية' }, { value: 'debt_owed', label: 'دين عليك' }, { value: 'debt_due', label: 'دين ليك' }] },
           { id: 'title', label: 'الاسم / الجهة / الشخص', placeholder: 'مثال: قسط موبايل أو جمعية' },
           { id: 'total', label: `الإجمالي (${db.currency})`, type: 'number', placeholder: '0.00' },
           { id: 'step', label: `قيمة الدفعة المقترحة (${db.currency})`, type: 'number', placeholder: 'اختياري' },
-          { id: 'walletId', label: 'الربط بالمحفظة عند السداد', type: 'select', value: db.wallets[0]?.id || 'none', options: walletOpts }
+          { id: 'walletId', label: 'الربط بالمحفظة عند السداد', value: db.wallets[0]?.id || 'none', options: walletOpts }
         ],
         onConfirm: ({ kind, title, total, step, walletId }) => {
-          const totalNum = parseFloat(total);
-          if (!title.trim() || !totalNum || totalNum <= 0) { showToast('أدخل الاسم والإجمالي الصحيح'); return false; }
+          const totalNum = parseFloat(total); if (!title.trim() || !totalNum || totalNum <= 0) { showToast('أدخل الاسم والإجمالي الصحيح'); return false; }
           const stepNum = parseFloat(step) || 0;
           db.commitments.unshift({ id: Date.now(), kind, title: title.trim(), total: totalNum, paid: 0, stepAmount: stepNum > 0 ? stepNum : totalNum, walletId: walletId || 'none', payments: [] });
           saveDB(); render(); showToast('تمت إضافة الالتزام');
@@ -672,30 +672,24 @@
     }
 
     function openPayCommitmentDialog(id, isFull = false) {
-      const c = db.commitments.find(x => x.id === id);
-      if (!c) return;
-      const remaining = Math.max(0, c.total - c.paid);
-      if (remaining <= 0) { showToast('الالتزام مكتمل بالفعل'); return; }
+      const c = db.commitments.find(x => x.id === id); if (!c) return;
+      const remaining = Math.max(0, c.total - c.paid); if (remaining <= 0) { showToast('الالتزام مكتمل بالفعل'); return; }
       const defaultAmt = isFull ? remaining : Math.min(remaining, c.stepAmount || remaining);
-      const walletOpts = [{ value: 'none', label: 'بدون تأثير على الرصيد (معزول)' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
-
+      const walletOpts = [{ value: 'none', label: 'بدون تأثير (معزول)' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
       openDialog({
         title: isFull ? `سداد كامل: ${c.title}` : `تسجيل دفعة: ${c.title}`,
         message: `المتبقي الحالي: ${fmt(remaining)} ${db.currency}`,
         fields: [
           { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', value: defaultAmt },
-          { id: 'walletId', label: 'المحفظة', type: 'select', value: c.walletId || 'none', options: walletOpts },
+          { id: 'walletId', label: 'المحفظة', value: c.walletId || 'none', options: walletOpts },
           { id: 'note', label: 'ملاحظة', placeholder: 'مثال: قسط شهر 12' }
         ],
         confirmText: isFull ? 'تأكيد السداد الكامل' : 'تسجيل الدفعة',
         onConfirm: ({ amount, walletId, note }) => {
-          const amt = parseFloat(amount);
-          if (!amt || amt <= 0) { showToast('أدخل مبلغاً صحيحاً'); return false; }
-          const applied = Math.min(amt, remaining);
-          c.paid += applied;
+          const amt = parseFloat(amount); if (!amt || amt <= 0) { showToast('أدخل مبلغاً صحيحاً'); return false; }
+          const applied = Math.min(amt, remaining); c.paid += applied;
           const now = new Date(), date = now.toISOString().split('T')[0];
           c.payments.unshift({ id: Date.now(), amount: applied, date, walletId, note: note.trim() });
-
           if (walletId && walletId !== 'none') {
             const w = db.wallets.find(x => x.id === walletId), isIncomeSide = c.kind === 'debt_due';
             if (w) w.balance += isIncomeSide ? applied : -applied;
@@ -706,73 +700,51 @@
       });
     }
 
-    function deleteCommitment(id) {
-      openDialog({ title: 'حذف الالتزام', message: 'سيتم حذف البند من قائمة الالتزامات فقط دون تعديل سجل المعاملات السابق.', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { db.commitments = db.commitments.filter(c => c.id !== id); saveDB(); render(); showToast('تم الحذف'); } });
-    }
-
-    function toggleCommitHistory(btn) { const card = btn.closest('.commit-card'); card.classList.toggle('open'); btn.textContent = card.classList.contains('open') ? 'إخفاء الدفعات' : 'الدفعات'; }
+    function deleteCommitment(id) { openDialog({ title: 'حذف الالتزام', message: 'سيتم حذف البند من قائمة الالتزامات فقط دون تعديل سجل المعاملات السابق.', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { db.commitments = db.commitments.filter(c => c.id !== id); saveDB(); render(); showToast('تم الحذف'); } }); }
+    function toggleCommitHistory(btn) { const c = btn.closest('.commit-card'); c.classList.toggle('open'); btn.textContent = c.classList.contains('open') ? 'إخفاء الدفعات' : 'الدفعات'; }
 
     function renderCommitments() {
       const list = commitFilter === 'all' ? db.commitments : db.commitments.filter(c => c.kind === commitFilter);
-      const totalRem = list.reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
-      const totalPaid = list.reduce((s, c) => s + c.paid, 0);
-
-      document.getElementById('commitmentsSummary').innerHTML = `
-        <div class="stat-box exp" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المتبقي</div><div class="stat-num"><span class="num">${fmt(totalRem)}</span></div></div>
-        <div class="stat-box inc" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المسدد</div><div class="stat-num"><span class="num">${fmt(totalPaid)}</span></div></div>
-      `;
-
+      const totalRem = list.reduce((s, c) => s + Math.max(0, c.total - c.paid), 0), totalPaid = list.reduce((s, c) => s + c.paid, 0);
+      document.getElementById('commitmentsSummary').innerHTML = `<div class="stat-box exp" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المتبقي</div><div class="stat-num"><span class="num">${fmt(totalRem)}</span></div></div><div class="stat-box inc" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المسدد</div><div class="stat-num"><span class="num">${fmt(totalPaid)}</span></div></div>`;
       document.getElementById('commitmentsEmpty').style.display = list.length ? 'none' : 'block';
       document.getElementById('commitmentsList').innerHTML = list.map(c => {
         const rem = Math.max(0, c.total - c.paid), pct = c.total > 0 ? Math.min(100, Math.round((c.paid / c.total) * 100)) : 0, done = rem <= 0;
-        return `
-          <div class="card commit-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${c.title}</strong><span class="commit-tag ${done ? 'done' : ''}">${done ? 'مكتمل' : (COMMIT_LABELS[c.kind] || c.kind)}</span></div>
-            <div class="budget-track"><div class="budget-fill" style="width:${pct}%"></div></div>
-            <div class="commit-meta"><span>مسدد: <span class="num">${fmt(c.paid)}</span> (${pct}%)</span><span>متبقي: <span class="num">${fmt(rem)}</span> / <span class="num">${fmt(c.total)}</span></span></div>
-            <div class="commit-actions">
-              <button class="action-btn" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},false)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد دفعة</button>
-              <button class="action-btn secondary" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},true)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد كامل</button>
-              <button class="edit-btn" onclick="toggleCommitHistory(this)">الدفعات (${c.payments.length})</button>
-            </div>
-            <div class="commit-history">
-              ${c.payments.length ? c.payments.map(p => `<div class="commit-pay-row"><span>${p.date} ${p.note ? '• ' + p.note : ''}</span><span class="num">${fmt(p.amount)}</span></div>`).join('') : 'لا توجد دفعات مسجلة بعد'}
-              <div style="text-align:left;margin-top:6px;"><button class="tx-del" style="display:inline-flex;" onclick="deleteCommitment(${c.id})">حذف البند</button></div>
-            </div>
-          </div>
-        `;
+        return `<div class="card commit-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${c.title}</strong><span class="commit-tag ${done ? 'done' : ''}">${done ? 'مكتمل' : (COMMIT_LABELS[c.kind] || c.kind)}</span></div><div class="budget-track"><div class="budget-fill" style="width:${pct}%"></div></div><div class="commit-meta"><span>مسدد: <span class="num">${fmt(c.paid)}</span> (${pct}%)</span><span>متبقي: <span class="num">${fmt(rem)}</span> / <span class="num">${fmt(c.total)}</span></span></div><div class="commit-actions"><button class="action-btn" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},false)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد دفعة</button><button class="action-btn secondary" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},true)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد كامل</button><button class="edit-btn" onclick="toggleCommitHistory(this)">الدفعات (${c.payments.length})</button></div><div class="commit-history">${c.payments.length ? c.payments.map(p => `<div class="commit-pay-row"><span>${p.date} ${p.note ? '• ' + p.note : ''}</span><span class="num">${fmt(p.amount)}</span></div>`).join('') : 'لا توجد دفعات مسجلة بعد'}<div style="text-align:left;margin-top:6px;"><button class="tx-del" style="display:inline-flex;" onclick="deleteCommitment(${c.id})">حذف البند</button></div></div></div>`;
       }).join('');
     }
 
     function calcAppend(val) { document.getElementById('mAmount').value += val; }
     function calcClear() { document.getElementById('mAmount').value = ''; }
-    function calcEval() {
-      const el = document.getElementById('mAmount');
-      try { const s = el.value.replace(/[^0-9+\-*/.]/g, ''); if (!s) return; const r = Function('"use strict";return (' + s + ')')(); if (isFinite(r)) el.value = Math.round(r * 100) / 100; } catch {}
+    function calcEval() { const el = document.getElementById('mAmount'); try { const s = el.value.replace(/[^0-9+\-*/.]/g, ''); if (!s) return; const r = Function('"use strict";return (' + s + ')')(); if (isFinite(r)) el.value = Math.round(r * 100) / 100; } catch {} }
+
+    function renderModalPickers() {
+      document.getElementById('mCategoryPills').innerHTML = db.categories.map(c => `<button type="button" class="pick-btn ${c === selectedCategory ? 'active' : ''}" onclick="pickModalCategory('${c}')">${c}</button>`).join('');
+      document.getElementById('mWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn ${w.id === selectedWallet ? 'active' : ''}" onclick="pickModalWallet('${w.id}')">${w.name}</button>`).join('');
+      document.getElementById('mToWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn to ${w.id === selectedToWallet ? 'active' : ''}" onclick="pickModalToWallet('${w.id}')">${w.name}</button>`).join('');
+      renderQuickChips(); updateWalletHint();
     }
+    function pickModalCategory(cat) { selectedCategory = cat; renderModalPickers(); }
+    function pickModalWallet(id) { selectedWallet = id; renderModalPickers(); }
+    function pickModalToWallet(id) { selectedToWallet = id; renderModalPickers(); }
 
     function renderQuickChips() {
-      const row = document.getElementById('quickChips');
-      if (modalType === 'transfer') { row.style.display = 'none'; return; }
-      row.style.display = 'flex'; const cur = document.getElementById('mCategory').value;
-      row.innerHTML = db.categories.slice(0, 6).map(c => `<button type="button" class="chip-btn ${c === cur ? 'active' : ''}" onclick="pickChip('${c}')">${c}</button>`).join('');
+      const row = document.getElementById('quickChips'); if (modalType === 'transfer') { row.style.display = 'none'; return; }
+      row.style.display = 'flex';
+      row.innerHTML = db.categories.slice(0, 6).map(c => `<button type="button" class="chip-btn ${c === selectedCategory ? 'active' : ''}" onclick="pickModalCategory('${c}')">${c}</button>`).join('');
     }
-    function pickChip(cat) { document.getElementById('mCategory').value = cat; renderQuickChips(); }
-    function syncChipActive() { renderQuickChips(); }
-    function updateWalletHint() { const w = db.wallets.find(x => x.id === document.getElementById('mWallet').value); document.getElementById('walletBalHint').textContent = w ? `الرصيد المتاح: ${fmt(w.balance)} ${db.currency}` : ''; }
+    function updateWalletHint() { const w = db.wallets.find(x => x.id === selectedWallet); document.getElementById('walletBalHint').textContent = w ? `الرصيد المتاح: ${fmt(w.balance)} ${db.currency}` : ''; }
 
     function openAddModal(preset = null) {
       modalType = preset?.type || 'expense';
       document.getElementById('modalTitle').textContent = editingTxId !== null ? 'تعديل معاملة' : 'إضافة معاملة';
-      document.getElementById('mCategory').innerHTML = db.categories.map(c => `<option value="${c}">${c}</option>`).join('');
-      const wOpts = db.wallets.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
-      document.getElementById('mWallet').innerHTML = wOpts; document.getElementById('mToWallet').innerHTML = wOpts;
-      if (db.wallets.length > 1) document.getElementById('mToWallet').selectedIndex = 1;
+      selectedCategory = (preset?.category && db.categories.includes(preset.category)) ? preset.category : (db.categories[0] || 'أخرى');
+      selectedWallet = db.wallets[0]?.id || 'cash';
+      selectedToWallet = db.wallets[1]?.id || selectedWallet;
       document.getElementById('mAmount').value = preset?.amount || '';
-      if (preset?.category && db.categories.includes(preset.category)) document.getElementById('mCategory').value = preset.category;
       document.getElementById('mNote').value = preset?.note || '';
       const now = new Date(); document.getElementById('mDate').value = now.toISOString().split('T')[0]; document.getElementById('mTime').value = now.toTimeString().slice(0, 5);
-      setModalType(modalType); updateWalletHint(); document.getElementById('addModal').classList.add('open');
+      setModalType(modalType); renderModalPickers(); document.getElementById('addModal').classList.add('open');
     }
 
     function closeAddModal() { editingTxId = null; document.getElementById('addModal').classList.remove('open'); }
@@ -781,14 +753,14 @@
     function openEditTx(id) {
       const tx = db.transactions.find(t => t.id === id); if (!tx) return; editingTxId = id;
       openAddModal({ type: (tx.type === 'debt_in' || tx.type === 'debt_out') ? (tx.type === 'debt_in' ? 'income' : 'expense') : tx.type, amount: tx.amount, category: tx.category, note: tx.note || '' });
-      document.getElementById('mWallet').value = tx.walletId || db.wallets[0]?.id; if (tx.toWalletId) document.getElementById('mToWallet').value = tx.toWalletId;
-      document.getElementById('mDate').value = tx.date || new Date().toISOString().split('T')[0]; document.getElementById('mTime').value = tx.time || ''; updateWalletHint();
+      selectedWallet = tx.walletId || selectedWallet; if (tx.toWalletId) selectedToWallet = tx.toWalletId;
+      document.getElementById('mDate').value = tx.date || new Date().toISOString().split('T')[0]; document.getElementById('mTime').value = tx.time || ''; renderModalPickers();
     }
 
     function saveTxFromModal() {
       calcEval(); const amount = parseFloat(document.getElementById('mAmount').value); if (!amount || amount <= 0) { showToast('أدخل مبلغاً صحيحاً'); return; }
-      const walletId = document.getElementById('mWallet').value, toWalletId = document.getElementById('mToWallet').value, category = document.getElementById('mCategory').value, note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value || new Date().toISOString().split('T')[0], time = document.getElementById('mTime').value || '';
-      if (modalType === 'transfer' && walletId === toWalletId) { showToast('اختر محفظتين مختلفتين'); return; }
+      const note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value || new Date().toISOString().split('T')[0], time = document.getElementById('mTime').value || '';
+      if (modalType === 'transfer' && selectedWallet === selectedToWallet) { showToast('اختر محفظتين مختلفتين'); return; }
       let preservedType = modalType;
       if (editingTxId !== null) {
         const oldTx = db.transactions.find(t => t.id === editingTxId);
@@ -801,59 +773,33 @@
         }
         db.transactions = db.transactions.filter(t => t.id !== editingTxId); editingTxId = null;
       }
-      const wFrom = db.wallets.find(w => w.id === walletId), wTo = db.wallets.find(w => w.id === toWalletId);
+      const wFrom = db.wallets.find(w => w.id === selectedWallet), wTo = db.wallets.find(w => w.id === selectedToWallet);
       if ((preservedType === 'income' || preservedType === 'debt_in') && wFrom) wFrom.balance += amount;
       if ((preservedType === 'expense' || preservedType === 'debt_out') && wFrom) wFrom.balance -= amount;
       if (preservedType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
-      db.transactions.unshift({ id: Date.now(), type: preservedType, amount, category: preservedType === 'transfer' ? 'تحويل' : category, walletId, toWalletId: preservedType === 'transfer' ? toWalletId : null, note, date, time });
+      db.transactions.unshift({ id: Date.now(), type: preservedType, amount, category: preservedType === 'transfer' ? 'تحويل' : selectedCategory, walletId: selectedWallet, toWalletId: preservedType === 'transfer' ? selectedToWallet : null, note, date, time });
       saveDB(); closeAddModal(); render(); showToast('تم حفظ المعاملة');
     }
 
-    function confirmDeleteTx(id) {
-      openDialog({ title: 'حذف المعاملة', message: 'هل أنت متأكد من حذف هذه المعاملة وتعديل رصيد المحفظة؟', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => {
-        const tx = db.transactions.find(t => t.id === id);
-        if (tx) { const wFrom = db.wallets.find(w => w.id === tx.walletId), wTo = db.wallets.find(w => w.id === tx.toWalletId); if ((tx.type === 'income' || tx.type === 'debt_in') && wFrom) wFrom.balance -= tx.amount; if ((tx.type === 'expense' || tx.type === 'debt_out') && wFrom) wFrom.balance += tx.amount; if (tx.type === 'transfer' && wFrom && wTo) { wFrom.balance += tx.amount; wTo.balance -= tx.amount; } }
-        db.transactions = db.transactions.filter(t => t.id !== id); saveDB(); render(); showToast('تم الحذف');
-      }});
-    }
-
+    function confirmDeleteTx(id) { openDialog({ title: 'حذف المعاملة', message: 'هل أنت متأكد من حذف هذه المعاملة وتعديل رصيد المحفظة؟', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { const tx = db.transactions.find(t => t.id === id); if (tx) { const wFrom = db.wallets.find(w => w.id === tx.walletId), wTo = db.wallets.find(w => w.id === tx.toWalletId); if ((tx.type === 'income' || tx.type === 'debt_in') && wFrom) wFrom.balance -= tx.amount; if ((tx.type === 'expense' || tx.type === 'debt_out') && wFrom) wFrom.balance += tx.amount; if (tx.type === 'transfer' && wFrom && wTo) { wFrom.balance += tx.amount; wTo.balance -= tx.amount; } } db.transactions = db.transactions.filter(t => t.id !== id); saveDB(); render(); showToast('تم الحذف'); } }); }
     function toggleDayExpand(btn) { const c = btn.closest('.day-card'); c.classList.toggle('expanded'); btn.textContent = c.classList.contains('expanded') ? 'إخفاء التفاصيل' : 'المزيد من التفاصيل'; }
     function openEditOpeningBalance() { openDialog({ title: 'تعديل الرصيد الابتدائي', fields: [{ id: 'val', label: `القيمة (${db.currency})`, type: 'number', value: db.openingBalance }], onConfirm: ({ val }) => { const n = parseFloat(val); if (isNaN(n)) { showToast('أدخل رقماً صحيحاً'); return false; } db.openingBalance = n; saveDB(); render(); showToast('تم التحديث'); } }); }
     function openEditBudget(name) { openDialog({ title: `تعديل ميزانية ${name}`, fields: [{ id: 'val', label: `الحد الشهري (${db.currency})`, type: 'number', value: db.budgets[name] || 0 }], onConfirm: ({ val }) => { const n = parseFloat(val); if (isNaN(n) || n < 0) { showToast('أدخل مبلغاً صحيحاً'); return false; } db.budgets[name] = n; saveDB(); render(); showToast('تم تحديث الميزانية'); } }); }
-    function openAddTemplateDialog() { openDialog({ title: 'إضافة نموذج سريع', fields: [{ id: 'title', label: 'اسم النموذج', placeholder: 'مثال: مواصلات' }, { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', placeholder: '0.00' }, { id: 'category', label: 'القسم', type: 'select', options: db.categories.map(c => ({ value: c, label: c })) }], onConfirm: ({ title, amount, category }) => { const n = parseFloat(amount); if (!title.trim() || !n || n <= 0) { showToast('أكمل البيانات'); return false; } db.templates.push({ id: Date.now(), title: title.trim(), amount: n, category, type: 'expense' }); saveDB(); render(); showToast('تمت إضافة النموذج'); } }); }
+    function openAddTemplateDialog() { openDialog({ title: 'إضافة نموذج سريع', fields: [{ id: 'title', label: 'اسم النموذج', placeholder: 'مثال: مواصلات' }, { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', placeholder: '0.00' }, { id: 'category', label: 'القسم', value: db.categories[0], options: db.categories.map(c => ({ value: c, label: c })) }], onConfirm: ({ title, amount, category }) => { const n = parseFloat(amount); if (!title.trim() || !n || n <= 0) { showToast('أكمل البيانات'); return false; } db.templates.push({ id: Date.now(), title: title.trim(), amount: n, category, type: 'expense' }); saveDB(); render(); showToast('تمت إضافة النموذج'); } }); }
     function useTemplate(id) { const tpl = db.templates.find(t => t.id === id); if (tpl) { editingTxId = null; openAddModal({ type: tpl.type, amount: tpl.amount, category: tpl.category, note: tpl.title }); } }
     function openAddWalletDialog() { openDialog({ title: 'إضافة محفظة جديدة', fields: [{ id: 'name', label: 'اسم المحفظة', placeholder: 'مثال: فودافون كاش' }, { id: 'balance', label: `الرصيد الابتدائي (${db.currency})`, type: 'number', value: 0 }], onConfirm: ({ name, balance }) => { if (!name.trim()) { showToast('أدخل اسم المحفظة'); return false; } const colors = ['purple', 'blue', 'teal', 'slate']; db.wallets.push({ id: 'w_' + Date.now(), name: name.trim(), balance: parseFloat(balance) || 0, hidden: false, color: colors[db.wallets.length % colors.length] }); saveDB(); render(); showToast('تمت إضافة المحفظة'); } }); }
     function toggleWalletHide(id) { const w = db.wallets.find(x => x.id === id); if (w) { w.hidden = !w.hidden; saveDB(); render(); } }
     function openAddCategoryDialog() { openDialog({ title: 'إضافة قسم جديد', fields: [{ id: 'name', label: 'اسم القسم', placeholder: 'مثال: بنزين' }], onConfirm: ({ name }) => { const clean = name.trim(); if (!clean) { showToast('أدخل اسم القسم'); return false; } if (db.categories.includes(clean)) { showToast('القسم موجود'); return false; } db.categories.push(clean); saveDB(); showToast('تمت إضافة القسم'); } }); }
     function openResetConfirm() { openDialog({ title: 'مسح جميع البيانات', message: 'سيتم حذف كل المعاملات والالتزامات والمحافظ المضافة والرجوع للوضع الافتراضي.', confirmText: 'مسح الكل', confirmClass: 'danger', onConfirm: () => { db = JSON.parse(JSON.stringify(defaultData)); saveDB(); render(); showToast('تم مسح البيانات'); } }); }
 
-    function exportBackup() {
-      const now = new Date(), pad = n => String(n).padStart(2, '0');
-      const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
-      db.lastBackup = `${pad(now.getDate())}/${pad(now.getMonth()+1)} ${pad(now.getHours())}:${pad(now.getMinutes())}`; saveDB();
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `money_${stamp}.json`; a.click(); render(); showToast('تم حفظ النسخة الاحتياطية');
-    }
+    function exportBackup() { const now = new Date(), pad = n => String(n).padStart(2, '0'); const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`; db.lastBackup = `${pad(now.getDate())}/${pad(now.getMonth()+1)} ${pad(now.getHours())}:${pad(now.getMinutes())}`; saveDB(); const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `money_${stamp}.json`; a.click(); render(); showToast('تم حفظ النسخة الاحتياطية'); }
+    function importBackup(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (parsed && Array.isArray(parsed.transactions)) { if (!Array.isArray(parsed.commitments)) parsed.commitments = []; db = parsed; saveDB(); applyTheme(); render(); showToast('تم استرجاع البيانات'); } else { showToast('ملف غير صالح'); } } catch { showToast('خطأ في قراءة الملف'); } }; reader.readAsText(file); }
 
-    function importBackup(e) {
-      const file = e.target.files[0]; if (!file) return; const reader = new FileReader();
-      reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (parsed && Array.isArray(parsed.transactions)) { if (!Array.isArray(parsed.commitments)) parsed.commitments = []; db = parsed; saveDB(); applyTheme(); render(); showToast('تم استرجاع البيانات'); } else { showToast('ملف غير صالح'); } } catch { showToast('خطأ في قراءة الملف'); } };
-      reader.readAsText(file);
-    }
-
-    function drawDonut(catSpend, totalExp) {
-      const canvas = document.getElementById('donutCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const entries = Object.entries(catSpend).sort((a, b) => b[1] - a[1]).slice(0, 5), cx = 60, cy = 60, r = 46;
-      if (!entries.length || totalExp <= 0) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 18; ctx.stroke(); document.getElementById('donutLegend').innerHTML = '<span style="color:var(--muted);">لا توجد مصاريف لعرض الرسم</span>'; return; }
-      let start = -Math.PI / 2, legendHtml = '';
-      entries.forEach(([cat, val], i) => { const slice = (val / totalExp) * Math.PI * 2, color = CHART_COLORS[i % CHART_COLORS.length]; ctx.beginPath(); ctx.arc(cx, cy, r, start, start + slice); ctx.strokeStyle = color; ctx.lineWidth = 18; ctx.stroke(); start += slice; legendHtml += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span class="num">${Math.round((val / totalExp) * 100)}%</span></div>`; });
-      document.getElementById('donutLegend').innerHTML = legendHtml;
-    }
-
+    function drawDonut(catSpend, totalExp) { const canvas = document.getElementById('donutCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); const entries = Object.entries(catSpend).sort((a, b) => b[1] - a[1]).slice(0, 5), cx = 60, cy = 60, r = 46; if (!entries.length || totalExp <= 0) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 18; ctx.stroke(); document.getElementById('donutLegend').innerHTML = '<span style="color:var(--muted);">لا توجد مصاريف لعرض الرسم</span>'; return; } let start = -Math.PI / 2, legendHtml = ''; entries.forEach(([cat, val], i) => { const slice = (val / totalExp) * Math.PI * 2, color = CHART_COLORS[i % CHART_COLORS.length]; ctx.beginPath(); ctx.arc(cx, cy, r, start, start + slice); ctx.strokeStyle = color; ctx.lineWidth = 18; ctx.stroke(); start += slice; legendHtml += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span class="num">${Math.round((val / totalExp) * 100)}%</span></div>`; }); document.getElementById('donutLegend').innerHTML = legendHtml; }
     function getWalletName(id) { return db.wallets.find(w => w.id === id)?.name || ''; }
 
     function render() {
-      document.getElementById('currencySelect').value = db.currency || 'ج.م';
+      document.getElementById('currencyPill').textContent = `${db.currency || 'ج.م'} ▾`;
       document.getElementById('backupBadge').textContent = db.lastBackup ? `نسخة ${db.lastBackup}` : 'محلي';
       const curYM = new Date().toISOString().slice(0, 7);
       document.getElementById('periodText').textContent = db.filterMonthOnly ? `الشهر الحالي (${curYM})` : 'جميع الفترات';
@@ -862,10 +808,8 @@
 
       let inc = 0, exp = 0; const catSpend = {};
       filtered.forEach(t => { if (t.type === 'income') inc += t.amount; if (t.type === 'expense') { exp += t.amount; catSpend[t.category] = (catSpend[t.category] || 0) + t.amount; } });
-      const debtOwedRem = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
-      const debtDueRem = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
-      const debtOwedPaid = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + c.paid, 0);
-      const debtDuePaid = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0);
+      const debtOwedRem = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0), debtDueRem = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
+      const debtOwedPaid = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + c.paid, 0), debtDuePaid = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0);
 
       const diff = inc - exp, pct = inc > 0 ? ((diff / inc) * 100).toFixed(1) : '0.0', totalWallets = db.wallets.reduce((s, w) => s + Number(w.balance || 0), 0);
       document.getElementById('diffValue').textContent = (diff >= 0 ? '+' : '') + fmt(diff);
@@ -881,34 +825,19 @@
       const groups = {};
       db.transactions.forEach(t => { if (!groups[t.date]) groups[t.date] = { inc: 0, exp: 0, items: [] }; if (t.type === 'income') groups[t.date].inc += t.amount; if (t.type === 'expense') groups[t.date].exp += t.amount; groups[t.date].items.push(t); });
       const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-      document.getElementById('dayGroupsList').innerHTML = dates.length ? dates.map(d => {
-        const g = groups[d], parts = d.split('-');
-        return `<div class="day-card"><div class="day-head"><div><div class="day-num num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div><div class="day-totals"><div class="day-inc"><span class="num">+${fmt(g.inc)}</span></div><div class="day-exp"><span class="num">-${fmt(g.exp)}</span></div></div></div>${g.items.map(t => `<div class="tx-row"><div class="tx-left"><div class="tx-badge">${getCatSVG(t.category)}</div><div><div style="font-weight:700;">${t.category}</div>${t.note ? `<div style="font-size:12px;color:var(--muted);">${t.note}</div>` : ''}<div class="tx-extra">المحفظة: ${getWalletName(t.walletId)} ${t.time ? '• ' + t.time : ''}</div></div></div><div style="display:flex;align-items:center;"><div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div><button class="tx-edit" onclick="openEditTx(${t.id})" title="تعديل">${SVG_ICONS.edit}</button><button class="tx-del" onclick="confirmDeleteTx(${t.id})" title="حذف">${SVG_ICONS.trash}</button></div></div>`).join('')}<button class="day-more-btn" onclick="toggleDayExpand(this)">المزيد من التفاصيل</button></div>`;
-      }).join('') : `<div class="card empty-state">${SVG_ICONS.bill}<p>لا توجد معاملات بعد — اضغط على + للبدء</p></div>`;
+      document.getElementById('dayGroupsList').innerHTML = dates.length ? dates.map(d => { const g = groups[d], parts = d.split('-'); return `<div class="day-card"><div class="day-head"><div><div class="day-num num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div><div class="day-totals"><div class="day-inc"><span class="num">+${fmt(g.inc)}</span></div><div class="day-exp"><span class="num">-${fmt(g.exp)}</span></div></div></div>${g.items.map(t => `<div class="tx-row"><div class="tx-left"><div class="tx-badge">${getCatSVG(t.category)}</div><div><div style="font-weight:700;">${t.category}</div>${t.note ? `<div style="font-size:12px;color:var(--muted);">${t.note}</div>` : ''}<div class="tx-extra">المحفظة: ${getWalletName(t.walletId)} ${t.time ? '• ' + t.time : ''}</div></div></div><div style="display:flex;align-items:center;"><div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div><button class="tx-edit" onclick="openEditTx(${t.id})" title="تعديل">${SVG_ICONS.edit}</button><button class="tx-del" onclick="confirmDeleteTx(${t.id})" title="حذف">${SVG_ICONS.trash}</button></div></div>`).join('')}<button class="day-more-btn" onclick="toggleDayExpand(this)">المزيد من التفاصيل</button></div>`; }).join('') : `<div class="card empty-state">${SVG_ICONS.bill}<p>لا توجد معاملات بعد — اضغط على + للبدء</p></div>`;
 
       document.getElementById('templatesEmpty').style.display = db.templates.length ? 'none' : 'block';
       document.getElementById('templatesList').innerHTML = db.templates.map(tpl => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${tpl.title}</div><div style="font-size:12px;color:var(--muted);"><span class="num">${fmt(tpl.amount)}</span> ${db.currency}</div></div><button class="action-btn" style="width:auto;padding:8px 14px;margin:0;" onclick="useTemplate(${tpl.id})">إضافة</button></div>`).join('');
 
-      document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => {
-        const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0), rawPct = limit > 0 ? Math.round((spent / limit) * 100) : 0, barW = Math.min(100, rawPct), cls = rawPct >= 100 ? 'over' : (rawPct >= 80 ? 'warn' : '');
-        return `<div class="budget-card"><div class="budget-head"><div>${name}<span class="budget-pct ${cls} num">${rawPct}%</span></div><button class="edit-btn" onclick="openEditBudget('${name}')">تعديل</button></div><div class="budget-track"><div class="budget-fill ${cls}" style="width:${barW}%"></div></div><div class="budget-nums"><span>المصروف: <span class="num">${fmt(spent)}</span></span><span>الحد: <span class="num">${fmt(limit)}</span></span></div></div>`;
-      }).join('');
+      document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => { const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0), rawPct = limit > 0 ? Math.round((spent / limit) * 100) : 0, barW = Math.min(100, rawPct), cls = rawPct >= 100 ? 'over' : (rawPct >= 80 ? 'warn' : ''); return `<div class="budget-card"><div class="budget-head"><div>${name}<span class="budget-pct ${cls} num">${rawPct}%</span></div><button class="edit-btn" onclick="openEditBudget('${name}')">تعديل</button></div><div class="budget-track"><div class="budget-fill ${cls}" style="width:${barW}%"></div></div><div class="budget-nums"><span>المصروف: <span class="num">${fmt(spent)}</span></span><span>الحد: <span class="num">${fmt(limit)}</span></span></div></div>`; }).join('');
 
       document.getElementById('walletsTotal').textContent = `${db.currency} ${fmt(totalWallets)}`;
       document.getElementById('walletsList').innerHTML = db.wallets.map(w => `<div class="wallet-card ${w.color || 'slate'}"><div class="wallet-top"><strong style="font-size:18px;">${w.name}</strong><div class="wallet-ico">${getWalletSVG(w.id)}</div></div><div class="wallet-bal"><span class="num">${w.hidden ? '••••' : fmt(w.balance)}</span></div><div style="font-size:12px;opacity:0.9;">الرصيد المتاح</div><div class="wallet-actions"><button onclick="toggleWalletHide('${w.id}')">${w.hidden ? 'إظهار' : 'إخفاء'}</button></div></div>`).join('');
     }
 
     function applyUpdate() { if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' }); window.location.reload(); }
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(reg => {
-        reg.addEventListener('updatefound', () => {
-          const newSW = reg.installing;
-          newSW.addEventListener('statechange', () => {
-            if (newSW.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = newSW; document.getElementById('updateBanner').classList.add('show'); }
-          });
-        });
-      }).catch(() => {});
-    }
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').then(reg => { reg.addEventListener('updatefound', () => { const newSW = reg.installing; newSW.addEventListener('statechange', () => { if (newSW.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = newSW; document.getElementById('updateBanner').classList.add('show'); } }); }); }).catch(() => {}); }
     applyTheme(); render();
   </script>
 </body>
