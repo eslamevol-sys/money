@@ -13,31 +13,31 @@
   <style>
     :root {
       --green: #2eb872;
-      --green-dark: #22965c;
-      --bg: #f0f3f2;
+      --green-dark: #1f8a53;
+      --bg: #eef2f0;
       --card: #ffffff;
-      --text: #1c2421;
-      --muted: #68736e;
-      --border: #e2e8e5;
+      --text: #18221e;
+      --muted: #65726c;
+      --border: #dfe6e2;
       --income-bg: #e7f6ee;
       --expense-bg: #fceaea;
       --danger: #e54b6a;
       --nav-bg: #ffffff;
       --fab: #2c2446;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      --shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
     }
 
     body.dark {
-      --bg: #0f1412;
-      --card: #19211e;
+      --bg: #0e1311;
+      --card: #18201d;
       --text: #f3f6f4;
       --muted: #9aa6a0;
-      --border: #2a3530;
+      --border: #27322d;
       --income-bg: rgba(46, 184, 114, 0.16);
       --expense-bg: rgba(229, 75, 106, 0.16);
-      --nav-bg: #151c19;
+      --nav-bg: #141b18;
       --fab: #433570;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     }
 
     * {
@@ -52,36 +52,86 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 98px;
     }
 
-    .top-bar {
+    .num {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Update Banner */
+    .update-banner {
+      display: none;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .update-banner.show { display: flex; }
+    .update-banner button {
       background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .top-bar {
+      background: linear-gradient(135deg, #2eb872 0%, #22995d 100%);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
     }
 
     .top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
+      padding: 12px 16px 8px;
     }
 
-    .top-actions { display: flex; gap: 14px; align-items: center; }
-    .top-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .backup-badge {
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    .top-actions { display: flex; gap: 12px; align-items: center; }
+    .top-btn { background: none; border: none; color: #fff; font-size: 19px; cursor: pointer; }
 
     .currency-select {
       background: rgba(255, 255, 255, 0.18);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
     }
     .currency-select option { color: #111; }
 
@@ -90,14 +140,14 @@
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.85);
-      padding: 11px 6px;
-      font-size: 15px;
+      padding: 10px 6px;
+      font-size: 14px;
       font-weight: 700;
       border-bottom: 3px solid transparent;
       cursor: pointer;
     }
     .sub-tab.active { color: #fff; border-bottom-color: #fff; }
-    .page-title { padding: 14px 16px; font-size: 19px; font-weight: 800; }
+    .page-title { padding: 12px 16px; font-size: 18px; font-weight: 800; }
 
     .view { display: none; padding: 12px 14px; max-width: 540px; margin: 0 auto; }
     .view.active { display: block; }
@@ -126,10 +176,10 @@
       background: var(--income-bg);
       color: var(--green-dark);
       border: none;
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
+      font-weight: 800;
+      font-size: 12px;
       cursor: pointer;
     }
 
@@ -138,16 +188,16 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
-      border: 1px solid rgba(46, 184, 114, 0.25);
+      border: 1px solid rgba(46, 184, 114, 0.28);
     }
-    .diff-value { font-size: 32px; font-weight: 800; color: #166534; margin: 6px 0; direction: ltr; text-align: left; }
+    .diff-value { font-size: 32px; font-weight: 800; color: #166534; margin: 6px 0; }
     body.dark .diff-value { color: #4ade80; }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .stat-box { border-radius: 14px; padding: 14px; border: 1px solid transparent; }
-    .stat-box.inc { background: var(--income-bg); border-color: rgba(46, 184, 114, 0.2); }
-    .stat-box.exp { background: var(--expense-bg); border-color: rgba(229, 75, 106, 0.2); }
-    .stat-num { font-size: 21px; font-weight: 800; margin-top: 6px; direction: ltr; text-align: left; }
+    .stat-box.inc { background: var(--income-bg); border-color: rgba(46, 184, 114, 0.22); }
+    .stat-box.exp { background: var(--expense-bg); border-color: rgba(229, 75, 106, 0.22); }
+    .stat-num { font-size: 20px; font-weight: 800; margin-top: 6px; }
     .stat-box.inc .stat-num { color: #166534; }
     .stat-box.exp .stat-num { color: #b91c1c; }
     body.dark .stat-box.inc .stat-num { color: #4ade80; }
@@ -155,20 +205,23 @@
 
     .chart-wrap { display: flex; align-items: center; gap: 16px; }
     .donut-legend { flex: 1; font-size: 13px; }
-    .legend-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 600; }
+    .legend-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 6px; }
 
     .metric-row {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 13px 15px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .metric-val { font-size: 20px; font-weight: 800; direction: ltr; }
+    .metric-val { font-size: 20px; font-weight: 800; }
+    .metric-dir { font-size: 13px; font-weight: 800; margin-right: 6px; }
+    .metric-dir.up { color: #16a34a; }
+    .metric-dir.down { color: #dc2626; }
 
     /* Day Cards */
     .day-card {
@@ -185,11 +238,11 @@
       align-items: center;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .day-num { font-size: 26px; font-weight: 800; line-height: 1; }
     .day-sub { font-size: 12px; color: var(--muted); }
-    .day-totals { text-align: left; font-weight: 800; font-size: 15px; direction: ltr; }
+    .day-totals { text-align: left; font-weight: 800; font-size: 14px; }
     .day-inc { color: #16a34a; }
     .day-exp { color: #dc2626; }
 
@@ -212,10 +265,41 @@
       justify-content: center;
       font-size: 19px;
     }
+    .tx-extra { font-size: 11px; color: var(--muted); margin-top: 2px; display: none; }
+    .day-card.expanded .tx-extra { display: block; }
     .tx-del { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; margin-right: 8px; }
+    .day-more-btn {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+    }
+    .empty-state .ico {
+      font-size: 42px;
+      margin-bottom: 8px;
+      opacity: 0.7;
+    }
+    .empty-state p { font-size: 14px; font-weight: 600; }
 
     /* Budget */
     .budget-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; }
+    .budget-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+    .budget-pct { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--income-bg); color: var(--green-dark); font-weight: 800; margin-right: 6px; }
+    .budget-pct.warn { background: #fef3c7; color: #b45309; }
+    .budget-pct.over { background: #fee2e2; color: #b91c1c; }
     .budget-track { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
     .budget-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.3s; }
     .budget-fill.warn { background: #f59e0b; }
@@ -226,22 +310,32 @@
     /* Wallets */
     .total-wallet-box { text-align: left; padding: 8px 6px 14px; }
     .total-wallet-box small { color: var(--muted); font-size: 13px; font-weight: 700; }
-    .total-wallet-box div { font-size: 32px; font-weight: 800; direction: ltr; }
+    .total-wallet-box div { font-size: 32px; font-weight: 800; }
     .wallet-card {
       border-radius: 18px;
       padding: 18px 20px;
       color: #fff;
       margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.28);
     }
     .wallet-card.purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .wallet-card.blue { background: linear-gradient(135deg, #0284c7, #0369a1); }
     .wallet-card.teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
     .wallet-card.slate { background: linear-gradient(135deg, #334155, #1e293b); }
     .wallet-top { display: flex; justify-content: space-between; align-items: center; }
-    .wallet-bal { font-size: 28px; font-weight: 800; margin: 10px 0 4px; direction: ltr; text-align: left; }
-    .wallet-actions { display: flex; justify-content: flex-end; gap: 14px; }
-    .wallet-actions button { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .wallet-ico { font-size: 24px; background: rgba(255,255,255,0.18); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .wallet-bal { font-size: 28px; font-weight: 800; margin: 12px 0 4px; }
+    .wallet-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .wallet-actions button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
     /* More */
     .more-item {
@@ -301,18 +395,47 @@
       cursor: pointer;
     }
 
-    /* Fullscreen Add Modal with Mini Calculator */
+    /* Fullscreen Add Modal */
     .modal {
       position: fixed; inset: 0; background: var(--bg);
       z-index: 100; display: none; flex-direction: column; overflow-y: auto;
     }
     .modal.open { display: flex; }
     .modal-header {
-      background: var(--green); color: #fff;
+      background: linear-gradient(135deg, #2eb872, #22995d);
+      color: #fff;
       padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
       font-weight: 800; font-size: 18px;
     }
     .modal-body { padding: 14px 16px 28px; max-width: 540px; width: 100%; margin: 0 auto; }
+
+    /* Quick Category Chips */
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
     .field-card {
       background: var(--card); border-radius: 14px; padding: 12px 14px;
       margin-bottom: 10px; border: 1px solid var(--border);
@@ -326,7 +449,7 @@
     .wallet-bal-hint { font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 6px; }
     body.dark .wallet-bal-hint { color: #4ade80; }
 
-    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .type-btn {
       padding: 10px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-weight: 800; cursor: pointer;
@@ -335,21 +458,10 @@
     .type-btn.active.income { background: var(--green); color: #fff; border-color: var(--green); }
     .type-btn.active.transfer { background: #0284c7; color: #fff; border-color: #0284c7; }
 
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .calc-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer;
     }
     .calc-btn.op { background: var(--income-bg); color: var(--green-dark); }
     .calc-btn.eq { background: var(--green); color: #fff; }
@@ -357,19 +469,28 @@
 </head>
 <body>
 
+  <div class="update-banner" id="updateBanner">
+    <span>يتوفر تحديث جديد للتطبيق</span>
+    <button onclick="applyUpdate()">تحديث الآن</button>
+  </div>
+
   <header class="top-bar">
     <div class="top-row">
-      <div class="top-actions">
+      <div class="brand-wrap">
         <button class="top-btn" onclick="switchTab('more')">☰</button>
+        <span class="brand-name">money</span>
+        <span class="backup-badge" id="backupBadge">محلي</span>
+      </div>
+      <div class="top-actions">
+        <select class="currency-select" id="currencySelect" onchange="updateCurrency()">
+          <option value="ج.م">ج.م</option>
+          <option value="EGP">EGP</option>
+          <option value="SAR">ريال</option>
+          <option value="USD">USD</option>
+        </select>
         <button class="top-btn" onclick="exportBackup()" title="نسخة احتياطية">💾</button>
         <button class="top-btn" onclick="toggleTheme()" title="الوضع الليلي">🌙</button>
       </div>
-      <select class="currency-select" id="currencySelect" onchange="updateCurrency()">
-        <option value="ج.م">الجنيه المصري</option>
-        <option value="EGP">EGP</option>
-        <option value="SAR">ريال</option>
-        <option value="USD">USD</option>
-      </select>
     </div>
 
     <div class="sub-tabs" id="homeSubTabs">
@@ -393,9 +514,9 @@
 
     <div class="diff-box">
       <div style="font-size:14px;color:var(--muted);font-weight:700;">الفرق بين الدخل والمصاريف</div>
-      <div class="diff-value" id="diffValue">+0.00</div>
+      <div class="diff-value"><span class="num" id="diffValue">+0.00</span></div>
       <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;">
-        <span id="savingsPct">0.0%</span>
+        <span class="num" id="savingsPct">0.0%</span>
         <span>نسبة الفائض من الدخل</span>
       </div>
     </div>
@@ -403,11 +524,11 @@
     <div class="two-col">
       <div class="stat-box inc">
         <div style="display:flex;justify-content:space-between;font-weight:800;"><span>إجمالي الدخل</span><span>↑</span></div>
-        <div class="stat-num" id="totalIncome">0.00</div>
+        <div class="stat-num"><span class="num" id="totalIncome">0.00</span></div>
       </div>
       <div class="stat-box exp">
         <div style="display:flex;justify-content:space-between;font-weight:800;"><span>المصاريف</span><span>↓</span></div>
-        <div class="stat-num" id="totalExpense">0.00</div>
+        <div class="stat-num"><span class="num" id="totalExpense">0.00</span></div>
       </div>
     </div>
 
@@ -421,22 +542,31 @@
 
     <div style="font-weight:800;margin:10px 2px 8px;">💳 المركز المالي</div>
     <div class="metric-row">
-      <div><div style="font-size:12px;color:var(--muted);">الرصيد الابتدائي</div><div class="metric-val" id="openingBalance">0.00</div></div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);">الرصيد الابتدائي</div>
+        <div class="metric-val"><span class="num" id="openingBalance">0.00</span></div>
+      </div>
       <button class="edit-btn" onclick="editOpeningBalance()">تعديل</button>
     </div>
     <div class="metric-row">
-      <div><div style="font-size:12px;color:var(--muted);">الرصيد النهائي الحالي</div><div class="metric-val" id="closingBalance">0.00</div></div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);">الرصيد النهائي الحالي</div>
+        <div class="metric-val">
+          <span class="metric-dir up" id="closingDir">▲</span>
+          <span class="num" id="closingBalance">0.00</span>
+        </div>
+      </div>
       <span>👛</span>
     </div>
 
     <div class="two-col">
       <div class="stat-box inc">
         <div style="font-size:13px;font-weight:700;">الديون المُستلمة</div>
-        <div class="stat-num" id="debtReceived">0.00</div>
+        <div class="stat-num"><span class="num" id="debtReceived">0.00</span></div>
       </div>
       <div class="stat-box exp">
         <div style="font-size:13px;font-weight:700;">الديون المدفوعة</div>
-        <div class="stat-num" id="debtPaid">0.00</div>
+        <div class="stat-num"><span class="num" id="debtPaid">0.00</span></div>
       </div>
     </div>
   </main>
@@ -449,8 +579,9 @@
   <!-- 3. Templates -->
   <section id="view-templates" class="view">
     <div id="templatesList"></div>
-    <div style="text-align:center;color:var(--muted);margin:28px 0 14px;" id="templatesEmpty">
-      النماذج هي معاملات جاهزة للإضافة بضغطة واحدة
+    <div class="empty-state" id="templatesEmpty">
+      <div class="ico">⚡</div>
+      <p>النماذج هي معاملات جاهزة للإضافة بضغطة واحدة</p>
     </div>
     <button class="action-btn secondary" onclick="addTemplatePrompt()">+ إضافة نموذج سريع</button>
   </section>
@@ -464,7 +595,7 @@
   <section id="view-wallets" class="view">
     <div class="total-wallet-box">
       <small>إجمالي الرصيد في المحافظ</small>
-      <div id="walletsTotal">0.00</div>
+      <div><span class="num" id="walletsTotal">0.00</span></div>
     </div>
     <div id="walletsList"></div>
     <div class="two-col">
@@ -510,6 +641,8 @@
         <button class="type-btn transfer" data-type="transfer" onclick="setModalType('transfer')">تحويل</button>
       </div>
 
+      <div class="chips-row" id="quickChips"></div>
+
       <div class="field-card">
         <label>المبلغ (تقدر تستخدم الآلة الحاسبة تحت)</label>
         <input type="text" id="mAmount" placeholder="0.00" inputmode="decimal" />
@@ -535,7 +668,7 @@
 
       <div class="field-card" id="mCatCard">
         <label>القسم</label>
-        <select id="mCategory"></select>
+        <select id="mCategory" onchange="syncChipActive()"></select>
       </div>
 
       <div class="field-card">
@@ -570,7 +703,7 @@
   </div>
 
   <script>
-    const KEY = 'money_master_v4';
+    const KEY = 'money_master_v5';
     const CAT_ICONS = {
       'الغذاء': '🍽️',
       'المواصلات': '🚗',
@@ -583,14 +716,20 @@
       'دين مُستلم': '🤝',
       'دين مدفوع': '💸'
     };
+    const WALLET_ICONS = {
+      cash: '💵',
+      instapay: '⚡',
+      vodafone: '📱'
+    };
     const CHART_COLORS = ['#2eb872', '#f59e0b', '#3b82f6', '#e54b6a', '#8b5cf6', '#14b8a6'];
 
     const defaultData = {
       theme: 'light',
       currency: 'ج.م',
+      lastBackup: null,
       filterMonthOnly: false,
       openingBalance: 0,
-      categories: ['الغذاء', 'المواصلات', 'اقساط شهرية', 'الجمعيات', 'الأجرة', 'مرتب', 'أخرى'],
+      categories: ['المواصلات', 'الغذاء', 'اقساط شهرية', 'الجمعيات', 'الأجرة', 'مرتب', 'أخرى'],
       budgets: {
         'جميع الأقسام': 8000,
         'اقساط شهرية': 4500,
@@ -607,8 +746,13 @@
       transactions: []
     };
 
-    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v1')) || defaultData;
+    let db = JSON.parse(localStorage.getItem(KEY)) ||
+             JSON.parse(localStorage.getItem('money_master_v4')) ||
+             JSON.parse(localStorage.getItem('money_master_v1')) ||
+             defaultData;
+
     let modalType = 'expense';
+    let waitingSW = null;
 
     function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
     function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -644,10 +788,7 @@
     }
 
     // Mini Calculator
-    function calcAppend(val) {
-      const el = document.getElementById('mAmount');
-      el.value += val;
-    }
+    function calcAppend(val) { document.getElementById('mAmount').value += val; }
     function calcClear() { document.getElementById('mAmount').value = ''; }
     function calcEval() {
       const el = document.getElementById('mAmount');
@@ -656,19 +797,31 @@
         if (!sanitized) return;
         const result = Function('"use strict";return (' + sanitized + ')')();
         if (isFinite(result)) el.value = Math.round(result * 100) / 100;
-      } catch { }
+      } catch {}
     }
 
+    function renderQuickChips() {
+      const row = document.getElementById('quickChips');
+      if (modalType === 'transfer') { row.style.display = 'none'; return; }
+      row.style.display = 'flex';
+      const cur = document.getElementById('mCategory').value;
+      row.innerHTML = db.categories.slice(0, 6).map(c => `
+        <button type="button" class="chip-btn ${c === cur ? 'active' : ''}" onclick="pickChip('${c}')">${CAT_ICONS[c] || '•'} ${c}</button>
+      `).join('');
+    }
+    function pickChip(cat) {
+      document.getElementById('mCategory').value = cat;
+      renderQuickChips();
+    }
+    function syncChipActive() { renderQuickChips(); }
+
     function updateWalletHint() {
-      const wId = document.getElementById('mWallet').value;
-      const w = db.wallets.find(x => x.id === wId);
+      const w = db.wallets.find(x => x.id === document.getElementById('mWallet').value);
       document.getElementById('walletBalHint').textContent = w ? `الرصيد المتاح: ${fmt(w.balance)} ${db.currency}` : '';
     }
 
     function openAddModal(preset = null) {
       modalType = preset?.type || 'expense';
-      setModalType(modalType);
-
       document.getElementById('mCategory').innerHTML = db.categories.map(c => `<option value="${c}">${CAT_ICONS[c] || '•'} ${c}</option>`).join('');
       const wOpts = db.wallets.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
       document.getElementById('mWallet').innerHTML = wOpts;
@@ -683,6 +836,7 @@
       document.getElementById('mDate').value = now.toISOString().split('T')[0];
       document.getElementById('mTime').value = now.toTimeString().slice(0, 5);
 
+      setModalType(modalType);
       updateWalletHint();
       document.getElementById('addModal').classList.add('open');
     }
@@ -695,6 +849,7 @@
       document.getElementById('mCatCard').style.display = t === 'transfer' ? 'none' : 'block';
       document.getElementById('mToWalletCard').style.display = t === 'transfer' ? 'block' : 'none';
       document.getElementById('mWalletLabel').textContent = t === 'transfer' ? 'من محفظة' : 'المحفظة';
+      renderQuickChips();
     }
 
     function saveTxFromModal() {
@@ -713,7 +868,6 @@
 
       const wFrom = db.wallets.find(w => w.id === walletId);
       const wTo = db.wallets.find(w => w.id === toWalletId);
-
       if (modalType === 'income' && wFrom) wFrom.balance += amount;
       if (modalType === 'expense' && wFrom) wFrom.balance -= amount;
       if (modalType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
@@ -742,14 +896,19 @@
       saveDB(); render();
     }
 
+    function toggleDayExpand(btn) {
+      const card = btn.closest('.day-card');
+      card.classList.toggle('expanded');
+      btn.textContent = card.classList.contains('expanded') ? 'إخفاء التفاصيل' : 'المزيد من التفاصيل';
+    }
+
     function editOpeningBalance() {
       const val = parseFloat(prompt('الرصيد الابتدائي:', db.openingBalance));
       if (!isNaN(val)) { db.openingBalance = val; saveDB(); render(); }
     }
 
     function editBudget(name) {
-      const cur = db.budgets[name] || 0;
-      const val = parseFloat(prompt(`تعديل ميزانية (${name}):`, cur));
+      const val = parseFloat(prompt(`تعديل ميزانية (${name}):`, db.budgets[name] || 0));
       if (!isNaN(val) && val >= 0) { db.budgets[name] = val; saveDB(); render(); }
     }
 
@@ -807,11 +966,14 @@
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
       const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
+      db.lastBackup = `${pad(now.getDate())}/${pad(now.getMonth()+1)} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      saveDB();
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `money_${stamp}.json`;
       a.click();
+      render();
     }
 
     function importBackup(e) {
@@ -864,15 +1026,20 @@
         ctx.lineWidth = 18;
         ctx.stroke();
         start += slice;
-
         const pct = Math.round((val / totalExp) * 100);
-        legendHtml += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span>${pct}%</span></div>`;
+        legendHtml += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span class="num">${pct}%</span></div>`;
       });
       document.getElementById('donutLegend').innerHTML = legendHtml;
     }
 
+    function getWalletName(id) {
+      return db.wallets.find(w => w.id === id)?.name || '';
+    }
+
     function render() {
       document.getElementById('currencySelect').value = db.currency || 'ج.م';
+      document.getElementById('backupBadge').textContent = db.lastBackup ? `نسخة ${db.lastBackup}` : 'محلي';
+
       const curYM = new Date().toISOString().slice(0, 7);
       document.getElementById('periodText').textContent = db.filterMonthOnly ? `الشهر الحالي (${curYM})` : 'جميع الفترات';
       document.getElementById('filterBtn').textContent = db.filterMonthOnly ? 'تصفية: الشهر' : 'تصفية: الكل';
@@ -898,6 +1065,12 @@
       document.getElementById('totalExpense').textContent = fmt(exp);
       document.getElementById('openingBalance').textContent = fmt(db.openingBalance);
       document.getElementById('closingBalance').textContent = fmt(totalWallets);
+
+      const dirEl = document.getElementById('closingDir');
+      const isUp = totalWallets >= db.openingBalance;
+      dirEl.textContent = isUp ? '▲' : '▼';
+      dirEl.className = 'metric-dir ' + (isUp ? 'up' : 'down');
+
       document.getElementById('debtReceived').textContent = fmt(debtIn);
       document.getElementById('debtPaid').textContent = fmt(debtOut);
 
@@ -919,8 +1092,11 @@
         return `
           <div class="day-card">
             <div class="day-head">
-              <div><div class="day-num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div>
-              <div class="day-totals"><div class="day-inc">+${fmt(g.inc)}</div><div class="day-exp">-${fmt(g.exp)}</div></div>
+              <div><div class="day-num num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div>
+              <div class="day-totals">
+                <div class="day-inc"><span class="num">+${fmt(g.inc)}</span></div>
+                <div class="day-exp"><span class="num">-${fmt(g.exp)}</span></div>
+              </div>
             </div>
             ${g.items.map(t => `
               <div class="tx-row">
@@ -928,24 +1104,29 @@
                   <div class="tx-badge">${CAT_ICONS[t.category] || '•'}</div>
                   <div>
                     <div style="font-weight:700;">${t.category}</div>
-                    <div style="font-size:12px;color:var(--muted);">${t.note ? t.note + ' • ' : ''}${t.time || ''}</div>
+                    ${t.note ? `<div style="font-size:12px;color:var(--muted);">${t.note}</div>` : ''}
+                    <div class="tx-extra">المحفظة: ${getWalletName(t.walletId)} ${t.time ? '• ' + t.time : ''}</div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;">
-                  <div style="font-weight:800;direction:ltr;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}">${fmt(t.amount)}</div>
+                  <div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div>
                   <button class="tx-del" onclick="deleteTx(${t.id})" title="حذف">✕</button>
                 </div>
               </div>
             `).join('')}
+            <button class="day-more-btn" onclick="toggleDayExpand(this)">المزيد من التفاصيل</button>
           </div>
         `;
-      }).join('') : '<div class="card" style="text-align:center;color:var(--muted);">لا توجد معاملات بعد</div>';
+      }).join('') : '<div class="card empty-state"><div class="ico">🧾</div><p>لا توجد معاملات بعد — اضغط على + للبدء</p></div>';
 
       // Templates
       document.getElementById('templatesEmpty').style.display = db.templates.length ? 'none' : 'block';
       document.getElementById('templatesList').innerHTML = db.templates.map(tpl => `
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><div style="font-weight:800;">${tpl.title}</div><div style="font-size:12px;color:var(--muted);">${fmt(tpl.amount)} ${db.currency}</div></div>
+          <div>
+            <div style="font-weight:800;">${tpl.title}</div>
+            <div style="font-size:12px;color:var(--muted);"><span class="num">${fmt(tpl.amount)}</span> ${db.currency}</div>
+          </div>
           <button class="action-btn" style="width:auto;padding:8px 14px;margin:0;" onclick="useTemplate(${tpl.id})">إضافة</button>
         </div>
       `).join('');
@@ -953,18 +1134,19 @@
       // Budgets
       document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => {
         const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0);
-        const ratio = limit > 0 ? Math.min(100, (spent / limit) * 100) : 0;
-        const cls = ratio >= 100 ? 'over' : (ratio >= 80 ? 'warn' : '');
+        const rawPct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+        const barW = Math.min(100, rawPct);
+        const cls = rawPct >= 100 ? 'over' : (rawPct >= 80 ? 'warn' : '');
         return `
           <div class="budget-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;">
-              <span>${CAT_ICONS[name] || '🌐'} ${name}</span>
+            <div class="budget-head">
+              <div>${CAT_ICONS[name] || '🌐'} ${name}<span class="budget-pct ${cls} num">${rawPct}%</span></div>
               <button class="edit-btn" onclick="editBudget('${name}')">تعديل</button>
             </div>
-            <div class="budget-track"><div class="budget-fill ${cls}" style="width:${ratio}%"></div></div>
+            <div class="budget-track"><div class="budget-fill ${cls}" style="width:${barW}%"></div></div>
             <div class="budget-nums">
-              <span>المصروف: ${fmt(spent)}</span>
-              <span>الحد: ${fmt(limit)}</span>
+              <span>المصروف: <span class="num">${fmt(spent)}</span></span>
+              <span>الحد: <span class="num">${fmt(limit)}</span></span>
             </div>
           </div>
         `;
@@ -974,8 +1156,11 @@
       document.getElementById('walletsTotal').textContent = `${db.currency} ${fmt(totalWallets)}`;
       document.getElementById('walletsList').innerHTML = db.wallets.map(w => `
         <div class="wallet-card ${w.color || 'slate'}">
-          <div class="wallet-top"><strong style="font-size:18px;">${w.name}</strong><span>💳</span></div>
-          <div class="wallet-bal">${w.hidden ? '••••' : fmt(w.balance)}</div>
+          <div class="wallet-top">
+            <strong style="font-size:18px;">${w.name}</strong>
+            <div class="wallet-ico">${WALLET_ICONS[w.id] || '💳'}</div>
+          </div>
+          <div class="wallet-bal"><span class="num">${w.hidden ? '••••' : fmt(w.balance)}</span></div>
           <div style="font-size:12px;opacity:0.9;">الرصيد المتاح</div>
           <div class="wallet-actions">
             <button onclick="toggleWalletHide('${w.id}')">${w.hidden ? 'إظهار' : 'إخفاء'}</button>
@@ -984,7 +1169,28 @@
       `).join('');
     }
 
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // Service Worker Update Notification
+    function applyUpdate() {
+      if (waitingSW) {
+        waitingSW.postMessage({ type: 'SKIP_WAITING' });
+      }
+      window.location.reload();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const newSW = reg.installing;
+          newSW.addEventListener('statechange', () => {
+            if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingSW = newSW;
+              document.getElementById('updateBanner').classList.add('show');
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+
     applyTheme();
     render();
   </script>
