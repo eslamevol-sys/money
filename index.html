@@ -61,6 +61,27 @@
     .svg-ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico-sm { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+    /* Smooth View Transitions & Animations */
+    .view { display: none; padding: 12px 14px; max-width: 540px; margin: 0 auto; }
+    .view.active {
+      display: block;
+      animation: viewEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn {
+      transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease;
+    }
+    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active {
+      transform: scale(0.96);
+    }
+    .fab:active {
+      transform: translateY(-13px) scale(0.93) rotate(15deg);
+    }
+
     /* Update Banner */
     .update-banner {
       display: none; background: #1e293b; color: #fff; padding: 10px 14px;
@@ -105,9 +126,6 @@
     }
     .sub-tab.active { color: #fff; border-bottom-color: #fff; }
     .page-title { padding: 12px 16px; font-size: 18px; font-weight: 800; }
-
-    .view { display: none; padding: 12px 14px; max-width: 540px; margin: 0 auto; }
-    .view.active { display: block; }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -174,7 +192,9 @@
     body.dark .tx-badge { color: #4ade80; }
     .tx-extra { font-size: 11px; color: var(--muted); margin-top: 2px; display: none; }
     .day-card.expanded .tx-extra { display: block; }
-    .tx-del { background: none; border: none; color: var(--muted); cursor: pointer; margin-right: 8px; display: flex; }
+    .tx-edit { background: none; border: none; color: var(--green-dark); cursor: pointer; margin-right: 6px; display: flex; }
+    body.dark .tx-edit { color: #4ade80; }
+    .tx-del { background: none; border: none; color: var(--muted); cursor: pointer; margin-right: 6px; display: flex; }
     .day-more-btn {
       width: 100%; background: var(--bg); border: 1px solid var(--border);
       color: var(--muted); padding: 7px; border-radius: 10px; font-size: 12px; font-weight: 700; margin-top: 8px; cursor: pointer;
@@ -190,7 +210,7 @@
     .budget-pct.warn { background: #fef3c7; color: #b45309; }
     .budget-pct.over { background: #fee2e2; color: #b91c1c; }
     .budget-track { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
-    .budget-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.3s; }
+    .budget-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease; }
     .budget-fill.warn { background: #f59e0b; }
     .budget-fill.over { background: #ef4444; }
     .budget-nums { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
@@ -240,7 +260,8 @@
 
     /* Fullscreen Add Modal */
     .modal { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: none; flex-direction: column; overflow-y: auto; }
-    .modal.open { display: flex; }
+    .modal.open { display: flex; animation: modalSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes modalSlide { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
     .modal-header { background: linear-gradient(135deg, #2eb872, #22995d); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 18px; }
     .modal-body { padding: 14px 16px 28px; max-width: 540px; width: 100%; margin: 0 auto; }
 
@@ -266,7 +287,7 @@
     .calc-btn.op { background: var(--income-bg); color: var(--green-dark); }
     .calc-btn.eq { background: var(--green); color: #fff; }
 
-    /* Custom Dialog Bottom Sheet (Replaces prompt/confirm/alert) */
+    /* Custom Dialog Bottom Sheet */
     .dialog-overlay {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
       display: none; align-items: flex-end; justify-content: center; z-index: 200;
@@ -389,12 +410,27 @@
 
     <div class="two-col">
       <div class="stat-box inc">
-        <div style="font-size:13px;font-weight:700;">الديون المُستلمة</div>
+        <div style="font-size:13px;font-weight:700;">الديون المُستلمة (عليك)</div>
         <div class="stat-num"><span class="num" id="debtReceived">0.00</span></div>
       </div>
       <div class="stat-box exp">
-        <div style="font-size:13px;font-weight:700;">الديون المدفوعة</div>
+        <div style="font-size:13px;font-weight:700;">الديون المدفوعة (ليك)</div>
         <div class="stat-num"><span class="num" id="debtPaid">0.00</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="metric-row" style="margin:0;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">المتبقي ليك (صافي)</div>
+          <div class="metric-val" style="color:#16a34a;"><span class="num" id="netOwedToMe">0.00</span></div>
+        </div>
+      </div>
+      <div class="metric-row" style="margin:0;">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">المتبقي عليك (صافي)</div>
+          <div class="metric-val" style="color:#dc2626;"><span class="num" id="netIOwe">0.00</span></div>
+        </div>
       </div>
     </div>
   </main>
@@ -471,7 +507,7 @@
       <span>الميزانية</span>
     </button>
     <div class="fab-slot">
-      <button class="fab" onclick="openAddModal()" aria-label="إضافة">
+      <button class="fab" onclick="editingTxId=null;openAddModal()" aria-label="إضافة">
         <svg class="svg-ico" style="width:28px;height:28px;stroke-width:2.5;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
@@ -485,13 +521,13 @@
     </button>
   </nav>
 
-  <!-- Fullscreen Add Transaction Modal -->
+  <!-- Fullscreen Add/Edit Transaction Modal -->
   <div class="modal" id="addModal">
     <div class="modal-header">
       <button class="top-btn" onclick="closeAddModal()">
         <svg class="svg-ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
-      <span>إضافة معاملة</span>
+      <span id="modalTitle">إضافة معاملة</span>
       <button class="top-btn" onclick="saveTxFromModal()">
         <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
       </button>
@@ -573,7 +609,7 @@
   </div>
 
   <script>
-    const KEY = 'money_master_v6';
+    const KEY = 'money_master_v7';
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
       transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
@@ -585,6 +621,7 @@
       wallet: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
       zap: '<svg class="svg-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
       phone: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+      edit: '<svg class="svg-ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
       trash: '<svg class="svg-ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
     };
 
@@ -624,11 +661,12 @@
     };
 
     let db = JSON.parse(localStorage.getItem(KEY)) ||
+             JSON.parse(localStorage.getItem('money_master_v6')) ||
              JSON.parse(localStorage.getItem('money_master_v5')) ||
-             JSON.parse(localStorage.getItem('money_master_v4')) ||
              defaultData;
 
     let modalType = 'expense';
+    let editingTxId = null;
     let waitingSW = null;
 
     function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -641,7 +679,6 @@
       setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    // Custom Dialog Engine (replaces alert / prompt / confirm)
     function openDialog({ title, message = '', fields = [], confirmText = 'حفظ', confirmClass = '', onConfirm }) {
       document.getElementById('dialogTitle').textContent = title;
       const msgEl = document.getElementById('dialogMsg');
@@ -698,7 +735,6 @@
       render();
     }
 
-    // Mini Calculator
     function calcAppend(val) { document.getElementById('mAmount').value += val; }
     function calcClear() { document.getElementById('mAmount').value = ''; }
     function calcEval() {
@@ -728,6 +764,7 @@
 
     function openAddModal(preset = null) {
       modalType = preset?.type || 'expense';
+      document.getElementById('modalTitle').textContent = editingTxId !== null ? 'تعديل معاملة' : 'إضافة معاملة';
       document.getElementById('mCategory').innerHTML = db.categories.map(c => `<option value="${c}">${c}</option>`).join('');
       const wOpts = db.wallets.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
       document.getElementById('mWallet').innerHTML = wOpts;
@@ -735,7 +772,7 @@
       if (db.wallets.length > 1) document.getElementById('mToWallet').selectedIndex = 1;
 
       document.getElementById('mAmount').value = preset?.amount || '';
-      if (preset?.category) document.getElementById('mCategory').value = preset.category;
+      if (preset?.category && db.categories.includes(preset.category)) document.getElementById('mCategory').value = preset.category;
       document.getElementById('mNote').value = preset?.note || '';
 
       const now = new Date();
@@ -747,7 +784,10 @@
       document.getElementById('addModal').classList.add('open');
     }
 
-    function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+    function closeAddModal() {
+      editingTxId = null;
+      document.getElementById('addModal').classList.remove('open');
+    }
 
     function setModalType(t) {
       modalType = t;
@@ -756,6 +796,25 @@
       document.getElementById('mToWalletCard').style.display = t === 'transfer' ? 'block' : 'none';
       document.getElementById('mWalletLabel').textContent = t === 'transfer' ? 'من محفظة' : 'المحفظة';
       renderQuickChips();
+    }
+
+    function openEditTx(id) {
+      const tx = db.transactions.find(t => t.id === id);
+      if (!tx) return;
+      editingTxId = id;
+
+      openAddModal({
+        type: (tx.type === 'debt_in' || tx.type === 'debt_out') ? (tx.type === 'debt_in' ? 'income' : 'expense') : tx.type,
+        amount: tx.amount,
+        category: tx.category,
+        note: tx.note || ''
+      });
+
+      document.getElementById('mWallet').value = tx.walletId || db.wallets[0]?.id;
+      if (tx.toWalletId) document.getElementById('mToWallet').value = tx.toWalletId;
+      document.getElementById('mDate').value = tx.date || new Date().toISOString().split('T')[0];
+      document.getElementById('mTime').value = tx.time || '';
+      updateWalletHint();
     }
 
     function saveTxFromModal() {
@@ -772,16 +831,31 @@
 
       if (modalType === 'transfer' && walletId === toWalletId) { showToast('اختر محفظتين مختلفتين'); return; }
 
+      let preservedType = modalType;
+      if (editingTxId !== null) {
+        const oldTx = db.transactions.find(t => t.id === editingTxId);
+        if (oldTx) {
+          if (oldTx.type === 'debt_in' || oldTx.type === 'debt_out') preservedType = oldTx.type;
+          const owFrom = db.wallets.find(w => w.id === oldTx.walletId);
+          const owTo = db.wallets.find(w => w.id === oldTx.toWalletId);
+          if ((oldTx.type === 'income' || oldTx.type === 'debt_in') && owFrom) owFrom.balance -= oldTx.amount;
+          if ((oldTx.type === 'expense' || oldTx.type === 'debt_out') && owFrom) owFrom.balance += oldTx.amount;
+          if (oldTx.type === 'transfer' && owFrom && owTo) { owFrom.balance += oldTx.amount; owTo.balance -= oldTx.amount; }
+        }
+        db.transactions = db.transactions.filter(t => t.id !== editingTxId);
+        editingTxId = null;
+      }
+
       const wFrom = db.wallets.find(w => w.id === walletId);
       const wTo = db.wallets.find(w => w.id === toWalletId);
-      if (modalType === 'income' && wFrom) wFrom.balance += amount;
-      if (modalType === 'expense' && wFrom) wFrom.balance -= amount;
-      if (modalType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
+      if ((preservedType === 'income' || preservedType === 'debt_in') && wFrom) wFrom.balance += amount;
+      if ((preservedType === 'expense' || preservedType === 'debt_out') && wFrom) wFrom.balance -= amount;
+      if (preservedType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
 
       db.transactions.unshift({
-        id: Date.now(), type: modalType, amount,
-        category: modalType === 'transfer' ? 'تحويل' : category,
-        walletId, toWalletId: modalType === 'transfer' ? toWalletId : null,
+        id: Date.now(), type: preservedType, amount,
+        category: preservedType === 'transfer' ? 'تحويل' : category,
+        walletId, toWalletId: preservedType === 'transfer' ? toWalletId : null,
         note, date, time
       });
 
@@ -799,8 +873,8 @@
           if (tx) {
             const wFrom = db.wallets.find(w => w.id === tx.walletId);
             const wTo = db.wallets.find(w => w.id === tx.toWalletId);
-            if (tx.type === 'income' && wFrom) wFrom.balance -= tx.amount;
-            if (tx.type === 'expense' && wFrom) wFrom.balance += tx.amount;
+            if ((tx.type === 'income' || tx.type === 'debt_in') && wFrom) wFrom.balance -= tx.amount;
+            if ((tx.type === 'expense' || tx.type === 'debt_out') && wFrom) wFrom.balance += tx.amount;
             if (tx.type === 'transfer' && wFrom && wTo) { wFrom.balance += tx.amount; wTo.balance -= tx.amount; }
           }
           db.transactions = db.transactions.filter(t => t.id !== id);
@@ -815,7 +889,6 @@
       btn.textContent = card.classList.contains('expanded') ? 'إخفاء التفاصيل' : 'المزيد من التفاصيل';
     }
 
-    // Custom Dialogs for Editing / Adding
     function openEditOpeningBalance() {
       openDialog({
         title: 'تعديل الرصيد الابتدائي',
@@ -859,7 +932,7 @@
 
     function useTemplate(id) {
       const tpl = db.templates.find(t => t.id === id);
-      if (tpl) openAddModal({ type: tpl.type, amount: tpl.amount, category: tpl.category, note: tpl.title });
+      if (tpl) { editingTxId = null; openAddModal({ type: tpl.type, amount: tpl.amount, category: tpl.category, note: tpl.title }); }
     }
 
     function openAddWalletDialog() {
@@ -902,7 +975,7 @@
         fields: [
           { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', placeholder: '0.00' },
           { id: 'person', label: 'اسم الشخص / الجهة', placeholder: 'اختياري' },
-          { id: 'kind', label: 'النوع', type: 'select', options: [{ value: 'debt_in', label: 'دين مُستلم (استلفت)' }, { value: 'debt_out', label: 'دين مدفوع (سددت)' }] }
+          { id: 'kind', label: 'النوع', type: 'select', options: [{ value: 'debt_in', label: 'دين مُستلم (عليك)' }, { value: 'debt_out', label: 'دين مدفوع (ليك)' }] }
         ],
         onConfirm: ({ amount, person, kind }) => {
           const num = parseFloat(amount);
@@ -1030,6 +1103,10 @@
       document.getElementById('debtReceived').textContent = fmt(debtIn);
       document.getElementById('debtPaid').textContent = fmt(debtOut);
 
+      const netDebt = debtOut - debtIn;
+      document.getElementById('netOwedToMe').textContent = fmt(netDebt > 0 ? netDebt : 0);
+      document.getElementById('netIOwe').textContent = fmt(netDebt < 0 ? Math.abs(netDebt) : 0);
+
       drawDonut(catSpend, exp);
 
       const groups = {};
@@ -1064,7 +1141,8 @@
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;">
-                  <div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div>
+                  <div style="font-weight:800;color:${(t.type === 'income' || t.type === 'debt_in') ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div>
+                  <button class="tx-edit" onclick="openEditTx(${t.id})" title="تعديل">${SVG_ICONS.edit}</button>
                   <button class="tx-del" onclick="confirmDeleteTx(${t.id})" title="حذف">${SVG_ICONS.trash}</button>
                 </div>
               </div>
