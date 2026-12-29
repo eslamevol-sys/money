@@ -122,11 +122,14 @@
     .stat-box { border-radius: 15px; padding: 13px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
     .stat-box.inc { background: var(--income-bg); border-color: rgba(46, 184, 114, 0.28); }
     .stat-box.exp { background: var(--expense-bg); border-color: rgba(229, 75, 106, 0.28); }
+    .stat-box.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.32); }
     .stat-num { font-size: 21px; font-weight: 800; margin-top: 6px; }
     .stat-box.inc .stat-num { color: #166534; }
     .stat-box.exp .stat-num { color: #b91c1c; }
+    .stat-box.warn .stat-num { color: #b45309; }
     body.dark .stat-box.inc .stat-num { color: #4ade80; }
     body.dark .stat-box.exp .stat-num { color: #f87171; }
+    body.dark .stat-box.warn .stat-num { color: #fbbf24; }
 
     .chart-wrap { display: flex; align-items: center; gap: 16px; }
     .donut-legend { flex: 1; font-size: 13px; }
@@ -399,6 +402,17 @@
       <div class="stat-box exp">
         <div style="display:flex;justify-content:space-between;font-weight:800;"><span>المصاريف</span><span>↓</span></div>
         <div class="stat-num"><span class="num" id="totalExpense">0.00</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="stat-box exp" style="margin:0;">
+        <div style="font-size:12.5px;font-weight:800;">مصاريف يومية / تشغيلية</div>
+        <div class="stat-num"><span class="num" id="dailyExpense">0.00</span></div>
+      </div>
+      <div class="stat-box warn" style="margin:0;">
+        <div style="font-size:12.5px;font-weight:800;">مصاريف التزامات / أقساط</div>
+        <div class="stat-num"><span class="num" id="commitExpense">0.00</span></div>
       </div>
     </div>
 
@@ -763,6 +777,7 @@
     };
 
     const COMMIT_LABELS = { installment: 'قسط', "gam'eya": 'جمعية', debt_owed: 'فلوس عليا', debt_due: 'فلوس ليا' };
+    const COMMIT_CATS = ['اقساط شهرية', 'الجمعيات', 'فلوس عليا', 'فلوس ليا', 'التزام'];
 
     function hydrateFabIcons() {
       document.getElementById('fabIcoTx').innerHTML = SVG_ICONS.wallet;
@@ -813,6 +828,7 @@
 
     function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
     function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function isCommitExpense(tx) { return tx.type === 'expense' && (tx.source === 'commitment' || COMMIT_CATS.includes(tx.category)); }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1014,7 +1030,7 @@
           if (walletId && walletId !== 'none') {
             const w = db.wallets.find(x => x.id === walletId), isIncomeSide = c.kind === 'debt_due';
             if (w) w.balance += isIncomeSide ? applied : -applied;
-            db.transactions.unshift({ id: Date.now() + 1, type: isIncomeSide ? 'income' : 'expense', amount: applied, category: COMMIT_LABELS[c.kind] || 'التزام', walletId, toWalletId: null, note: `${c.title}${note.trim() ? ' • ' + note.trim() : ''}`, date, time: now.toTimeString().slice(0, 5) });
+            db.transactions.unshift({ id: Date.now() + 1, type: isIncomeSide ? 'income' : 'expense', source: 'commitment', amount: applied, category: COMMIT_LABELS[c.kind] || 'التزام', walletId, toWalletId: null, note: `${c.title}${note.trim() ? ' • ' + note.trim() : ''}`, date, time: now.toTimeString().slice(0, 5) });
           }
           saveDB(); render(); showToast('تم تسجيل السداد');
         }
@@ -1092,11 +1108,12 @@
       if (modalType !== 'transfer' && !selectedCategory) { document.getElementById('mCatError').classList.add('show'); document.getElementById('mCatTrigger').classList.add('error'); showToast('اختار التصنيف أولاً'); return; }
       const note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value || new Date().toISOString().split('T')[0], time = document.getElementById('mTime').value || '';
       if (modalType === 'transfer' && selectedWallet === selectedToWallet) { showToast('اختر محفظتين مختلفتين'); return; }
-      let preservedType = modalType;
+      let preservedType = modalType, preservedSource = 'manual';
       if (editingTxId !== null) {
         const oldTx = db.transactions.find(t => t.id === editingTxId);
         if (oldTx) {
           if (oldTx.type === 'debt_in' || oldTx.type === 'debt_out') preservedType = oldTx.type;
+          if (oldTx.source) preservedSource = oldTx.source;
           const owFrom = db.wallets.find(w => w.id === oldTx.walletId), owTo = db.wallets.find(w => w.id === oldTx.toWalletId);
           if ((oldTx.type === 'income' || oldTx.type === 'debt_in') && owFrom) owFrom.balance -= oldTx.amount;
           if ((oldTx.type === 'expense' || oldTx.type === 'debt_out') && owFrom) owFrom.balance += oldTx.amount;
@@ -1108,7 +1125,7 @@
       if ((preservedType === 'income' || preservedType === 'debt_in') && wFrom) wFrom.balance += amount;
       if ((preservedType === 'expense' || preservedType === 'debt_out') && wFrom) wFrom.balance -= amount;
       if (preservedType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
-      db.transactions.unshift({ id: Date.now(), type: preservedType, amount, category: preservedType === 'transfer' ? 'تحويل' : selectedCategory, walletId: selectedWallet, toWalletId: preservedType === 'transfer' ? selectedToWallet : null, note, date, time });
+      db.transactions.unshift({ id: Date.now(), type: preservedType, source: preservedSource, amount, category: preservedType === 'transfer' ? 'تحويل' : selectedCategory, walletId: selectedWallet, toWalletId: preservedType === 'transfer' ? selectedToWallet : null, note, date, time });
       saveDB(); closeAddModal(); render(); showToast('تم حفظ المعاملة');
     }
 
@@ -1160,14 +1177,26 @@
       const monthExp = db.transactions.filter(t => t.type === 'expense' && t.date.startsWith(curYM)).reduce((s, t) => s + t.amount, 0);
       document.getElementById('monthExpense').textContent = fmt(monthExp);
 
-      let inc = 0, exp = 0; const catSpend = {};
-      filtered.forEach(t => { if (t.type === 'income') inc += t.amount; if (t.type === 'expense') { exp += t.amount; catSpend[t.category] = (catSpend[t.category] || 0) + t.amount; } });
+      let inc = 0, exp = 0, commitExp = 0; const catSpend = {};
+      filtered.forEach(t => {
+        if (t.type === 'income') inc += t.amount;
+        if (t.type === 'expense') {
+          exp += t.amount;
+          catSpend[t.category] = (catSpend[t.category] || 0) + t.amount;
+          if (isCommitExpense(t)) commitExp += t.amount;
+        }
+      });
+      const dailyExp = Math.max(0, exp - commitExp);
       const debtOwedRem = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0), debtDueRem = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
       const debtOwedPaid = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + c.paid, 0), debtDuePaid = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0);
 
       const totalWallets = db.wallets.reduce((s, w) => s + Number(w.balance || 0), 0);
-      document.getElementById('totalIncome').textContent = fmt(inc); document.getElementById('totalExpense').textContent = fmt(exp);
-      document.getElementById('openingBalance').textContent = fmt(db.openingBalance); document.getElementById('closingBalance').textContent = fmt(totalWallets);
+      document.getElementById('totalIncome').textContent = fmt(inc);
+      document.getElementById('totalExpense').textContent = fmt(exp);
+      document.getElementById('dailyExpense').textContent = fmt(dailyExp);
+      document.getElementById('commitExpense').textContent = fmt(commitExp);
+      document.getElementById('openingBalance').textContent = fmt(db.openingBalance);
+      document.getElementById('closingBalance').textContent = fmt(totalWallets);
       const dirEl = document.getElementById('closingDir'), isUp = totalWallets >= db.openingBalance;
       dirEl.textContent = isUp ? '▲' : '▼'; dirEl.className = 'metric-dir ' + (isUp ? 'up' : 'down');
       document.getElementById('debtReceived').textContent = fmt(debtOwedPaid); document.getElementById('debtPaid').textContent = fmt(debtDuePaid);
