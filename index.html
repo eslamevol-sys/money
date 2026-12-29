@@ -51,8 +51,8 @@
     .view.active { display: block; animation: viewEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
-    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active { transform: scale(0.97); }
+    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
+    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active { transform: scale(0.97); }
     .fab:active { transform: translateY(-13px) scale(0.93) rotate(15deg); }
 
     .update-banner { display: none; background: #1e293b; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; }
@@ -216,14 +216,19 @@
     .fab { width: 60px; height: 60px; border-radius: 50%; background: var(--fab); color: #fff; border: 4px solid var(--bg); display: flex; align-items: center; justify-content: center; transform: translateY(-16px); box-shadow: 0 8px 20px rgba(31, 142, 123, 0.35); cursor: pointer; }
     .fab.open { transform: translateY(-16px) rotate(45deg); background: #16221e; }
 
-    .fab-menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: none; z-index: 85; backdrop-filter: blur(2px); }
+    /* FAB Cards Sheet */
+    .fab-menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); display: none; z-index: 85; backdrop-filter: blur(2px); }
     .fab-menu-backdrop.open { display: block; }
-    .fab-menu { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(14px); width: min(92vw, 340px); background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 8px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22); display: none; flex-direction: column; gap: 4px; z-index: 90; animation: fabPop 0.18s ease forwards; }
+    .fab-menu { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); width: min(94vw, 460px); background: var(--card); border: 1px solid var(--border); border-radius: 26px 26px 18px 18px; padding: 14px 14px 16px; box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.22); display: none; flex-direction: column; gap: 10px; z-index: 90; animation: fabPop 0.18s ease forwards; }
     .fab-menu.open { display: flex; }
     @keyframes fabPop { from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.96); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
-    .fab-opt { display: flex; align-items: center; gap: 10px; width: 100%; background: transparent; border: none; color: var(--text); padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; text-align: right; }
-    .fab-opt:active { background: var(--bg); }
-    .fab-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .fab-menu-title { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 2px; color: var(--text); }
+    .fab-card-opt { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--text); text-align: right; }
+    .fab-card-left { display: flex; align-items: center; gap: 12px; }
+    .fab-card-ico { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fab-card-title { font-size: 15px; font-weight: 800; }
+    .fab-card-sub { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .fab-card-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
 
     .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 100; display: none; flex-direction: column; justify-content: flex-end; backdrop-filter: blur(2px); }
     .modal.open { display: flex; }
@@ -256,7 +261,6 @@
     .pick-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
     .pick-btn.to.active { background: #0284c7; border-color: #0284c7; }
 
-    /* Category Picker Trigger & Sheet */
     .cat-trigger { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 800; cursor: pointer; }
     .cat-trigger.placeholder { color: var(--muted); }
     .cat-trigger.error { border-color: var(--danger); }
@@ -500,7 +504,7 @@
       <p>سجّل أقساطك أو جمعياتك أو ديونك وتابع السداد الجزئي والكلي</p>
     </div>
 
-    <button class="action-btn" onclick="openAddCommitmentDialog()">+ إضافة قسط / جمعية / دين</button>
+    <button class="action-btn" onclick="openAddCommitmentDialog('installment')">+ إضافة قسط / جمعية / دين</button>
   </section>
 
   <section id="view-templates" class="view">
@@ -587,17 +591,50 @@
 
   <div class="fab-menu-backdrop" id="fabBackdrop" onclick="closeFabMenu()"></div>
   <div class="fab-menu" id="fabMenu">
-    <button class="fab-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'expense'})">
-      <span class="fab-dot" style="background:#dc2626;"></span>إضافة مصروف
+    <div class="fab-menu-title">عايز تضيف إيه؟</div>
+
+    <button class="fab-card-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'expense'})">
+      <div class="fab-card-left">
+        <div class="fab-card-ico" id="fabIcoTx" style="background:var(--income-bg);color:var(--green-dark);"></div>
+        <div>
+          <div class="fab-card-title">إضافة معاملة</div>
+          <div class="fab-card-sub">سجّل مصروف أو دخل أو تحويل.</div>
+        </div>
+      </div>
+      <span class="fab-card-arrow">‹</span>
     </button>
-    <button class="fab-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'income'})">
-      <span class="fab-dot" style="background:#2eb872;"></span>إضافة دخل
+
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('installment')">
+      <div class="fab-card-left">
+        <div class="fab-card-ico" id="fabIcoInstallment" style="background:#fef3c7;color:#b45309;"></div>
+        <div>
+          <div class="fab-card-title">إضافة قسط أو جمعية</div>
+          <div class="fab-card-sub">تابع الأقساط والجمعيات وسدادها.</div>
+        </div>
+      </div>
+      <span class="fab-card-arrow">‹</span>
     </button>
-    <button class="fab-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'transfer'})">
-      <span class="fab-dot" style="background:#0284c7;"></span>تحويل بين المحافظ
+
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_owed')">
+      <div class="fab-card-left">
+        <div class="fab-card-ico" id="fabIcoDebtOwed" style="background:var(--expense-bg);color:#dc2626;"></div>
+        <div>
+          <div class="fab-card-title">إضافة دين على شخص</div>
+          <div class="fab-card-sub">مبلغ عليك لحد وسجّل رده جزئي أو كلي.</div>
+        </div>
+      </div>
+      <span class="fab-card-arrow">‹</span>
     </button>
-    <button class="fab-opt" onclick="closeFabMenu();openAddCommitmentDialog()">
-      <span class="fab-dot" style="background:#f59e0b;"></span>إضافة قسط / جمعية / دين
+
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_due')">
+      <div class="fab-card-left">
+        <div class="fab-card-ico" id="fabIcoDebtDue" style="background:rgba(2,132,199,0.14);color:#0284c7;"></div>
+        <div>
+          <div class="fab-card-title">إضافة دين من شخص</div>
+          <div class="fab-card-sub">مبلغ ليك عند حد وتابع تحصيله.</div>
+        </div>
+      </div>
+      <span class="fab-card-arrow">‹</span>
     </button>
   </div>
 
@@ -707,7 +744,7 @@
   </div>
 
   <script>
-    const KEY = 'money_master_v15';
+    const KEY = 'money_master_v16';
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
       transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
@@ -725,6 +762,13 @@
     };
 
     const COMMIT_LABELS = { installment: 'قسط', "gam'eya": 'جمعية', debt_owed: 'دين عليك', debt_due: 'دين ليك' };
+
+    function hydrateFabIcons() {
+      document.getElementById('fabIcoTx').innerHTML = SVG_ICONS.wallet;
+      document.getElementById('fabIcoInstallment').innerHTML = SVG_ICONS.group;
+      document.getElementById('fabIcoDebtOwed').innerHTML = SVG_ICONS.bill;
+      document.getElementById('fabIcoDebtDue').innerHTML = SVG_ICONS.salary;
+    }
 
     function getCatSVG(cat) {
       if (cat === 'الغذاء' || cat === 'أكل البيت') return SVG_ICONS.food;
@@ -756,7 +800,7 @@
       templates: [], commitments: [], transactions: []
     };
 
-    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v14')) || defaultData;
+    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v15')) || defaultData;
     if (!Array.isArray(db.commitments)) db.commitments = [];
     if (!db.profileName) db.profileName = 'eslam';
 
@@ -802,44 +846,22 @@
     function toggleTheme() { db.theme = db.theme === 'dark' ? 'light' : 'dark'; saveDB(); applyTheme(); }
     function toggleFilter() { db.filterMonthOnly = !db.filterMonthOnly; saveDB(); render(); }
 
-    function openCategorySheet() {
-      document.getElementById('catSearchInput').value = '';
-      renderCategorySheet();
-      document.getElementById('catSheetOverlay').classList.add('open');
-    }
+    function openCategorySheet() { document.getElementById('catSearchInput').value = ''; renderCategorySheet(); document.getElementById('catSheetOverlay').classList.add('open'); }
     function closeCategorySheet() { document.getElementById('catSheetOverlay').classList.remove('open'); }
     function renderCategorySheet() {
       const q = (document.getElementById('catSearchInput').value || '').trim().toLowerCase();
       const list = q ? db.categories.filter(c => c.toLowerCase().includes(q)) : db.categories;
-      document.getElementById('catSheetList').innerHTML = list.length ? list.map(c => `
-        <button type="button" class="cat-list-item ${c === selectedCategory ? 'active' : ''}" onclick="pickCategoryFromSheet('${c.replace(/'/g, "\\'")}')">
-          <div class="cat-item-right"><div class="cat-item-ico">${getCatSVG(c)}</div><span>${c}</span></div>
-          <span class="cat-radio"></span>
-        </button>
-      `).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-weight:700;">لا يوجد تصنيف بهذا الاسم</div>';
+      document.getElementById('catSheetList').innerHTML = list.length ? list.map(c => `<button type="button" class="cat-list-item ${c === selectedCategory ? 'active' : ''}" onclick="pickCategoryFromSheet('${c.replace(/'/g, "\\'")}')"><div class="cat-item-right"><div class="cat-item-ico">${getCatSVG(c)}</div><span>${c}</span></div><span class="cat-radio"></span></button>`).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-weight:700;">لا يوجد تصنيف بهذا الاسم</div>';
     }
-    function pickCategoryFromSheet(cat) {
-      selectedCategory = cat;
-      document.getElementById('mCatError').classList.remove('show');
-      document.getElementById('mCatTrigger').classList.remove('error');
-      renderModalPickers();
-      closeCategorySheet();
-    }
+    function pickCategoryFromSheet(cat) { selectedCategory = cat; document.getElementById('mCatError').classList.remove('show'); document.getElementById('mCatTrigger').classList.remove('error'); renderModalPickers(); closeCategorySheet(); }
     function openAddCategoryFromSheet() {
       closeCategorySheet();
-      openDialog({
-        title: 'إضافة تصنيف جديد',
-        fields: [{ id: 'name', label: 'اسم التصنيف', placeholder: 'مثال: بنزين' }],
-        onConfirm: ({ name }) => {
-          const clean = name.trim();
-          if (!clean) { showToast('أدخل اسم التصنيف'); return false; }
-          if (!db.categories.includes(clean)) db.categories.push(clean);
-          selectedCategory = clean;
-          document.getElementById('mCatError').classList.remove('show');
-          document.getElementById('mCatTrigger').classList.remove('error');
-          saveDB(); renderModalPickers(); showToast('تمت إضافة التصنيف');
-        }
-      });
+      openDialog({ title: 'إضافة تصنيف جديد', fields: [{ id: 'name', label: 'اسم التصنيف', placeholder: 'مثال: بنزين' }], onConfirm: ({ name }) => {
+        const clean = name.trim(); if (!clean) { showToast('أدخل اسم التصنيف'); return false; }
+        if (!db.categories.includes(clean)) db.categories.push(clean);
+        selectedCategory = clean; document.getElementById('mCatError').classList.remove('show'); document.getElementById('mCatTrigger').classList.remove('error');
+        saveDB(); renderModalPickers(); showToast('تمت إضافة التصنيف');
+      }});
     }
 
     function toggleTxSearch() { const box = document.getElementById('txSearchBox'); box.classList.toggle('open'); if (box.classList.contains('open')) document.getElementById('txSearchInput').focus(); }
@@ -884,20 +906,28 @@
 
     function setCommitFilter(cf) { commitFilter = cf; document.querySelectorAll('#commitFilterChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.cf === cf)); renderCommitments(); }
 
-    function openAddCommitmentDialog() {
+    function openAddCommitmentDialog(defaultKind = 'installment') {
       const walletOpts = [{ value: 'none', label: 'معزول عن الرصيد' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
-      openDialog({ title: 'إضافة التزام جديد', fields: [
-        { id: 'kind', label: 'النوع', value: 'installment', options: [{ value: 'installment', label: 'قسط' }, { value: "gam'eya", label: 'جمعية' }, { value: 'debt_owed', label: 'دين عليك' }, { value: 'debt_due', label: 'دين ليك' }] },
-        { id: 'title', label: 'الاسم / الجهة / الشخص', placeholder: 'مثال: قسط موبايل أو جمعية' },
-        { id: 'total', label: `الإجمالي (${db.currency})`, type: 'number', placeholder: '0.00' },
-        { id: 'step', label: `قيمة الدفعة المقترحة (${db.currency})`, type: 'number', placeholder: 'اختياري' },
-        { id: 'walletId', label: 'الربط بالمحفظة عند السداد', value: db.wallets[0]?.id || 'none', options: walletOpts }
-      ], onConfirm: ({ kind, title, total, step, walletId }) => {
-        const totalNum = parseFloat(total); if (!title.trim() || !totalNum || totalNum <= 0) { showToast('أدخل الاسم والإجمالي الصحيح'); return false; }
-        const stepNum = parseFloat(step) || 0;
-        db.commitments.unshift({ id: Date.now(), kind, title: title.trim(), total: totalNum, paid: 0, stepAmount: stepNum > 0 ? stepNum : totalNum, walletId: walletId || 'none', payments: [] });
-        saveDB(); render(); showToast('تمت إضافة الالتزام');
-      }});
+      const kindOptions = (defaultKind === 'installment' || defaultKind === "gam'eya")
+        ? [{ value: 'installment', label: 'قسط' }, { value: "gam'eya", label: 'جمعية' }]
+        : [{ value: 'debt_owed', label: 'دين عليك' }, { value: 'debt_due', label: 'دين ليك' }];
+
+      openDialog({
+        title: defaultKind === 'debt_owed' ? 'إضافة دين على شخص' : (defaultKind === 'debt_due' ? 'إضافة دين من شخص' : 'إضافة قسط أو جمعية'),
+        fields: [
+          { id: 'kind', label: 'النوع', value: defaultKind, options: kindOptions },
+          { id: 'title', label: 'الاسم / الجهة / الشخص', placeholder: 'مثال: قسط موبايل أو جمعية' },
+          { id: 'total', label: `الإجمالي (${db.currency})`, type: 'number', placeholder: '0.00' },
+          { id: 'step', label: `قيمة الدفعة المقترحة (${db.currency})`, type: 'number', placeholder: 'اختياري' },
+          { id: 'walletId', label: 'الربط بالمحفظة عند السداد', value: db.wallets[0]?.id || 'none', options: walletOpts }
+        ],
+        onConfirm: ({ kind, title, total, step, walletId }) => {
+          const totalNum = parseFloat(total); if (!title.trim() || !totalNum || totalNum <= 0) { showToast('أدخل الاسم والإجمالي الصحيح'); return false; }
+          const stepNum = parseFloat(step) || 0;
+          db.commitments.unshift({ id: Date.now(), kind, title: title.trim(), total: totalNum, paid: 0, stepAmount: stepNum > 0 ? stepNum : totalNum, walletId: walletId || 'none', payments: [] });
+          saveDB(); render(); showToast('تمت إضافة الالتزام');
+        }
+      });
     }
 
     function openPayCommitmentDialog(id, isFull = false) {
@@ -946,7 +976,6 @@
       const trig = document.getElementById('mCatTrigger'), txt = document.getElementById('mCatTriggerText');
       if (selectedCategory) { txt.textContent = selectedCategory; trig.classList.remove('placeholder'); }
       else { txt.textContent = 'اختار تصنيف'; trig.classList.add('placeholder'); }
-
       document.getElementById('mWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn ${w.id === selectedWallet ? 'active' : ''}" onclick="pickModalWallet('${w.id}')">${w.name}</button>`).join('');
       document.getElementById('mToWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn to ${w.id === selectedToWallet ? 'active' : ''}" onclick="pickModalToWallet('${w.id}')">${w.name}</button>`).join('');
       updateWalletHint();
@@ -983,12 +1012,7 @@
 
     function saveTxFromModal() {
       calcEval(); const amount = parseFloat(document.getElementById('mAmount').value); if (!amount || amount <= 0) { showToast('أدخل مبلغاً صحيحاً'); return; }
-      if (modalType !== 'transfer' && !selectedCategory) {
-        document.getElementById('mCatError').classList.add('show');
-        document.getElementById('mCatTrigger').classList.add('error');
-        showToast('اختار التصنيف أولاً');
-        return;
-      }
+      if (modalType !== 'transfer' && !selectedCategory) { document.getElementById('mCatError').classList.add('show'); document.getElementById('mCatTrigger').classList.add('error'); showToast('اختار التصنيف أولاً'); return; }
       const note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value || new Date().toISOString().split('T')[0], time = document.getElementById('mTime').value || '';
       if (modalType === 'transfer' && selectedWallet === selectedToWallet) { showToast('اختر محفظتين مختلفتين'); return; }
       let preservedType = modalType;
@@ -1083,7 +1107,7 @@
 
     function applyUpdate() { if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' }); window.location.reload(); }
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').then(reg => { reg.addEventListener('updatefound', () => { const newSW = reg.installing; newSW.addEventListener('statechange', () => { if (newSW.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = newSW; document.getElementById('updateBanner').classList.add('show'); } }); }); }).catch(() => {}); }
-    applyTheme(); render();
+    hydrateFabIcons(); applyTheme(); render();
   </script>
 </body>
 </html>
