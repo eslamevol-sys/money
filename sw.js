@@ -1,4 +1,4 @@
-const CACHE_NAME = 'money-app-v9';
+const CACHE_NAME = 'money-app-v__VER__';
 const ASSETS = [
   './',
   './index.html',
