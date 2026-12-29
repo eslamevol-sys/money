@@ -64,8 +64,9 @@
 
     .top-bar { background: linear-gradient(135deg, #2eb872 0%, #22995d 100%); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12); }
     .top-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px 6px; }
-    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 7px; }
     .brand-name { font-size: 19px; font-weight: 800; }
+    .ver-badge { font-size: 10px; background: rgba(0, 0, 0, 0.2); padding: 2px 7px; border-radius: 99px; font-weight: 800; direction: ltr; }
     .backup-badge { font-size: 10px; background: rgba(255, 255, 255, 0.18); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
     .top-actions { display: flex; gap: 8px; align-items: center; }
     .top-btn { background: none; border: none; color: #fff; display: flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; }
@@ -312,7 +313,7 @@
 <body>
 
   <div class="update-banner" id="updateBanner">
-    <span>يتوفر تحديث جديد للتطبيق</span>
+    <span id="updateBannerText">يتوفر تحديث جديد للتطبيق</span>
     <button onclick="applyUpdate()">تحديث الآن</button>
   </div>
 
@@ -325,6 +326,7 @@
           <svg class="svg-ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <span class="brand-name">money</span>
+        <span class="ver-badge" id="verBadge">v__VER__</span>
         <span class="backup-badge" id="backupBadge">محلي</span>
       </div>
       <div class="top-actions">
@@ -747,6 +749,7 @@
   </div>
 
   <script>
+    const APP_VERSION = 'v__VER__';
     const KEY = 'money_master_v18';
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
@@ -1082,6 +1085,9 @@
     }
 
     function render() {
+      document.getElementById('verBadge').textContent = APP_VERSION;
+      document.getElementById('updateBannerText').textContent = `يتوفر تحديث جديد للتطبيق (${APP_VERSION})`;
+
       const hr = new Date().getHours();
       document.getElementById('greetingSub').textContent = hr < 12 ? 'صباح الخير،' : (hr < 18 ? 'مساء الخير،' : 'مساء النور،');
       document.getElementById('greetingName').textContent = db.profileName || 'eslam';
