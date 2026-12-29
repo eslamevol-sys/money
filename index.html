@@ -22,8 +22,8 @@
       --income-bg: #e7f6ee;
       --expense-bg: #fceaea;
       --danger: #e54b6a;
-      --nav-bg: #ffffff;
-      --fab: #1f8e7b;
+      --nav-bg: #d8e5e1;
+      --fab: #1e6f63;
       --shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
     }
 
@@ -35,13 +35,13 @@
       --border: #27322d;
       --income-bg: rgba(46, 184, 114, 0.16);
       --expense-bg: rgba(229, 75, 106, 0.16);
-      --nav-bg: #141b18;
+      --nav-bg: #131d1a;
       --fab: #26a690;
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Tajawal", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 102px; }
     .num { font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
 
     .svg-ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
@@ -53,13 +53,13 @@
 
     .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
     .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active { transform: scale(0.97); }
-    .fab:active { transform: translateY(-13px) scale(0.93) rotate(15deg); }
+    .fab:active { transform: translateY(-15px) scale(0.93) rotate(15deg); }
 
     .update-banner { display: none; background: #1e293b; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; }
     .update-banner.show { display: flex; }
     .update-banner button { background: var(--green); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; cursor: pointer; }
 
-    .toast { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 250; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 250; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .top-bar { background: linear-gradient(135deg, #2eb872 0%, #22995d 100%); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12); }
@@ -209,17 +209,38 @@
     .action-btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
     .action-btn.danger { background: rgba(229, 75, 106, 0.14); color: var(--danger); }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 74px 1fr 1fr; align-items: center; z-index: 40; box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04); }
-    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .nav-item.active { color: var(--green); }
+    /* Reference-inspired Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 74px;
+      background: var(--nav-bg); border-top: 1px solid rgba(28, 92, 82, 0.14);
+      display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr; align-items: center;
+      z-index: 40; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-item {
+      background: none; border: none; color: #5b6d67;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    body.dark .nav-item { color: #8da39c; }
+    .nav-item.active { color: #1b5e54; }
+    body.dark .nav-item.active { color: #4ade80; }
+    .nav-item.active .svg-ico { fill: rgba(27, 94, 84, 0.18); }
+
     .fab-slot { display: flex; justify-content: center; }
-    .fab { width: 60px; height: 60px; border-radius: 50%; background: var(--fab); color: #fff; border: 4px solid var(--bg); display: flex; align-items: center; justify-content: center; transform: translateY(-16px); box-shadow: 0 8px 20px rgba(31, 142, 123, 0.35); cursor: pointer; }
-    .fab.open { transform: translateY(-16px) rotate(45deg); background: #16221e; }
+    .fab {
+      width: 62px; height: 62px; border-radius: 50%;
+      background: var(--fab); color: #fff; border: 4px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transform: translateY(-18px);
+      box-shadow: 0 8px 20px rgba(30, 111, 99, 0.32); cursor: pointer;
+    }
+    .fab.open { transform: translateY(-18px) rotate(45deg); background: #16221e; }
 
     /* FAB Cards Sheet */
     .fab-menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); display: none; z-index: 85; backdrop-filter: blur(2px); }
     .fab-menu-backdrop.open { display: block; }
-    .fab-menu { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); width: min(94vw, 460px); background: var(--card); border: 1px solid var(--border); border-radius: 26px 26px 18px 18px; padding: 14px 14px 16px; box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.22); display: none; flex-direction: column; gap: 10px; z-index: 90; animation: fabPop 0.18s ease forwards; }
+    .fab-menu { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); width: min(94vw, 460px); background: var(--card); border: 1px solid var(--border); border-radius: 26px 26px 18px 18px; padding: 14px 14px 16px; box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.22); display: none; flex-direction: column; gap: 10px; z-index: 90; animation: fabPop 0.18s ease forwards; }
     .fab-menu.open { display: flex; }
     @keyframes fabPop { from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.96); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
     .fab-menu-title { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 2px; color: var(--text); }
@@ -565,27 +586,28 @@
     <button class="action-btn danger" onclick="openResetConfirm()">مسح جميع البيانات</button>
   </section>
 
+  <!-- Reference-inspired Bottom Nav -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-nav="home" onclick="switchTab('home')">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>الرئيسية</span>
     </button>
-    <button class="nav-item" data-nav="budget" onclick="switchTab('budget')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>الميزانية</span>
+    <button class="nav-item" data-nav="tx" onclick="switchTab('tx')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      <span>المعاملات</span>
     </button>
     <div class="fab-slot">
       <button class="fab" id="fabBtn" onclick="toggleFabMenu()" aria-label="إضافة">
         <svg class="svg-ico" style="width:28px;height:28px;stroke-width:2.5;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
-    <button class="nav-item" data-nav="wallets" onclick="switchTab('wallets')">
+    <button class="nav-item" data-nav="budget" onclick="switchTab('budget')">
       <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>المحافظ</span>
+      <span>الميزانية</span>
     </button>
-    <button class="nav-item" data-nav="more" onclick="switchTab('more')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-      <span>المزيد</span>
+    <button class="nav-item" data-nav="wallets" onclick="switchTab('wallets')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+      <span>المحافظ</span>
     </button>
   </nav>
 
@@ -638,7 +660,7 @@
     </button>
   </div>
 
-  <!-- Add/Edit Transaction Sheet (No Merchant field + Category Sheet Trigger) -->
+  <!-- Add/Edit Transaction Sheet -->
   <div class="modal" id="addModal" onclick="if(event.target===this) closeAddModal()">
     <div class="modal-sheet">
       <div class="sheet-grab"></div>
@@ -744,7 +766,7 @@
   </div>
 
   <script>
-    const KEY = 'money_master_v16';
+    const KEY = 'money_master_v17';
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
       transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
@@ -800,7 +822,7 @@
       templates: [], commitments: [], transactions: []
     };
 
-    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v15')) || defaultData;
+    let db = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(localStorage.getItem('money_master_v16')) || defaultData;
     if (!Array.isArray(db.commitments)) db.commitments = [];
     if (!db.profileName) db.profileName = 'eslam';
 
@@ -892,16 +914,36 @@
     function openEditProfileName() { openDialog({ title: 'تعديل اسم الترحيب', fields: [{ id: 'name', label: 'الاسم', value: db.profileName || 'eslam' }], onConfirm: ({ name }) => { const clean = name.trim(); if (!clean) { showToast('أدخل الاسم'); return false; } db.profileName = clean; saveDB(); render(); showToast('تم التحديث'); } }); }
     function openCurrencyDialog() { openDialog({ title: 'اختيار العملة', fields: [{ id: 'cur', label: 'العملة', value: db.currency || 'ج.م', options: [{ value: 'ج.م', label: 'الجنيه المصري (ج.م)' }, { value: 'EGP', label: 'EGP' }, { value: 'SAR', label: 'ريال (SAR)' }, { value: 'USD', label: 'USD' }] }], onConfirm: ({ cur }) => { db.currency = cur; saveDB(); render(); showToast('تم تغيير العملة'); } }); }
 
+    function syncNavActive(key) {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+    }
+
     function switchTab(tab) {
-      closeFabMenu(); document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === tab)); document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      closeFabMenu();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const subTabs = document.getElementById('homeSubTabs'), title = document.getElementById('sectionTitle');
-      if (tab === 'home') { subTabs.style.display = 'flex'; title.style.display = 'none'; switchSubTab('stats'); }
-      else { subTabs.style.display = 'none'; title.style.display = 'block'; title.textContent = { budget: 'الميزانية', wallets: 'المحافظ', more: 'المزيد' }[tab] || ''; document.getElementById('view-' + tab).classList.add('active'); render(); }
+      if (tab === 'home') {
+        syncNavActive('home');
+        subTabs.style.display = 'flex'; title.style.display = 'none'; switchSubTab('stats');
+      } else if (tab === 'tx') {
+        syncNavActive('tx');
+        subTabs.style.display = 'none'; title.style.display = 'none';
+        document.getElementById('view-tx').classList.add('active'); renderTransactions();
+      } else {
+        syncNavActive(tab);
+        subTabs.style.display = 'none'; title.style.display = 'block';
+        title.textContent = { budget: 'الميزانية', wallets: 'المحافظ', more: 'المزيد' }[tab] || '';
+        document.getElementById('view-' + tab).classList.add('active'); render();
+      }
     }
 
     function switchSubTab(sub) {
-      closeFabMenu(); document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub)); document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + sub).classList.add('active'); render();
+      closeFabMenu();
+      document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + sub).classList.add('active');
+      if (sub === 'tx') syncNavActive('tx'); else syncNavActive('home');
+      render();
     }
 
     function setCommitFilter(cf) { commitFilter = cf; document.querySelectorAll('#commitFilterChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.cf === cf)); renderCommitments(); }
