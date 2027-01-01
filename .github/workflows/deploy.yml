@@ -27,9 +27,13 @@ jobs:
       - name: Inject Auto Version
         run: |
           VER="v${{ github.run_number }}"
-          sed -i -E "s/v_{1,2}VER_{1,2}/${VER}/g" index.html
-          sed -i -E "s/money-app-v_{1,2}VER_{1,2}/money-app-${VER}/g" sw.js
-          grep -n "APP_VERSION\|CACHE_NAME" index.html sw.js
+          if [ -f index.html ]; then
+            sed -i -E "s/v_{1,2}VER_{1,2}/${VER}/g" index.html
+          fi
+          if [ -f sw.js ]; then
+            sed -i -E "s/money-app-v_{1,2}VER_{1,2}/money-app-${VER}/g" sw.js
+          fi
+          grep -n "APP_VERSION\|CACHE_NAME" index.html sw.js 2>/dev/null || true
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
