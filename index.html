@@ -383,13 +383,13 @@
         <span class="launcher-ico" id="tileIcoCommit" style="background:#fef3c7;color:#b45309;"></span>
         <span class="launcher-label">الالتزامات</span>
       </button>
-      <button type="button" class="launcher-tile" onclick="switchSubTab('templates')">
-        <span class="launcher-ico" id="tileIcoTpl" style="background:rgba(2,132,199,0.14);color:#0284c7;"></span>
-        <span class="launcher-label">النماذج</span>
-      </button>
       <button type="button" class="launcher-tile" onclick="switchTab('budget')">
         <span class="launcher-ico" id="tileIcoBudget"></span>
         <span class="launcher-label">الميزانية</span>
+      </button>
+      <button type="button" class="launcher-tile" onclick="switchSubTab('templates')">
+        <span class="launcher-ico" id="tileIcoTpl" style="background:rgba(2,132,199,0.14);color:#0284c7;"></span>
+        <span class="launcher-label">النماذج</span>
       </button>
       <button type="button" class="launcher-tile" onclick="switchTab('wallets')">
         <span class="launcher-ico" id="tileIcoWallets" style="background:rgba(124,58,237,0.14);color:#7c3aed;"></span>
@@ -589,12 +589,12 @@
 
   <section id="view-more" class="view">
     <div class="more-grid">
-      <div class="more-item" onclick="openEditProfileName()">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>تعديل الاسم في الترحيب</span>
+      <div class="more-item" onclick="switchTab('budget')">
+        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>الميزانية</span>
         <span class="more-arrow">‹</span>
       </div>
-      <div class="more-item" onclick="switchTab('home');switchSubTab('commitments');">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>الالتزامات</span>
+      <div class="more-item" onclick="openEditProfileName()">
+        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>تعديل الاسم في الترحيب</span>
         <span class="more-arrow">‹</span>
       </div>
       <div class="more-item" onclick="openAddCategoryDialog()">
@@ -636,9 +636,9 @@
         <svg class="svg-ico" style="width:28px;height:28px;stroke-width:2.5;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
-    <button class="nav-item" data-nav="budget" onclick="switchTab('budget')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>الميزانية</span>
+    <button class="nav-item" data-nav="commitments" onclick="switchTab('commitments')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+      <span>الالتزامات</span>
     </button>
     <button class="nav-item" data-nav="wallets" onclick="switchTab('wallets')">
       <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
@@ -831,8 +831,8 @@
 
       document.getElementById('tileIcoTx').innerHTML = SVG_ICONS.transfer;
       document.getElementById('tileIcoCommit').innerHTML = SVG_ICONS.group;
-      document.getElementById('tileIcoTpl').innerHTML = SVG_ICONS.zap;
       document.getElementById('tileIcoBudget').innerHTML = SVG_ICONS.bill;
+      document.getElementById('tileIcoTpl').innerHTML = SVG_ICONS.zap;
       document.getElementById('tileIcoWallets').innerHTML = SVG_ICONS.wallet;
       document.getElementById('tileIcoCats').innerHTML = SVG_ICONS.box;
       document.getElementById('tileIcoBackup').innerHTML = SVG_ICONS.salary;
@@ -973,6 +973,10 @@
       } else if (tab === 'tx') {
         syncNavActive('tx'); subTabs.style.display = 'none'; title.style.display = 'none';
         document.getElementById('view-tx').classList.add('active'); renderTransactions();
+      } else if (tab === 'commitments') {
+        syncNavActive('commitments'); subTabs.style.display = 'none'; title.style.display = 'block';
+        title.textContent = 'الالتزامات';
+        document.getElementById('view-commitments').classList.add('active'); renderCommitments();
       } else {
         syncNavActive(tab); subTabs.style.display = 'none'; title.style.display = 'block';
         title.textContent = { budget: 'الميزانية', wallets: 'المحافظ', more: 'المزيد' }[tab] || '';
@@ -985,7 +989,9 @@
       document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + sub).classList.add('active');
-      if (sub === 'tx') syncNavActive('tx'); else syncNavActive('home');
+      if (sub === 'tx') syncNavActive('tx');
+      else if (sub === 'commitments') syncNavActive('commitments');
+      else syncNavActive('home');
       render();
     }
 
