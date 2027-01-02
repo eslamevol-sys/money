@@ -27,6 +27,7 @@
       --nav-bg: #101b22;
       --fab: #2eb872;
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      --right-rail-w: 54px;
     }
 
     body.dark {
@@ -51,7 +52,8 @@
     .svg-ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico-sm { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .view { display: none; padding: 12px 14px; max-width: 540px; margin: 0 auto; }
+    .view { display: none; padding: 12px 14px 12px calc(var(--right-rail-w) + 18px); max-width: 540px; margin: 0 auto; }
+    body.rail-collapsed .view { padding-left: 50px; }
     .view.active { display: block; animation: viewEnter 0.22s ease; }
     @keyframes viewEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -82,16 +84,83 @@
     .sub-tab.active { color: #fff; border-bottom-color: var(--green); }
     .page-title { padding: 10px 16px; font-size: 16px; font-weight: 800; }
 
+    /* Right Edge Quick Icon Rail */
+    .right-edge-rail {
+      position: fixed;
+      top: 108px;
+      right: 8px;
+      bottom: 92px;
+      width: var(--right-rail-w);
+      background: rgba(16, 27, 34, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 35;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: width 0.2s ease, padding 0.2s ease;
+    }
+    .right-edge-rail.collapsed { width: 36px; padding: 8px 4px; }
+    .right-edge-rail.collapsed .right-edge-btn:not(.rail-toggle),
+    .right-edge-rail.collapsed .rail-sep { display: none; }
+
+    .right-edge-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f7f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease;
+    }
+    .right-edge-btn:active { transform: scale(0.92); }
+    .right-edge-btn.active {
+      background: rgba(46, 184, 114, 0.24);
+      border-color: var(--green);
+      color: #4ade80;
+    }
+    .right-edge-btn.active::before {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--green);
+    }
+    .rail-toggle {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      font-weight: 800;
+      background: rgba(46, 184, 114, 0.18);
+      border-color: rgba(46, 184, 114, 0.35);
+      color: #86efac;
+    }
+    .rail-sep { width: 26px; height: 1px; background: rgba(255, 255, 255, 0.16); margin: 2px 0; }
+    .rail-badge { position: absolute; top: -3px; left: -3px; background: #dc2626; color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 99px; direction: ltr; }
+    .rail-badge.ok { background: #16a34a; }
+
     /* PC Desktop Files & Folders */
     .pc-bar { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 10px; color: var(--desk-text); }
     .pc-bar-title { font-size: 12.5px; font-weight: 800; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
     .pc-desktop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; padding: 6px 2px; }
     .pc-file { position: relative; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; color: var(--desk-text); border: 1px solid transparent; }
     .pc-file:hover, .pc-file.editing { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); }
-    .pc-folder-ico { width: 48px; height: 38px; border-radius: 4px 10px 8px 8px; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
+    .pc-folder-ico { width: 46px; height: 36px; border-radius: 4px 10px 8px 8px; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
     .pc-folder-ico::before { content: ""; position: absolute; top: -5px; right: 0; width: 20px; height: 7px; border-radius: 5px 5px 0 0; background: inherit; filter: brightness(1.12); }
-    .pc-file-ico { width: 42px; height: 46px; border-radius: 6px 14px 6px 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
-    .pc-label { font-size: 11px; font-weight: 700; text-align: center; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75); word-break: break-word; }
+    .pc-file-ico { width: 40px; height: 44px; border-radius: 6px 14px 6px 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
+    .pc-label { font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75); word-break: break-word; }
     .pc-tag { position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; direction: ltr; }
     .pc-tag.ok { background: #16a34a; }
     .pc-move-row { display: none; gap: 4px; }
@@ -205,12 +274,8 @@
     .budget-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .budget-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
     .budget-pct { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--income-bg); color: var(--green-dark); font-weight: 800; margin-right: 6px; }
-    .budget-pct.warn { background: #fef3c7; color: #b45309; }
-    .budget-pct.over { background: #fee2e2; color: #b91c1c; }
     .budget-track { height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
     .budget-fill { height: 100%; background: var(--green); border-radius: 999px; }
-    .budget-fill.warn { background: #f59e0b; }
-    .budget-fill.over { background: #ef4444; }
     .budget-nums { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
     .edit-btn { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--desk-text); cursor: pointer; }
     .card .edit-btn, .budget-head .edit-btn, .metric-row .edit-btn, .commit-card .edit-btn { background: var(--bg); color: var(--desk-text); border-color: var(--border); }
@@ -234,7 +299,6 @@
     .action-btn.ghost { background: var(--bg); color: var(--desk-text); border: 1px solid var(--border); }
     .action-btn.danger { background: rgba(229, 75, 106, 0.22); color: #fda4af; }
 
-    /* Bottom Taskbar (Kept as requested) */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 74px; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr; align-items: center; z-index: 40; padding-bottom: env(safe-area-inset-bottom); }
     .nav-item { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .nav-item.active { color: #4ade80; }
@@ -515,6 +579,39 @@
     <button class="action-btn danger" onclick="openResetConfirm()">مسح جميع البيانات</button>
   </section>
 
+  <aside class="right-edge-rail" id="rightEdgeRail" aria-label="شريط الأيقونات السريع">
+    <button type="button" class="right-edge-btn rail-toggle" id="railToggleBtn" onclick="toggleRightRail()" title="طي / فتح">‹</button>
+    <div class="rail-sep"></div>
+
+    <button type="button" class="right-edge-btn" data-rail="tx" onclick="switchSubTab('tx')" title="المعاملات">
+      <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><polyline points="7 23 3 19 7 15"/></svg>
+    </button>
+
+    <button type="button" class="right-edge-btn" data-rail="commitments" onclick="switchSubTab('commitments')" title="الالتزامات">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+      <span class="rail-badge" id="railCommitBadge" style="display:none;">0</span>
+    </button>
+
+    <button type="button" class="right-edge-btn" data-rail="wallets" onclick="switchTab('wallets')" title="المحافظ">
+      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    </button>
+
+    <button type="button" class="right-edge-btn" data-rail="budget" onclick="switchTab('budget')" title="الميزانية">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    </button>
+
+    <div class="rail-sep"></div>
+
+    <button type="button" class="right-edge-btn" onclick="exportBackup()" title="نسخة احتياطية JSON">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+      <span class="rail-badge ok" id="railBackupDot" style="display:none;">✓</span>
+    </button>
+
+    <button type="button" class="right-edge-btn" onclick="toggleTheme()" title="الوضع الليلي">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </aside>
+
   <nav class="bottom-nav">
     <button class="nav-item active" data-nav="home" onclick="switchTab('home')"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>الرئيسية</span></button>
     <button class="nav-item" data-nav="tx" onclick="switchTab('tx')"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><polyline points="7 23 3 19 7 15"/></svg><span>المعاملات</span></button>
@@ -590,6 +687,7 @@
     const APP_VERSION = 'v__VER__';
     const KEY = 'money_master_v18';
     const DESK_ORDER_KEY = 'money_desktop_order_v1';
+    const RAIL_STATE_KEY = 'money_rail_collapsed_v1';
 
     const SVG_ICONS = {
       folder: '<svg class="svg-ico" style="color:#fff;" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -642,6 +740,39 @@
           </div>
         </div>`;
       }).join('');
+    }
+
+    function applyRightRailState() {
+      const collapsed = localStorage.getItem(RAIL_STATE_KEY) === '1';
+      const rail = document.getElementById('rightEdgeRail');
+      const btn = document.getElementById('railToggleBtn');
+      if (!rail || !btn) return;
+      rail.classList.toggle('collapsed', collapsed);
+      document.body.classList.toggle('rail-collapsed', collapsed);
+      btn.textContent = collapsed ? '›' : '‹';
+    }
+
+    function toggleRightRail() {
+      const willCollapse = localStorage.getItem(RAIL_STATE_KEY) !== '1';
+      localStorage.setItem(RAIL_STATE_KEY, willCollapse ? '1' : '0');
+      applyRightRailState();
+    }
+
+    function syncRightRail(key) {
+      document.querySelectorAll('.right-edge-btn[data-rail]').forEach(b => {
+        b.classList.toggle('active', b.dataset.rail === key);
+      });
+    }
+
+    function updateRailBadges() {
+      const openCommits = db.commitments.filter(c => (c.total - c.paid) > 0).length;
+      const cBadge = document.getElementById('railCommitBadge');
+      if (cBadge) {
+        cBadge.style.display = openCommits > 0 ? 'inline-block' : 'none';
+        cBadge.textContent = openCommits;
+      }
+      const bDot = document.getElementById('railBackupDot');
+      if (bDot) bDot.style.display = db.lastBackup ? 'inline-block' : 'none';
     }
 
     function hydrateIcons() {
@@ -732,7 +863,7 @@
 
     function openEditProfileName() { openDialog({ title: 'تعديل اسم الترحيب', fields: [{ id: 'name', label: 'الاسم', value: db.profileName || 'eslam' }], onConfirm: ({ name }) => { if (!name.trim()) return false; db.profileName = name.trim(); saveDB(); render(); } }); }
     function openCurrencyDialog() { openDialog({ title: 'اختيار العملة', fields: [{ id: 'cur', label: 'العملة', value: db.currency || 'ج.م', options: [{ value: 'ج.م', label: 'الجنيه المصري (ج.م)' }, { value: 'SAR', label: 'ريال (SAR)' }, { value: 'USD', label: 'USD' }] }], onConfirm: ({ cur }) => { db.currency = cur; saveDB(); render(); } }); }
-    function syncNavActive(key) { document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key)); }
+    function syncNavActive(key) { document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key)); syncRightRail(key); }
 
     function switchTab(tab) {
       closeFabMenu(); document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -912,7 +1043,7 @@
       document.getElementById('debtPaid').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0));
       document.getElementById('netOwedToMe').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0));
       document.getElementById('netIOwe').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0));
-      renderDesktopGrid(); renderSixMonthBars(); renderRecentHorizontal(); drawDonut(catSpend, exp); renderCommitments(); renderTransactions();
+      renderDesktopGrid(); renderSixMonthBars(); renderRecentHorizontal(); drawDonut(catSpend, exp); renderCommitments(); renderTransactions(); updateRailBadges();
       document.getElementById('templatesList').innerHTML = db.templates.map(tpl => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${tpl.title}</strong><div style="font-size:12px;color:var(--muted);">${fmt(tpl.amount)}</div></div><button class="action-btn" style="width:auto;padding:8px 14px;margin:0;" onclick="useTemplate(${tpl.id})">إضافة</button></div>`).join('');
       document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => { const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0), pct = limit > 0 ? Math.round((spent / limit) * 100) : 0; return `<div class="budget-card"><div class="budget-head"><div>${name}<span class="budget-pct">${pct}%</span></div><button class="edit-btn" onclick="openEditBudget('${name}')">تعديل</button></div><div class="budget-track"><div class="budget-fill" style="width:${Math.min(100, pct)}%"></div></div><div class="budget-nums"><span>${fmt(spent)}</span><span>${fmt(limit)}</span></div></div>`; }).join('');
       document.getElementById('walletsTotal').textContent = `${db.currency} ${fmt(totalWallets)}`;
@@ -921,7 +1052,7 @@
 
     function applyUpdate() { if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' }); window.location.reload(); }
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').then(reg => { reg.addEventListener('updatefound', () => { const s = reg.installing; s.addEventListener('statechange', () => { if (s.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = s; document.getElementById('updateBanner').classList.add('show'); } }); }); }).catch(() => {}); }
-    hydrateIcons(); applyTheme(); render();
+    hydrateIcons(); applyRightRailState(); applyTheme(); render();
   </script>
 </body>
 </html>
