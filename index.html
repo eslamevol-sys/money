@@ -14,136 +14,121 @@
     :root {
       --green: #2eb872;
       --green-dark: #1f8a53;
-      --bg: #eef2f0;
-      --card: #ffffff;
+      --bg: #16232b;
+      --desktop-tint: radial-gradient(circle at 20% 15%, #23414e 0%, #142028 65%, #0e161c 100%);
+      --card: rgba(255, 255, 255, 0.94);
       --text: #18221e;
+      --desk-text: #f1f7f5;
       --muted: #65726c;
-      --border: #dfe6e2;
+      --border: rgba(255, 255, 255, 0.16);
       --income-bg: #e7f6ee;
       --expense-bg: #fceaea;
       --danger: #e54b6a;
-      --nav-bg: #d8e5e1;
-      --fab: #1e6f63;
-      --shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+      --nav-bg: #101b22;
+      --fab: #2eb872;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
     body.dark {
-      --bg: #0e1311;
-      --card: #18201d;
+      --bg: #0c1216;
+      --desktop-tint: radial-gradient(circle at 75% 15%, #1a2d36 0%, #0d1419 70%);
+      --card: #172026;
       --text: #f3f6f4;
+      --desk-text: #f3f6f4;
       --muted: #9aa6a0;
-      --border: #27322d;
-      --income-bg: rgba(46, 184, 114, 0.16);
-      --expense-bg: rgba(229, 75, 106, 0.16);
-      --nav-bg: #131d1a;
+      --border: #26343d;
+      --income-bg: rgba(46, 184, 114, 0.18);
+      --expense-bg: rgba(229, 75, 106, 0.18);
+      --nav-bg: #090e12;
       --fab: #26a690;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Tajawal", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 102px; }
+    body { background: var(--desktop-tint); background-attachment: fixed; color: var(--text); min-height: 100vh; padding-bottom: 102px; }
     .num { font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
 
     .svg-ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
     .svg-ico-sm { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .view { display: none; padding: 12px 14px; max-width: 540px; margin: 0 auto; }
-    .view.active { display: block; animation: viewEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .view.active { display: block; animation: viewEnter 0.22s ease; }
+    @keyframes viewEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt, .desk-tile { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease, border-color 0.2s ease; }
-    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active, .desk-tile:active { transform: scale(0.96); }
+    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt, .pc-file { transition: transform 0.13s ease, background-color 0.18s ease, border-color 0.18s ease; }
+    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active, .pc-file:active { transform: scale(0.95); }
     .fab:active { transform: translateY(-15px) scale(0.93) rotate(15deg); }
 
-    .update-banner { display: none; background: #1e293b; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; }
+    .update-banner { display: none; background: #0f172a; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(255,255,255,0.12); }
     .update-banner.show { display: flex; }
     .update-banner button { background: var(--green); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; cursor: pointer; }
 
-    .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 250; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,0.28); }
+    .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 250; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .top-bar { background: linear-gradient(135deg, #2eb872 0%, #22995d 100%); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12); }
-    .top-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px 6px; }
+    .top-bar { background: rgba(16, 27, 34, 0.88); backdrop-filter: blur(10px); color: #fff; position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 6px; }
     .brand-wrap { display: flex; align-items: center; gap: 7px; }
-    .brand-name { font-size: 19px; font-weight: 800; }
-    .ver-badge { font-size: 10px; background: rgba(0, 0, 0, 0.2); padding: 2px 7px; border-radius: 99px; font-weight: 800; direction: ltr; }
-    .backup-badge { font-size: 10px; background: rgba(255, 255, 255, 0.18); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+    .brand-name { font-size: 18px; font-weight: 800; }
+    .ver-badge { font-size: 10px; background: rgba(46, 184, 114, 0.25); color: #86efac; padding: 2px 7px; border-radius: 99px; font-weight: 800; direction: ltr; }
+    .backup-badge { font-size: 10px; background: rgba(255, 255, 255, 0.14); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
     .top-actions { display: flex; gap: 8px; align-items: center; }
     .top-btn { background: none; border: none; color: #fff; display: flex; align-items: center; justify-content: center; padding: 4px; cursor: pointer; }
-    .currency-pill { background: rgba(255, 255, 255, 0.18); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .currency-pill { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
 
     .sub-tabs { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 6px; gap: 2px; }
     .sub-tabs::-webkit-scrollbar { display: none; }
-    .sub-tab { flex: 1 0 auto; background: none; border: none; color: rgba(255, 255, 255, 0.85); padding: 10px 10px; font-size: 12.5px; font-weight: 700; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
-    .sub-tab.active { color: #fff; border-bottom-color: #fff; }
-    .page-title { padding: 12px 16px; font-size: 18px; font-weight: 800; }
+    .sub-tab { flex: 1 0 auto; background: none; border: none; color: rgba(255, 255, 255, 0.72); padding: 9px 10px; font-size: 12.5px; font-weight: 700; border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap; }
+    .sub-tab.active { color: #fff; border-bottom-color: var(--green); }
+    .page-title { padding: 10px 16px; font-size: 16px; font-weight: 800; }
 
-    /* Desktop-style Grid */
-    .desk-bar { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 8px; }
-    .desk-bar-title { font-size: 13px; font-weight: 800; color: var(--muted); }
-    .desk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-    .desk-tile { position: relative; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 5px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: var(--shadow); color: var(--text); min-height: 92px; }
-    .desk-tile.editing { border-style: dashed; border-color: var(--green); }
-    .desk-ico { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--income-bg); color: var(--green-dark); }
-    body.dark .desk-ico { color: #4ade80; }
-    .desk-label { font-size: 11px; font-weight: 800; text-align: center; line-height: 1.25; }
-    .desk-badge { position: absolute; top: 5px; left: 5px; background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; direction: ltr; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .desk-badge.ok { background: var(--green); }
-    .desk-move-row { display: none; gap: 4px; margin-top: 2px; }
-    .desk-tile.editing .desk-move-row { display: flex; }
-    .desk-move-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    /* PC Desktop Files & Folders */
+    .pc-bar { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 10px; color: var(--desk-text); }
+    .pc-bar-title { font-size: 12.5px; font-weight: 800; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
+    .pc-desktop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; padding: 6px 2px; }
+    .pc-file { position: relative; border-radius: 10px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; color: var(--desk-text); border: 1px solid transparent; }
+    .pc-file:hover, .pc-file.editing { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); }
+    .pc-folder-ico { width: 48px; height: 38px; border-radius: 4px 10px 8px 8px; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
+    .pc-folder-ico::before { content: ""; position: absolute; top: -5px; right: 0; width: 20px; height: 7px; border-radius: 5px 5px 0 0; background: inherit; filter: brightness(1.12); }
+    .pc-file-ico { width: 42px; height: 46px; border-radius: 6px 14px 6px 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28); }
+    .pc-label { font-size: 11px; font-weight: 700; text-align: center; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75); word-break: break-word; }
+    .pc-tag { position: absolute; top: 2px; left: 2px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 99px; direction: ltr; }
+    .pc-tag.ok { background: #16a34a; }
+    .pc-move-row { display: none; gap: 4px; }
+    .pc-file.editing .pc-move-row { display: flex; }
+    .pc-move-btn { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; width: 22px; height: 22px; border-radius: 5px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    #view-more .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    #view-more .more-item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 96px; font-weight: 800; cursor: pointer; color: var(--text); box-shadow: var(--shadow); }
-    #view-more .more-left { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-    #view-more .more-arrow { display: none; }
-
-    .tx-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .tx-range-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .range-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 8px 6px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .range-btn.active { background: var(--income-bg); color: var(--green-dark); border-color: rgba(46, 184, 114, 0.35); }
-    body.dark .range-btn.active { color: #4ade80; }
-
-    .date-stepper { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .stepper-btn { background: none; border: none; color: var(--text); font-size: 20px; font-weight: 800; padding: 0 6px; cursor: pointer; }
-    .stepper-label { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-
-    .search-box { display: none; margin-bottom: 12px; }
-    .search-box.open { display: block; }
-    .search-box input { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 700; }
-
-    .empty-search-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px 20px; text-align: center; box-shadow: var(--shadow); }
-    .empty-search-ico { width: 66px; height: 66px; margin: 0 auto 14px; border-radius: 18px; background: var(--expense-bg); color: #d97757; display: flex; align-items: center; justify-content: center; }
-
-    .greet-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
+    /* Window Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .greet-card { background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); }
+    body.dark .greet-card { background: #172026; }
     .greet-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .greet-name { font-size: 18px; font-weight: 800; }
-    .avatar-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--income-bg); color: var(--green-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; border: 1px solid rgba(46, 184, 114, 0.3); cursor: pointer; }
+    .greet-name { font-size: 17px; font-weight: 800; }
+    .avatar-circle { width: 40px; height: 40px; border-radius: 10px; background: var(--income-bg); color: var(--green-dark); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; cursor: pointer; }
     body.dark .avatar-circle { color: #4ade80; }
 
-    .bars-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 112px; padding-top: 12px; margin-top: 8px; }
+    .bars-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; height: 108px; padding-top: 10px; margin-top: 8px; }
     .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
-    .bar-track { width: 100%; height: 76px; background: var(--bg); border-radius: 10px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid var(--border); }
-    .bar-fill { width: 100%; background: linear-gradient(180deg, #2eb872, #1f8a53); border-radius: 8px 8px 0 0; min-height: 4px; transition: height 0.45s ease; }
+    .bar-track { width: 100%; height: 72px; background: var(--bg); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
+    .bar-fill { width: 100%; background: linear-gradient(180deg, #2eb872, #1f8a53); border-radius: 6px 6px 0 0; min-height: 4px; }
     .bar-label { font-size: 11px; color: var(--muted); font-weight: 700; }
 
     .h-tx-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .h-tx-row::-webkit-scrollbar { display: none; }
-    .h-tx-card { flex: 0 0 156px; background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px; box-shadow: var(--shadow); cursor: pointer; }
-    .h-tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .h-tx-card { flex: 0 0 152px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px; box-shadow: var(--shadow); cursor: pointer; }
+    .h-tx-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .h-tx-date { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .period-strip { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+    .period-strip { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; }
     .filter-btn { background: var(--income-bg); color: var(--green-dark); border: none; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 12px; cursor: pointer; }
     body.dark .filter-btn { color: #4ade80; }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .stat-box { border-radius: 15px; padding: 13px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .stat-box.inc { background: var(--income-bg); border-color: rgba(46, 184, 114, 0.28); }
-    .stat-box.exp { background: var(--expense-bg); border-color: rgba(229, 75, 106, 0.28); }
-    .stat-box.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.32); }
-    .stat-num { font-size: 21px; font-weight: 800; margin-top: 6px; }
+    .stat-box { border-radius: 14px; padding: 13px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .stat-box.inc { background: var(--income-bg); }
+    .stat-box.exp { background: var(--expense-bg); }
+    .stat-box.warn { background: rgba(245, 158, 11, 0.16); }
+    .stat-num { font-size: 20px; font-weight: 800; margin-top: 6px; }
     .stat-box.inc .stat-num { color: #166534; }
     .stat-box.exp .stat-num { color: #b91c1c; }
     .stat-box.warn .stat-num { color: #b45309; }
@@ -156,31 +141,48 @@
     .legend-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 6px; }
 
-    .metric-row { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .metric-val { font-size: 20px; font-weight: 800; }
+    .metric-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .metric-val { font-size: 19px; font-weight: 800; }
     .metric-dir { font-size: 13px; font-weight: 800; margin-right: 6px; }
     .metric-dir.up { color: #16a34a; }
     .metric-dir.down { color: #dc2626; }
 
-    .chips-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; padding-bottom: 2px; }
+    .tx-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--desk-text); }
+    .tx-range-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .range-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .range-btn.active { background: var(--income-bg); color: var(--green-dark); }
+    body.dark .range-btn.active { color: #4ade80; }
+
+    .date-stepper { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .stepper-btn { background: none; border: none; color: var(--text); font-size: 20px; font-weight: 800; padding: 0 6px; cursor: pointer; }
+    .stepper-label { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
+    .search-box { display: none; margin-bottom: 12px; }
+    .search-box.open { display: block; }
+    .search-box input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 700; }
+
+    .empty-search-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 20px; text-align: center; }
+    .empty-search-ico { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 14px; background: var(--expense-bg); color: #d97757; display: flex; align-items: center; justify-content: center; }
+
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
     .chips-row::-webkit-scrollbar { display: none; }
-    .chip-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .chip-btn.active { background: var(--income-bg); color: var(--green-dark); border-color: rgba(46, 184, 114, 0.35); }
+    .chip-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .chip-btn.active { background: var(--income-bg); color: var(--green-dark); }
     body.dark .chip-btn.active { color: #4ade80; }
 
-    .commit-tag { font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 800; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .commit-tag.done { background: var(--income-bg); color: var(--green-dark); border-color: transparent; }
+    .commit-tag { font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 800; background: var(--bg); color: var(--desk-text); }
+    .commit-tag.done { background: var(--income-bg); color: var(--green-dark); }
     .commit-submeta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 8px; }
-    .commit-pill { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; color: var(--text); }
+    .commit-pill { background: var(--bg); border-radius: 8px; padding: 2px 9px; color: var(--desk-text); }
     .commit-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; font-weight: 700; }
     .commit-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 12px; }
     .commit-history { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); display: none; }
     .commit-card.open .commit-history { display: block; }
     .commit-pay-row { display: flex; justify-content: space-between; padding: 4px 0; }
 
-    .day-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .day-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .day-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
-    .day-num { font-size: 26px; font-weight: 800; line-height: 1; }
+    .day-num { font-size: 25px; font-weight: 800; line-height: 1; }
     .day-sub { font-size: 12px; color: var(--muted); }
     .day-totals { text-align: left; font-weight: 800; font-size: 14px; }
     .day-inc { color: #16a34a; }
@@ -189,35 +191,34 @@
     .tx-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .tx-row:last-child { border-bottom: none; }
     .tx-left { display: flex; align-items: center; gap: 11px; }
-    .tx-badge { width: 40px; height: 40px; border-radius: 12px; background: var(--bg); color: var(--green-dark); display: flex; align-items: center; justify-content: center; }
-    body.dark .tx-badge { color: #4ade80; }
+    .tx-badge { width: 38px; height: 38px; border-radius: 10px; background: var(--bg); color: #fff; display: flex; align-items: center; justify-content: center; }
     .tx-extra { font-size: 11px; color: var(--muted); margin-top: 2px; display: none; }
     .day-card.expanded .tx-extra { display: block; }
     .tx-edit { background: none; border: none; color: var(--green-dark); cursor: pointer; margin-right: 6px; display: flex; }
     body.dark .tx-edit { color: #4ade80; }
     .tx-del { background: none; border: none; color: var(--muted); cursor: pointer; margin-right: 6px; display: flex; }
-    .day-more-btn { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 7px; border-radius: 10px; font-size: 12px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+    .day-more-btn { width: 100%; background: var(--bg); color: var(--desk-text); padding: 7px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; margin-top: 8px; cursor: pointer; }
 
-    .empty-state { text-align: center; padding: 28px 16px; color: var(--muted); }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--desk-text); opacity: 0.85; }
     .empty-state p { font-size: 14px; font-weight: 600; margin-top: 8px; }
 
-    .budget-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; }
+    .budget-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .budget-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
     .budget-pct { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--income-bg); color: var(--green-dark); font-weight: 800; margin-right: 6px; }
     .budget-pct.warn { background: #fef3c7; color: #b45309; }
     .budget-pct.over { background: #fee2e2; color: #b91c1c; }
-    .budget-track { height: 12px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
-    .budget-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease; }
+    .budget-track { height: 11px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .budget-fill { height: 100%; background: var(--green); border-radius: 999px; }
     .budget-fill.warn { background: #f59e0b; }
     .budget-fill.over { background: #ef4444; }
     .budget-nums { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
-    .edit-btn { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+    .edit-btn { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: var(--desk-text); cursor: pointer; }
+    .card .edit-btn, .budget-head .edit-btn, .metric-row .edit-btn, .commit-card .edit-btn { background: var(--bg); color: var(--desk-text); border-color: var(--border); }
 
-    .total-wallet-box { text-align: left; padding: 8px 6px 14px; }
-    .total-wallet-box small { color: var(--muted); font-size: 13px; font-weight: 700; }
-    .total-wallet-box div { font-size: 32px; font-weight: 800; }
-    .wallet-card { border-radius: 18px; padding: 18px 20px; color: #fff; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); }
-    .wallet-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: rgba(255, 255, 255, 0.28); }
+    .total-wallet-box { text-align: left; padding: 8px 6px 14px; color: var(--desk-text); }
+    .total-wallet-box small { opacity: 0.78; font-size: 13px; font-weight: 700; }
+    .total-wallet-box div { font-size: 30px; font-weight: 800; }
+    .wallet-card { border-radius: 16px; padding: 18px 20px; color: #fff; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
     .wallet-card.purple { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .wallet-card.blue { background: linear-gradient(135deg, #0284c7, #0369a1); }
     .wallet-card.teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
@@ -228,107 +229,91 @@
     .wallet-actions { display: flex; justify-content: flex-end; gap: 10px; }
     .wallet-actions button { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    .action-btn { width: 100%; padding: 13px; border-radius: 15px; border: none; background: var(--green); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    .action-btn { width: 100%; padding: 13px; border-radius: 14px; border: none; background: var(--green); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 8px; }
     .action-btn.secondary { background: #0284c7; }
-    .action-btn.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .action-btn.danger { background: rgba(229, 75, 106, 0.14); color: var(--danger); }
+    .action-btn.ghost { background: var(--bg); color: var(--desk-text); border: 1px solid var(--border); }
+    .action-btn.danger { background: rgba(229, 75, 106, 0.22); color: #fda4af; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 74px; background: var(--nav-bg); border-top: 1px solid rgba(28, 92, 82, 0.14); display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr; align-items: center; z-index: 40; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06); padding-bottom: env(safe-area-inset-bottom); }
-    .nav-item { background: none; border: none; color: #5b6d67; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    body.dark .nav-item { color: #8da39c; }
-    .nav-item.active { color: #1b5e54; }
-    body.dark .nav-item.active { color: #4ade80; }
-    .nav-item.active .svg-ico { fill: rgba(27, 94, 84, 0.18); }
-
+    /* Bottom Taskbar (Kept as requested) */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 74px; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr; align-items: center; z-index: 40; padding-bottom: env(safe-area-inset-bottom); }
+    .nav-item { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .nav-item.active { color: #4ade80; }
     .fab-slot { display: flex; justify-content: center; }
-    .fab { width: 62px; height: 62px; border-radius: 50%; background: var(--fab); color: #fff; border: 4px solid var(--bg); display: flex; align-items: center; justify-content: center; transform: translateY(-18px); box-shadow: 0 8px 20px rgba(30, 111, 99, 0.32); cursor: pointer; }
-    .fab.open { transform: translateY(-18px) rotate(45deg); background: #16221e; }
+    .fab { width: 62px; height: 62px; border-radius: 50%; background: var(--fab); color: #fff; border: 4px solid var(--nav-bg); display: flex; align-items: center; justify-content: center; transform: translateY(-18px); box-shadow: 0 8px 20px rgba(46, 184, 114, 0.35); cursor: pointer; }
+    .fab.open { transform: translateY(-18px) rotate(45deg); background: #0f172a; }
 
-    .fab-menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); display: none; z-index: 85; backdrop-filter: blur(2px); }
+    .fab-menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: none; z-index: 85; }
     .fab-menu-backdrop.open { display: block; }
-    .fab-menu { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); width: min(94vw, 460px); background: var(--card); border: 1px solid var(--border); border-radius: 26px 26px 18px 18px; padding: 14px 14px 16px; box-shadow: 0 -8px 34px rgba(0, 0, 0, 0.22); display: none; flex-direction: column; gap: 10px; z-index: 90; animation: fabPop 0.18s ease forwards; }
+    .fab-menu { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); width: min(94vw, 460px); background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 14px; box-shadow: var(--shadow); display: none; flex-direction: column; gap: 10px; z-index: 90; }
     .fab-menu.open { display: flex; }
-    @keyframes fabPop { from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.96); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
-    .fab-menu-title { text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 2px; color: var(--text); }
-    .fab-card-opt { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 18px; padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--text); text-align: right; }
+    .fab-menu-title { text-align: center; font-size: 16px; font-weight: 800; color: var(--desk-text); }
+    .fab-card-opt { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--desk-text); text-align: right; }
     .fab-card-left { display: flex; align-items: center; gap: 12px; }
-    .fab-card-ico { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .fab-card-title { font-size: 15px; font-weight: 800; }
-    .fab-card-sub { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .fab-card-arrow { font-size: 20px; color: var(--muted); font-weight: 700; }
+    .fab-card-ico { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .fab-card-title { font-size: 14.5px; font-weight: 800; }
+    .fab-card-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
 
-    .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 100; display: none; flex-direction: column; justify-content: flex-end; backdrop-filter: blur(2px); }
+    .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); z-index: 100; display: none; flex-direction: column; justify-content: flex-end; }
     .modal.open { display: flex; }
-    .modal-sheet { background: var(--bg); border-radius: 26px 26px 0 0; max-height: 93vh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2); animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .sheet-grab { width: 46px; height: 5px; background: var(--border); border-radius: 99px; margin: 10px auto 6px; }
-    .modal-header { padding: 8px 18px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 19px; color: var(--text); }
-    .sheet-close-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .modal-sheet { background: var(--bg); border-radius: 22px 22px 0 0; max-height: 93vh; overflow-y: auto; }
+    .sheet-grab { width: 44px; height: 5px; background: var(--border); border-radius: 99px; margin: 10px auto 6px; }
+    .modal-header { padding: 8px 18px 12px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 18px; color: var(--desk-text); }
+    .sheet-close-btn { background: var(--card); border: 1px solid var(--border); color: var(--desk-text); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .modal-body { padding: 4px 16px 28px; max-width: 540px; width: 100%; margin: 0 auto; }
 
-    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; margin-bottom: 14px; }
-    .type-btn { padding: 10px 8px; border-radius: 999px; border: none; background: transparent; color: var(--text); font-weight: 800; font-size: 14px; cursor: pointer; }
+    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 5px; background: var(--card); border-radius: 12px; margin-bottom: 12px; }
+    .type-btn { padding: 9px 8px; border-radius: 9px; border: none; background: transparent; color: var(--desk-text); font-weight: 800; font-size: 13.5px; cursor: pointer; }
     .type-btn.active.expense, .type-btn.active.income { background: var(--income-bg); color: var(--green-dark); }
-    .type-btn.active.transfer { background: rgba(2, 132, 199, 0.16); color: #0284c7; }
-    body.dark .type-btn.active.expense, body.dark .type-btn.active.income { color: #4ade80; }
+    .type-btn.active.transfer { background: rgba(2, 132, 199, 0.2); color: #38bdf8; }
 
-    .amount-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .amount-box input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 17px; font-weight: 800; outline: none; text-align: right; }
-    .amount-cur { font-size: 14px; font-weight: 800; color: var(--muted); }
+    .amount-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+    .amount-box input { flex: 1; border: none; background: transparent; color: var(--desk-text); font-size: 17px; font-weight: 800; outline: none; text-align: right; }
+    .amount-cur { font-size: 13.5px; font-weight: 800; color: var(--muted); }
 
-    .field-card { background: var(--card); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .field-card label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-weight: 800; }
-    .field-card input, .field-card textarea { width: 100%; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14.5px; font-weight: 700; outline: none; }
-    .field-card textarea { min-height: 78px; resize: none; }
-    .wallet-bal-hint { font-size: 12px; color: var(--green-dark); font-weight: 700; margin-top: 8px; }
-    body.dark .wallet-bal-hint { color: #4ade80; }
+    .field-card { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--border); }
+    .field-card label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 800; }
+    .field-card input, .field-card textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--desk-text); font-size: 14px; font-weight: 700; outline: none; }
+    .field-card textarea { min-height: 72px; resize: none; }
+    .wallet-bal-hint { font-size: 12px; color: #4ade80; font-weight: 700; margin-top: 6px; }
 
     .pick-row { display: flex; flex-wrap: wrap; gap: 7px; }
-    .pick-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .pick-btn { background: var(--bg); color: var(--desk-text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .pick-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
     .pick-btn.to.active { background: #0284c7; border-color: #0284c7; }
 
-    .cat-trigger { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; font-weight: 800; cursor: pointer; }
-    .cat-trigger.placeholder { color: var(--muted); }
+    .cat-trigger { width: 100%; background: var(--bg); color: var(--desk-text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; cursor: pointer; }
     .cat-trigger.error { border-color: var(--danger); }
     .field-error { color: var(--danger); font-size: 12px; font-weight: 800; margin-top: 6px; display: none; }
     .field-error.show { display: block; }
 
-    .cat-sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 220; display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px); }
+    .cat-sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 220; display: none; align-items: flex-end; justify-content: center; }
     .cat-sheet-overlay.open { display: flex; }
-    .cat-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 520px; border-radius: 26px 26px 0 0; padding: 14px 16px 26px; max-height: 82vh; overflow-y: auto; animation: sheetUp 0.22s ease; }
+    .cat-sheet { background: var(--card); color: var(--desk-text); width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 14px 16px 26px; max-height: 82vh; overflow-y: auto; }
     .cat-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .cat-search-input { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; font-weight: 700; margin-bottom: 12px; outline: none; }
-    .cat-add-inline { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 10px; border: none; background: transparent; color: var(--green-dark); font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
-    body.dark .cat-add-inline { color: #4ade80; }
-
-    .cat-list-item { width: 100%; background: var(--card); border: 1.5px solid var(--border); border-radius: 15px; padding: 12px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: right; color: var(--text); }
-    .cat-list-item.active { border-color: var(--green); background: var(--income-bg); }
-    .cat-item-right { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 14.5px; }
-    .cat-item-ico { width: 38px; height: 38px; border-radius: 11px; background: var(--bg); color: var(--green-dark); display: flex; align-items: center; justify-content: center; }
-    .cat-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; }
-    .cat-list-item.active .cat-radio { border-color: var(--green); }
-    .cat-list-item.active .cat-radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+    .cat-search-input { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--desk-text); font-size: 14px; font-weight: 700; margin-bottom: 10px; outline: none; }
+    .cat-add-inline { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px; border: none; background: transparent; color: #4ade80; font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+    .cat-list-item { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--desk-text); }
+    .cat-list-item.active { border-color: var(--green); }
+    .cat-item-right { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
+    .cat-item-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--card); color: #4ade80; display: flex; align-items: center; justify-content: center; }
 
     .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .seg-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; text-align: center; }
+    .seg-btn { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--desk-text); font-size: 13px; font-weight: 800; cursor: pointer; }
     .seg-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
-    .calc-toggle { background: var(--bg); border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    .calc-toggle { background: var(--bg); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px; }
     .calc-grid { display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .calc-grid.open { display: grid; }
-    .calc-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; }
+    .calc-btn { padding: 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--desk-text); font-size: 15px; font-weight: 800; cursor: pointer; }
     .calc-btn.op { background: var(--income-bg); color: var(--green-dark); }
     .calc-btn.eq { background: var(--green); color: #fff; }
 
-    .dialog-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); display: none; align-items: flex-end; justify-content: center; z-index: 240; backdrop-filter: blur(2px); }
+    .dialog-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; align-items: flex-end; justify-content: center; z-index: 240; }
     .dialog-overlay.open { display: flex; }
-    .dialog-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 520px; border-radius: 24px 24px 0 0; padding: 16px 16px 24px; border-top: 1px solid var(--border); animation: slideUp 0.2s ease; max-height: 86vh; overflow-y: auto; }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .dialog-sheet { background: var(--card); color: var(--desk-text); width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 16px 16px 24px; border-top: 1px solid var(--border); max-height: 86vh; overflow-y: auto; }
     .dialog-handle { width: 42px; height: 5px; background: var(--border); border-radius: 99px; margin: 0 auto 12px; }
     .dialog-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
-    .dialog-msg { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
-    .dialog-fields .field-card { background: var(--bg); border-color: var(--border); }
+    .dialog-msg { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
     .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .dialog-actions .action-btn { margin-top: 0; }
   </style>
@@ -364,13 +349,13 @@
     </div>
 
     <div class="sub-tabs" id="homeSubTabs">
-      <button class="sub-tab active" data-sub="stats" onclick="switchSubTab('stats')">الإحصائيات</button>
+      <button class="sub-tab active" data-sub="stats" onclick="switchSubTab('stats')">سطح المكتب</button>
       <button class="sub-tab" data-sub="tx" onclick="switchSubTab('tx')">المعاملات</button>
       <button class="sub-tab" data-sub="commitments" onclick="switchSubTab('commitments')">الالتزامات</button>
       <button class="sub-tab" data-sub="templates" onclick="switchSubTab('templates')">النماذج</button>
     </div>
 
-    <div class="page-title" id="sectionTitle" style="display:none;"></div>
+    <div class="page-title" id="sectionTitle" style="display:none;color:#fff;"></div>
   </header>
 
   <main id="view-stats" class="view active">
@@ -382,30 +367,23 @@
       <div class="avatar-circle" onclick="openEditProfileName()">E</div>
     </div>
 
-    <div class="desk-bar">
-      <span class="desk-bar-title">اختصارات سطح المكتب</span>
-      <button type="button" class="edit-btn" id="deskEditBtn" onclick="toggleDeskEdit()">ترتيب الأيقونات</button>
+    <div class="pc-bar">
+      <span class="pc-bar-title">📁 ملفات ومجلدات النظام</span>
+      <button type="button" class="edit-btn" id="deskEditBtn" onclick="toggleDeskEdit()">ترتيب الملفات</button>
     </div>
-    <div class="desk-grid" id="desktopGrid"></div>
+    <div class="pc-desktop" id="desktopGrid"></div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
           <div style="font-size:12px;color:var(--muted);font-weight:700;">إجمالي المصروفات هذا الشهر</div>
-          <div style="font-size:26px;font-weight:800;color:#dc2626;"><span class="num" id="monthExpense">0.00</span> <small style="font-size:13px;" id="monthExpenseCur">ج.م</small></div>
+          <div style="font-size:25px;font-weight:800;color:#dc2626;"><span class="num" id="monthExpense">0.00</span> <small style="font-size:13px;" id="monthExpenseCur">ج.م</small></div>
         </div>
-        <button class="filter-btn" onclick="editingTxId=null;openAddModal()">+ إضافة معاملة</button>
+        <button class="filter-btn" onclick="editingTxId=null;openAddModal()">+ معاملة</button>
       </div>
       <div class="bars-grid" id="sixMonthBars"></div>
-      <div style="text-align:left;margin-top:8px;">
-        <button class="edit-btn" onclick="switchSubTab('tx')">عرض كل التفاصيل ‹</button>
-      </div>
     </div>
 
-    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;">
-      <strong style="font-size:14px;">أحدث المعاملات</strong>
-      <button class="edit-btn" onclick="switchSubTab('tx')">عرض الكل</button>
-    </div>
     <div class="h-tx-row" id="recentHorizontalTx"></div>
 
     <div class="period-strip" style="margin-top:12px;">
@@ -429,11 +407,11 @@
 
     <div class="two-col">
       <div class="stat-box exp" style="margin:0;">
-        <div style="font-size:12.5px;font-weight:800;">مصاريف يومية / تشغيلية</div>
+        <div style="font-size:12px;font-weight:800;">مصاريف يومية</div>
         <div class="stat-num"><span class="num" id="dailyExpense">0.00</span></div>
       </div>
       <div class="stat-box warn" style="margin:0;">
-        <div style="font-size:12.5px;font-weight:800;">مصاريف التزامات / أقساط</div>
+        <div style="font-size:12px;font-weight:800;">مصاريف التزامات</div>
         <div class="stat-num"><span class="num" id="commitExpense">0.00</span></div>
       </div>
     </div>
@@ -446,7 +424,6 @@
       </div>
     </div>
 
-    <div style="font-weight:800;margin:10px 2px 8px;">المركز المالي</div>
     <div class="metric-row">
       <div>
         <div style="font-size:12px;color:var(--muted);">الرصيد الابتدائي</div>
@@ -457,69 +434,39 @@
     <div class="metric-row">
       <div>
         <div style="font-size:12px;color:var(--muted);">الرصيد النهائي الحالي</div>
-        <div class="metric-val">
-          <span class="metric-dir up" id="closingDir">▲</span>
-          <span class="num" id="closingBalance">0.00</span>
-        </div>
+        <div class="metric-val"><span class="metric-dir up" id="closingDir">▲</span><span class="num" id="closingBalance">0.00</span></div>
       </div>
       <svg class="svg-ico" style="color:var(--green);" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
     </div>
 
     <div class="two-col">
-      <div class="stat-box inc">
-        <div style="font-size:13px;font-weight:700;">الديون المُستلمة (فلوس عليا)</div>
-        <div class="stat-num"><span class="num" id="debtReceived">0.00</span></div>
-      </div>
-      <div class="stat-box exp">
-        <div style="font-size:13px;font-weight:700;">الديون المدفوعة (فلوس ليا)</div>
-        <div class="stat-num"><span class="num" id="debtPaid">0.00</span></div>
-      </div>
+      <div class="stat-box inc"><div style="font-size:12px;font-weight:700;">الديون المُستلمة</div><div class="stat-num"><span class="num" id="debtReceived">0.00</span></div></div>
+      <div class="stat-box exp"><div style="font-size:12px;font-weight:700;">الديون المدفوعة</div><div class="stat-num"><span class="num" id="debtPaid">0.00</span></div></div>
     </div>
 
     <div class="two-col">
-      <div class="metric-row" style="margin:0;">
-        <div>
-          <div style="font-size:12px;color:var(--muted);">المتبقي ليا (صافي)</div>
-          <div class="metric-val" style="color:#16a34a;"><span class="num" id="netOwedToMe">0.00</span></div>
-        </div>
-      </div>
-      <div class="metric-row" style="margin:0;">
-        <div>
-          <div style="font-size:12px;color:var(--muted);">المتبقي عليا (صافي)</div>
-          <div class="metric-val" style="color:#dc2626;"><span class="num" id="netIOwe">0.00</span></div>
-        </div>
-      </div>
+      <div class="metric-row" style="margin:0;"><div><div style="font-size:12px;color:var(--muted);">المتبقي ليا</div><div class="metric-val" style="color:#16a34a;"><span class="num" id="netOwedToMe">0.00</span></div></div></div>
+      <div class="metric-row" style="margin:0;"><div><div style="font-size:12px;color:var(--muted);">المتبقي عليا</div><div class="metric-val" style="color:#dc2626;"><span class="num" id="netIOwe">0.00</span></div></div></div>
     </div>
   </main>
 
   <section id="view-tx" class="view">
     <div class="tx-header-bar">
-      <h2 style="font-size:20px;font-weight:800;">المعاملات</h2>
-      <button class="top-btn" style="color:var(--text);" onclick="toggleTxSearch()" aria-label="بحث">
-        <svg class="svg-ico" style="width:22px;height:22px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
+      <h2 style="font-size:19px;font-weight:800;">المعاملات</h2>
+      <button class="top-btn" onclick="toggleTxSearch()" aria-label="بحث"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
     </div>
-
     <div class="tx-range-row" id="txRangeRow">
       <button class="range-btn" data-range="day" onclick="setTxRange('day')">يوم</button>
       <button class="range-btn" data-range="week" onclick="setTxRange('week')">أسبوع</button>
       <button class="range-btn active" data-range="month" onclick="setTxRange('month')">شهر</button>
       <button class="range-btn" data-range="all" onclick="setTxRange('all')">الكل</button>
     </div>
-
     <div class="date-stepper">
-      <button class="stepper-btn" onclick="stepTxCursor(-1)" aria-label="السابق">‹</button>
-      <div class="stepper-label" id="txCursorLabel">
-        <svg class="svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span id="txCursorText">يناير 2027</span>
-      </div>
-      <button class="stepper-btn" onclick="stepTxCursor(1)" aria-label="التالي">›</button>
+      <button class="stepper-btn" onclick="stepTxCursor(-1)">‹</button>
+      <div class="stepper-label"><span id="txCursorText">يناير 2027</span></div>
+      <button class="stepper-btn" onclick="stepTxCursor(1)">›</button>
     </div>
-
-    <div class="search-box" id="txSearchBox">
-      <input type="text" id="txSearchInput" placeholder="ابحث بالقسم، الملاحظة، أو المحفظة..." oninput="renderTransactions()" />
-    </div>
-
+    <div class="search-box" id="txSearchBox"><input type="text" id="txSearchInput" placeholder="ابحث بالقسم أو الملاحظة..." oninput="renderTransactions()" /></div>
     <div id="dayGroupsList"></div>
   </section>
 
@@ -531,34 +478,22 @@
       <button class="chip-btn" data-cf="debt_owed" onclick="setCommitFilter('debt_owed')">فلوس عليا</button>
       <button class="chip-btn" data-cf="debt_due" onclick="setCommitFilter('debt_due')">فلوس ليا</button>
     </div>
-
     <div id="commitmentsSummary" class="two-col"></div>
     <div id="commitmentsList"></div>
-
-    <div class="empty-state" id="commitmentsEmpty">
-      <svg class="svg-ico" style="width:42px;height:42px;margin:0 auto;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
-      <p>سجّل أقساطك أو جمعياتك أو فلوسك وتابع السداد الجزئي والكلي</p>
-    </div>
-
+    <div class="empty-state" id="commitmentsEmpty"><p>سجّل أقساطك أو جمعياتك أو فلوسك</p></div>
     <button class="action-btn" onclick="openAddCommitmentDialog('installment')">+ إضافة قسط / جمعية / فلوس</button>
   </section>
 
   <section id="view-templates" class="view">
     <div id="templatesList"></div>
-    <div class="empty-state" id="templatesEmpty">
-      <svg class="svg-ico" style="width:42px;height:42px;margin:0 auto;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <p>النماذج هي معاملات جاهزة للإضافة بضغطة واحدة</p>
-    </div>
+    <div class="empty-state" id="templatesEmpty"><p>النماذج هي معاملات جاهزة للإضافة بضغطة واحدة</p></div>
     <button class="action-btn secondary" onclick="openAddTemplateDialog()">+ إضافة نموذج سريع</button>
   </section>
 
   <section id="view-budget" class="view"><div id="budgetsList"></div></section>
 
   <section id="view-wallets" class="view">
-    <div class="total-wallet-box">
-      <small>إجمالي الرصيد في المحافظ</small>
-      <div><span class="num" id="walletsTotal">0.00</span></div>
-    </div>
+    <div class="total-wallet-box"><small>إجمالي الرصيد في المحافظ</small><div><span class="num" id="walletsTotal">0.00</span></div></div>
     <div id="walletsList"></div>
     <div class="two-col">
       <button class="action-btn" onclick="openAddWalletDialog()">+ محفظة جديدة</button>
@@ -567,199 +502,74 @@
   </section>
 
   <section id="view-more" class="view">
-    <div class="more-grid">
-      <div class="more-item" onclick="switchTab('budget')">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>الميزانية</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="openEditProfileName()">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>تعديل الاسم في الترحيب</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="openAddCategoryDialog()">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>الأقسام</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="switchTab('home');switchSubTab('templates');">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>النماذج</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="exportBackup()">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>نسخة JSON</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="document.getElementById('importInput').click()">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>استرجاع نسخة</span>
-        <span class="more-arrow">‹</span>
-      </div>
-      <div class="more-item" onclick="toggleTheme()" style="grid-column: span 2;">
-        <span class="more-left"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>الوضع الليلي / النهاري</span>
-        <span class="more-arrow">‹</span>
-      </div>
+    <div class="pc-desktop" style="background:rgba(255,255,255,0.04);border-radius:14px;padding:12px;">
+      <div class="pc-file" onclick="switchTab('budget')"><div class="pc-folder-ico" style="background:#eab308;"></div><span class="pc-label">الميزانية</span></div>
+      <div class="pc-file" onclick="openEditProfileName()"><div class="pc-file-ico" style="background:#38bdf8;"></div><span class="pc-label">تعديل الاسم</span></div>
+      <div class="pc-file" onclick="openAddCategoryDialog()"><div class="pc-folder-ico" style="background:#2eb872;"></div><span class="pc-label">الأقسام</span></div>
+      <div class="pc-file" onclick="switchTab('home');switchSubTab('templates');"><div class="pc-file-ico" style="background:#a855f7;"></div><span class="pc-label">النماذج</span></div>
+      <div class="pc-file" onclick="exportBackup()"><div class="pc-file-ico" style="background:#0284c7;"></div><span class="pc-label">JSON.backup</span></div>
+      <div class="pc-file" onclick="document.getElementById('importInput').click()"><div class="pc-file-ico" style="background:#14b8a6;"></div><span class="pc-label">استرجاع</span></div>
+      <div class="pc-file" onclick="toggleTheme()"><div class="pc-file-ico" style="background:#475569;"></div><span class="pc-label">الوضع الليلي</span></div>
     </div>
     <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
     <button class="action-btn danger" onclick="openResetConfirm()">مسح جميع البيانات</button>
   </section>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-nav="home" onclick="switchTab('home')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-item" data-nav="tx" onclick="switchTab('tx')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      <span>المعاملات</span>
-    </button>
-    <div class="fab-slot">
-      <button class="fab" id="fabBtn" onclick="toggleFabMenu()" aria-label="إضافة">
-        <svg class="svg-ico" style="width:28px;height:28px;stroke-width:2.5;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
-    </div>
-    <button class="nav-item" data-nav="commitments" onclick="switchTab('commitments')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
-      <span>الالتزامات</span>
-    </button>
-    <button class="nav-item" data-nav="wallets" onclick="switchTab('wallets')">
-      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
-      <span>المحافظ</span>
-    </button>
+    <button class="nav-item active" data-nav="home" onclick="switchTab('home')"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>الرئيسية</span></button>
+    <button class="nav-item" data-nav="tx" onclick="switchTab('tx')"><svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><polyline points="7 23 3 19 7 15"/></svg><span>المعاملات</span></button>
+    <div class="fab-slot"><button class="fab" id="fabBtn" onclick="toggleFabMenu()" aria-label="إضافة"><svg class="svg-ico" style="width:28px;height:28px;stroke-width:2.5;" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
+    <button class="nav-item" data-nav="commitments" onclick="switchTab('commitments')"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span>الالتزامات</span></button>
+    <button class="nav-item" data-nav="wallets" onclick="switchTab('wallets')"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg><span>المحافظ</span></button>
   </nav>
 
   <div class="fab-menu-backdrop" id="fabBackdrop" onclick="closeFabMenu()"></div>
   <div class="fab-menu" id="fabMenu">
     <div class="fab-menu-title">عايز تضيف إيه؟</div>
-
-    <button class="fab-card-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'expense'})">
-      <div class="fab-card-left">
-        <div class="fab-card-ico" id="fabIcoTx" style="background:var(--income-bg);color:var(--green-dark);"></div>
-        <div>
-          <div class="fab-card-title">إضافة معاملة</div>
-          <div class="fab-card-sub">سجّل مصروف أو دخل أو تحويل.</div>
-        </div>
-      </div>
-      <span class="fab-card-arrow">‹</span>
-    </button>
-
-    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('installment')">
-      <div class="fab-card-left">
-        <div class="fab-card-ico" id="fabIcoInstallment" style="background:#fef3c7;color:#b45309;"></div>
-        <div>
-          <div class="fab-card-title">إضافة قسط أو جمعية</div>
-          <div class="fab-card-sub">تابع الأقساط والجمعيات وسدادها.</div>
-        </div>
-      </div>
-      <span class="fab-card-arrow">‹</span>
-    </button>
-
-    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_owed')">
-      <div class="fab-card-left">
-        <div class="fab-card-ico" id="fabIcoDebtOwed" style="background:var(--expense-bg);color:#dc2626;"></div>
-        <div>
-          <div class="fab-card-title">فلوس عليا</div>
-          <div class="fab-card-sub">مبلغ عليك لحد وسجّل رده جزئي أو كلي.</div>
-        </div>
-      </div>
-      <span class="fab-card-arrow">‹</span>
-    </button>
-
-    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_due')">
-      <div class="fab-card-left">
-        <div class="fab-card-ico" id="fabIcoDebtDue" style="background:rgba(2,132,199,0.14);color:#0284c7;"></div>
-        <div>
-          <div class="fab-card-title">فلوس ليا</div>
-          <div class="fab-card-sub">مبلغ ليك عند حد وتابع تحصيله.</div>
-        </div>
-      </div>
-      <span class="fab-card-arrow">‹</span>
-    </button>
+    <button class="fab-card-opt" onclick="closeFabMenu();editingTxId=null;openAddModal({type:'expense'})"><div class="fab-card-left"><div class="fab-card-ico" id="fabIcoTx" style="background:var(--income-bg);color:var(--green-dark);"></div><div><div class="fab-card-title">إضافة معاملة</div><div class="fab-card-sub">مصروف أو دخل أو تحويل</div></div></div><span>‹</span></button>
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('installment')"><div class="fab-card-left"><div class="fab-card-ico" id="fabIcoInstallment" style="background:#fef3c7;color:#b45309;"></div><div><div class="fab-card-title">إضافة قسط أو جمعية</div><div class="fab-card-sub">متابعة السداد والأقساط</div></div></div><span>‹</span></button>
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_owed')"><div class="fab-card-left"><div class="fab-card-ico" id="fabIcoDebtOwed" style="background:var(--expense-bg);color:#dc2626;"></div><div><div class="fab-card-title">فلوس عليا</div><div class="fab-card-sub">مبلغ عليك لحد</div></div></div><span>‹</span></button>
+    <button class="fab-card-opt" onclick="closeFabMenu();openAddCommitmentDialog('debt_due')"><div class="fab-card-left"><div class="fab-card-ico" id="fabIcoDebtDue" style="background:rgba(2,132,199,0.14);color:#0284c7;"></div><div><div class="fab-card-title">فلوس ليا</div><div class="fab-card-sub">مبلغ ليك عند حد</div></div></div><span>‹</span></button>
   </div>
 
-  <!-- Add/Edit Transaction Sheet -->
   <div class="modal" id="addModal" onclick="if(event.target===this) closeAddModal()">
     <div class="modal-sheet">
       <div class="sheet-grab"></div>
-      <div class="modal-header">
-        <span id="modalTitle">إضافة معاملة</span>
-        <button class="sheet-close-btn" onclick="closeAddModal()" aria-label="إغلاق">✕</button>
-      </div>
+      <div class="modal-header"><span id="modalTitle">إضافة معاملة</span><button class="sheet-close-btn" onclick="closeAddModal()">✕</button></div>
       <div class="modal-body">
         <div class="type-row">
           <button class="type-btn active expense" data-type="expense" onclick="setModalType('expense')">مصروفات</button>
           <button class="type-btn income" data-type="income" onclick="setModalType('income')">دخل</button>
           <button class="type-btn transfer" data-type="transfer" onclick="setModalType('transfer')">تحويلات</button>
         </div>
-
         <div class="field-card">
           <label>المبلغ *</label>
-          <div class="amount-box" style="margin:0;padding:4px 10px;">
-            <input type="text" id="mAmount" placeholder="حدد المبلغ هنا" inputmode="decimal" />
-            <span class="amount-cur" id="mCurLabel">ج.م</span>
-          </div>
+          <div class="amount-box"><input type="text" id="mAmount" placeholder="0.00" inputmode="decimal" /><span class="amount-cur" id="mCurLabel">ج.م</span></div>
           <button type="button" class="calc-toggle" onclick="toggleCalc()">الآلة الحاسبة</button>
           <div class="calc-grid" id="calcGrid">
-            <button class="calc-btn" onclick="calcAppend('7')">7</button>
-            <button class="calc-btn" onclick="calcAppend('8')">8</button>
-            <button class="calc-btn" onclick="calcAppend('9')">9</button>
-            <button class="calc-btn op" onclick="calcAppend('+')">+</button>
-            <button class="calc-btn" onclick="calcAppend('4')">4</button>
-            <button class="calc-btn" onclick="calcAppend('5')">5</button>
-            <button class="calc-btn" onclick="calcAppend('6')">6</button>
-            <button class="calc-btn op" onclick="calcAppend('-')">-</button>
-            <button class="calc-btn" onclick="calcAppend('1')">1</button>
-            <button class="calc-btn" onclick="calcAppend('2')">2</button>
-            <button class="calc-btn" onclick="calcAppend('3')">3</button>
-            <button class="calc-btn op" onclick="calcAppend('*')">×</button>
-            <button class="calc-btn" onclick="calcClear()">C</button>
-            <button class="calc-btn" onclick="calcAppend('0')">0</button>
-            <button class="calc-btn" onclick="calcAppend('.')">.</button>
-            <button class="calc-btn eq" onclick="calcEval()">=</button>
+            <button class="calc-btn" onclick="calcAppend('7')">7</button><button class="calc-btn" onclick="calcAppend('8')">8</button><button class="calc-btn" onclick="calcAppend('9')">9</button><button class="calc-btn op" onclick="calcAppend('+')">+</button>
+            <button class="calc-btn" onclick="calcAppend('4')">4</button><button class="calc-btn" onclick="calcAppend('5')">5</button><button class="calc-btn" onclick="calcAppend('6')">6</button><button class="calc-btn op" onclick="calcAppend('-')">-</button>
+            <button class="calc-btn" onclick="calcAppend('1')">1</button><button class="calc-btn" onclick="calcAppend('2')">2</button><button class="calc-btn" onclick="calcAppend('3')">3</button><button class="calc-btn op" onclick="calcAppend('*')">×</button>
+            <button class="calc-btn" onclick="calcClear()">C</button><button class="calc-btn" onclick="calcAppend('0')">0</button><button class="calc-btn" onclick="calcAppend('.')">.</button><button class="calc-btn eq" onclick="calcEval()">=</button>
           </div>
         </div>
-
         <div class="two-col">
           <div class="field-card" style="margin:0;"><label>التاريخ *</label><input type="date" id="mDate" /></div>
           <div class="field-card" style="margin:0;"><label>الوقت</label><input type="time" id="mTime" /></div>
         </div>
-
-        <div class="field-card" id="mCatCard" style="margin-top:10px;">
-          <label>التصنيف *</label>
-          <button type="button" class="cat-trigger" id="mCatTrigger" onclick="openCategorySheet()">
-            <span id="mCatTriggerText">اختار تصنيف</span>
-            <span>▾</span>
-          </button>
-          <div class="field-error" id="mCatError">الحقل ده مطلوب</div>
-        </div>
-
-        <div class="field-card">
-          <label id="mWalletLabel">المحفظة *</label>
-          <div class="pick-row" id="mWalletPills"></div>
-          <div class="wallet-bal-hint" id="walletBalHint"></div>
-        </div>
-
-        <div class="field-card" id="mToWalletCard" style="display:none;">
-          <label>إلى محفظة *</label>
-          <div class="pick-row" id="mToWalletPills"></div>
-        </div>
-
-        <div class="field-card">
-          <label>ملاحظة (اختياري)</label>
-          <textarea id="mNote" placeholder="أضف ملاحظة"></textarea>
-        </div>
-
+        <div class="field-card" id="mCatCard" style="margin-top:10px;"><label>التصنيف *</label><button type="button" class="cat-trigger" id="mCatTrigger" onclick="openCategorySheet()"><span id="mCatTriggerText">اختار تصنيف</span><span>▾</span></button><div class="field-error" id="mCatError">الحقل ده مطلوب</div></div>
+        <div class="field-card"><label id="mWalletLabel">المحفظة *</label><div class="pick-row" id="mWalletPills"></div><div class="wallet-bal-hint" id="walletBalHint"></div></div>
+        <div class="field-card" id="mToWalletCard" style="display:none;"><label>إلى محفظة *</label><div class="pick-row" id="mToWalletPills"></div></div>
+        <div class="field-card"><label>ملاحظة (اختياري)</label><textarea id="mNote" placeholder="أضف ملاحظة"></textarea></div>
         <button class="action-btn" onclick="saveTxFromModal()">حفظ</button>
       </div>
     </div>
   </div>
 
-  <!-- Category Picker Sheet -->
   <div class="cat-sheet-overlay" id="catSheetOverlay" onclick="if(event.target===this) closeCategorySheet()">
     <div class="cat-sheet">
       <div class="sheet-grab"></div>
-      <div class="cat-sheet-head">
-        <span style="width:34px;"></span>
-        <strong style="font-size:17px;">اختار تصنيف</strong>
-        <button class="sheet-close-btn" onclick="closeCategorySheet()" aria-label="إغلاق">✕</button>
-      </div>
+      <div class="cat-sheet-head"><span style="width:34px;"></span><strong>اختار تصنيف</strong><button class="sheet-close-btn" onclick="closeCategorySheet()">✕</button></div>
       <input type="text" class="cat-search-input" id="catSearchInput" placeholder="ابحث باسم التصنيف" oninput="renderCategorySheet()" />
       <button type="button" class="cat-add-inline" onclick="openAddCategoryFromSheet()">+ إضافة تصنيف جديد</button>
       <div id="catSheetList"></div>
@@ -772,10 +582,7 @@
       <div class="dialog-title" id="dialogTitle"></div>
       <div class="dialog-msg" id="dialogMsg" style="display:none;"></div>
       <div class="dialog-fields" id="dialogFields"></div>
-      <div class="dialog-actions">
-        <button class="action-btn" id="dialogConfirmBtn">حفظ</button>
-        <button class="action-btn ghost" onclick="closeDialog()">إلغاء</button>
-      </div>
+      <div class="dialog-actions"><button class="action-btn" id="dialogConfirmBtn">حفظ</button><button class="action-btn ghost" onclick="closeDialog()">إلغاء</button></div>
     </div>
   </div>
 
@@ -785,18 +592,12 @@
     const DESK_ORDER_KEY = 'money_desktop_order_v1';
 
     const SVG_ICONS = {
-      food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
-      transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
-      bill: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
-      group: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
-      salary: '<svg class="svg-ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
-      transfer: '<svg class="svg-ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
-      box: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+      folder: '<svg class="svg-ico" style="color:#fff;" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+      file: '<svg class="svg-ico" style="color:#fff;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
       wallet: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
-      zap: '<svg class="svg-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-      phone: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
-      moon: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-      search: '<svg class="svg-ico" style="width:32px;height:32px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      group: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+      bill: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>',
+      search: '<svg class="svg-ico" style="width:30px;height:30px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
       edit: '<svg class="svg-ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
       trash: '<svg class="svg-ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
     };
@@ -804,51 +605,40 @@
     const COMMIT_LABELS = { installment: 'قسط', "gam'eya": 'جمعية', debt_owed: 'فلوس عليا', debt_due: 'فلوس ليا' };
     const COMMIT_CATS = ['اقساط شهرية', 'الجمعيات', 'فلوس عليا', 'فلوس ليا', 'التزام'];
 
-    const DESK_TILES = {
-      tx: { label: 'المعاملات', icon: 'transfer', style: '', action: () => switchSubTab('tx') },
-      commitments: { label: 'الالتزامات', icon: 'group', style: 'background:#fef3c7;color:#b45309;', action: () => switchSubTab('commitments') },
-      budget: { label: 'الميزانية', icon: 'bill', style: '', action: () => switchTab('budget') },
-      templates: { label: 'النماذج', icon: 'zap', style: 'background:rgba(2,132,199,0.14);color:#0284c7;', action: () => switchSubTab('templates') },
-      wallets: { label: 'المحافظ', icon: 'wallet', style: 'background:rgba(124,58,237,0.14);color:#7c3aed;', action: () => switchTab('wallets') },
-      cats: { label: 'الأقسام', icon: 'box', style: '', action: () => openAddCategoryDialog() },
-      backup: { label: 'نسخة JSON', icon: 'salary', style: 'background:rgba(2,132,199,0.14);color:#0284c7;', action: () => exportBackup() },
-      theme: { label: 'الوضع الليلي', icon: 'moon', style: 'background:var(--expense-bg);color:#dc2626;', action: () => toggleTheme() }
+    const DESK_FILES = {
+      tx: { label: 'المعاملات', kind: 'folder', color: '#2eb872', action: () => switchSubTab('tx') },
+      commitments: { label: 'الالتزامات', kind: 'folder', color: '#f59e0b', action: () => switchSubTab('commitments') },
+      budget: { label: 'الميزانية', kind: 'folder', color: '#eab308', action: () => switchTab('budget') },
+      templates: { label: 'النماذج', kind: 'file', color: '#38bdf8', action: () => switchSubTab('templates') },
+      wallets: { label: 'المحافظ', kind: 'folder', color: '#8b5cf6', action: () => switchTab('wallets') },
+      cats: { label: 'الأقسام', kind: 'folder', color: '#14b8a6', action: () => openAddCategoryDialog() },
+      backup: { label: 'JSON.backup', kind: 'file', color: '#0284c7', action: () => exportBackup() },
+      theme: { label: 'المظهر', kind: 'file', color: '#64748b', action: () => toggleTheme() }
     };
-    const DEFAULT_DESK_ORDER = ['tx', 'commitments', 'budget', 'templates', 'wallets', 'cats', 'backup', 'theme'];
+    const DEFAULT_ORDER = ['tx', 'commitments', 'budget', 'templates', 'wallets', 'cats', 'backup', 'theme'];
     let deskOrder = JSON.parse(localStorage.getItem(DESK_ORDER_KEY) || 'null');
-    if (!Array.isArray(deskOrder) || deskOrder.length !== DEFAULT_DESK_ORDER.length) deskOrder = [...DEFAULT_DESK_ORDER];
+    if (!Array.isArray(deskOrder) || deskOrder.length !== DEFAULT_ORDER.length) deskOrder = [...DEFAULT_ORDER];
     let deskEditing = false;
 
-    function toggleDeskEdit() {
-      deskEditing = !deskEditing;
-      document.getElementById('deskEditBtn').textContent = deskEditing ? 'تم الحفظ' : 'ترتيب الأيقونات';
-      renderDesktopGrid();
-    }
-
-    function moveDeskTile(idx, dir, ev) {
-      ev.stopPropagation();
-      const target = idx + dir;
-      if (target < 0 || target >= deskOrder.length) return;
-      [deskOrder[idx], deskOrder[target]] = [deskOrder[target], deskOrder[idx]];
-      localStorage.setItem(DESK_ORDER_KEY, JSON.stringify(deskOrder));
-      renderDesktopGrid();
-    }
+    function toggleDeskEdit() { deskEditing = !deskEditing; document.getElementById('deskEditBtn').textContent = deskEditing ? 'حفظ الترتيب' : 'ترتيب الملفات'; renderDesktopGrid(); }
+    function moveDeskTile(idx, dir, ev) { ev.stopPropagation(); const t = idx + dir; if (t < 0 || t >= deskOrder.length) return; [deskOrder[idx], deskOrder[t]] = [deskOrder[t], deskOrder[idx]]; localStorage.setItem(DESK_ORDER_KEY, JSON.stringify(deskOrder)); renderDesktopGrid(); }
 
     function renderDesktopGrid() {
       const openCommits = db.commitments.filter(c => (c.total - c.paid) > 0).length;
       const backupShort = db.lastBackup ? db.lastBackup.split(' ')[0] : '';
       document.getElementById('desktopGrid').innerHTML = deskOrder.map((key, idx) => {
-        const t = DESK_TILES[key]; if (!t) return '';
-        let badge = '';
-        if (key === 'commitments' && openCommits > 0) badge = `<span class="desk-badge">${openCommits}</span>`;
-        if (key === 'backup' && backupShort) badge = `<span class="desk-badge ok">${backupShort}</span>`;
-        return `<div class="desk-tile ${deskEditing ? 'editing' : ''}" onclick="if(!deskEditing) DESK_TILES['${key}'].action()">
-          ${badge}
-          <span class="desk-ico" style="${t.style}">${SVG_ICONS[t.icon]}</span>
-          <span class="desk-label">${t.label}</span>
-          <div class="desk-move-row">
-            <button type="button" class="desk-move-btn" onclick="moveDeskTile(${idx},-1,event)" aria-label="يمين">›</button>
-            <button type="button" class="desk-move-btn" onclick="moveDeskTile(${idx},1,event)" aria-label="يسار">‹</button>
+        const f = DESK_FILES[key]; if (!f) return '';
+        let tag = '';
+        if (key === 'commitments' && openCommits > 0) tag = `<span class="pc-tag">${openCommits}</span>`;
+        if (key === 'backup' && backupShort) tag = `<span class="pc-tag ok">${backupShort}</span>`;
+        const icoClass = f.kind === 'folder' ? 'pc-folder-ico' : 'pc-file-ico';
+        return `<div class="pc-file ${deskEditing ? 'editing' : ''}" onclick="if(!deskEditing) DESK_FILES['${key}'].action()">
+          ${tag}
+          <div class="${icoClass}" style="background:${f.color};">${SVG_ICONS[f.kind]}</div>
+          <span class="pc-label">${f.label}</span>
+          <div class="pc-move-row">
+            <button type="button" class="pc-move-btn" onclick="moveDeskTile(${idx},-1,event)">›</button>
+            <button type="button" class="pc-move-btn" onclick="moveDeskTile(${idx},1,event)">‹</button>
           </div>
         </div>`;
       }).join('');
@@ -858,27 +648,10 @@
       document.getElementById('fabIcoTx').innerHTML = SVG_ICONS.wallet;
       document.getElementById('fabIcoInstallment').innerHTML = SVG_ICONS.group;
       document.getElementById('fabIcoDebtOwed').innerHTML = SVG_ICONS.bill;
-      document.getElementById('fabIcoDebtDue').innerHTML = SVG_ICONS.salary;
-    }
-
-    function getCatSVG(cat) {
-      if (cat === 'الغذاء' || cat === 'أكل البيت') return SVG_ICONS.food;
-      if (cat === 'المواصلات' || cat === 'الأجرة' || cat === 'بنزين') return SVG_ICONS.transport;
-      if (cat === 'اقساط شهرية' || cat === 'فلوس عليا' || cat === 'فلوس ليا' || cat === 'فواتير وخدمات البيت') return SVG_ICONS.bill;
-      if (cat === 'الجمعيات') return SVG_ICONS.group;
-      if (cat === 'مرتب') return SVG_ICONS.salary;
-      if (cat === 'تحويل') return SVG_ICONS.transfer;
-      return SVG_ICONS.box;
-    }
-
-    function getWalletSVG(id) {
-      if (id === 'instapay') return SVG_ICONS.zap;
-      if (id === 'vodafone') return SVG_ICONS.phone;
-      return SVG_ICONS.wallet;
+      document.getElementById('fabIcoDebtDue').innerHTML = SVG_ICONS.file;
     }
 
     const CHART_COLORS = ['#2eb872', '#f59e0b', '#3b82f6', '#e54b6a', '#8b5cf6', '#14b8a6'];
-
     const defaultData = {
       profileName: 'eslam', theme: 'light', currency: 'ج.م', lastBackup: null, filterMonthOnly: false, openingBalance: 0,
       categories: ['سكن (إيجار/قسط)', 'فواتير وخدمات البيت', 'أكل البيت', 'المواصلات', 'بنزين', 'اقساط شهرية', 'الجمعيات', 'مرتب', 'أخرى'],
@@ -896,26 +669,15 @@
     if (!db.profileName) db.profileName = 'eslam';
 
     let modalType = 'expense', editingTxId = null, commitFilter = 'all', waitingSW = null;
-    let selectedCategory = '';
-    let selectedWallet = db.wallets[0]?.id || 'cash';
-    let selectedToWallet = db.wallets[1]?.id || db.wallets[0]?.id || 'instapay';
+    let selectedCategory = '', selectedWallet = db.wallets[0]?.id || 'cash', selectedToWallet = db.wallets[1]?.id || selectedWallet;
     let txRange = 'month', txCursor = new Date();
 
     function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
     function fmt(n) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function isCommitExpense(tx) { return tx.type === 'expense' && (tx.source === 'commitment' || COMMIT_CATS.includes(tx.category)); }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2300); }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2300);
-    }
-
-    function toggleFabMenu() {
-      const menu = document.getElementById('fabMenu'), backdrop = document.getElementById('fabBackdrop'), fab = document.getElementById('fabBtn');
-      const willOpen = !menu.classList.contains('open');
-      menu.classList.toggle('open', willOpen); backdrop.classList.toggle('open', willOpen); fab.classList.toggle('open', willOpen);
-    }
+    function toggleFabMenu() { const m = document.getElementById('fabMenu'), b = document.getElementById('fabBackdrop'), f = document.getElementById('fabBtn'); const o = !m.classList.contains('open'); m.classList.toggle('open', o); b.classList.toggle('open', o); f.classList.toggle('open', o); }
     function closeFabMenu() { document.getElementById('fabMenu').classList.remove('open'); document.getElementById('fabBackdrop').classList.remove('open'); document.getElementById('fabBtn').classList.remove('open'); }
 
     function openDialog({ title, message = '', fields = [], confirmText = 'حفظ', confirmClass = '', onConfirm }) {
@@ -923,7 +685,7 @@
       const msgEl = document.getElementById('dialogMsg'); msgEl.style.display = message ? 'block' : 'none'; msgEl.textContent = message;
       const state = {};
       document.getElementById('dialogFields').innerHTML = fields.map(f => {
-        if (f.options) { state[f.id] = f.value ?? f.options[0]?.value; return `<div class="field-card"><label>${f.label}</label><div class="seg-grid" id="seg_${f.id}">${f.options.map(o => `<button type="button" class="seg-btn ${o.value === state[f.id] ? 'active' : ''}" data-val="${o.value}" onclick="pickSeg('${f.id}','${o.value}',this)">${o.label}</button>`).join('')}</div></div>`; }
+        if (f.options) { state[f.id] = f.value ?? f.options[0]?.value; return `<div class="field-card"><label>${f.label}</label><div class="seg-grid">${f.options.map(o => `<button type="button" class="seg-btn ${o.value === state[f.id] ? 'active' : ''}" onclick="pickSeg('${f.id}','${o.value}',this)">${o.label}</button>`).join('')}</div></div>`; }
         return `<div class="field-card"><label>${f.label}</label><input type="${f.type || 'text'}" id="df_${f.id}" value="${f.value ?? ''}" placeholder="${f.placeholder || ''}" ${f.type === 'number' ? 'step="0.01"' : ''} /></div>`;
       }).join('');
       window.__dialogSegState = state;
@@ -931,7 +693,6 @@
       btn.onclick = () => { const values = { ...window.__dialogSegState }; fields.forEach(f => { if (!f.options) values[f.id] = document.getElementById('df_' + f.id).value; }); if (onConfirm(values) !== false) closeDialog(); };
       document.getElementById('dialogOverlay').classList.add('open');
     }
-
     function pickSeg(id, val, btn) { window.__dialogSegState[id] = val; btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn)); }
     function closeDialog() { document.getElementById('dialogOverlay').classList.remove('open'); }
     function applyTheme() { document.body.classList.toggle('dark', db.theme === 'dark'); }
@@ -940,23 +701,11 @@
 
     function openCategorySheet() { document.getElementById('catSearchInput').value = ''; renderCategorySheet(); document.getElementById('catSheetOverlay').classList.add('open'); }
     function closeCategorySheet() { document.getElementById('catSheetOverlay').classList.remove('open'); }
-    function renderCategorySheet() {
-      const q = (document.getElementById('catSearchInput').value || '').trim().toLowerCase();
-      const list = q ? db.categories.filter(c => c.toLowerCase().includes(q)) : db.categories;
-      document.getElementById('catSheetList').innerHTML = list.length ? list.map(c => `<button type="button" class="cat-list-item ${c === selectedCategory ? 'active' : ''}" onclick="pickCategoryFromSheet('${c.replace(/'/g, "\\'")}')"><div class="cat-item-right"><div class="cat-item-ico">${getCatSVG(c)}</div><span>${c}</span></div><span class="cat-radio"></span></button>`).join('') : '<div style="text-align:center;color:var(--muted);padding:18px;font-weight:700;">لا يوجد تصنيف بهذا الاسم</div>';
-    }
-    function pickCategoryFromSheet(cat) { selectedCategory = cat; document.getElementById('mCatError').classList.remove('show'); document.getElementById('mCatTrigger').classList.remove('error'); renderModalPickers(); closeCategorySheet(); }
-    function openAddCategoryFromSheet() {
-      closeCategorySheet();
-      openDialog({ title: 'إضافة تصنيف جديد', fields: [{ id: 'name', label: 'اسم التصنيف', placeholder: 'مثال: بنزين' }], onConfirm: ({ name }) => {
-        const clean = name.trim(); if (!clean) { showToast('أدخل اسم التصنيف'); return false; }
-        if (!db.categories.includes(clean)) db.categories.push(clean);
-        selectedCategory = clean; document.getElementById('mCatError').classList.remove('show'); document.getElementById('mCatTrigger').classList.remove('error');
-        saveDB(); renderModalPickers(); showToast('تمت إضافة التصنيف');
-      }});
-    }
+    function renderCategorySheet() { const q = (document.getElementById('catSearchInput').value || '').trim().toLowerCase(); const list = q ? db.categories.filter(c => c.toLowerCase().includes(q)) : db.categories; document.getElementById('catSheetList').innerHTML = list.map(c => `<button type="button" class="cat-list-item ${c === selectedCategory ? 'active' : ''}" onclick="pickCategoryFromSheet('${c.replace(/'/g, "\\'")}')"><div class="cat-item-right"><div class="cat-item-ico">${SVG_ICONS.file}</div><span>${c}</span></div><span>●</span></button>`).join(''); }
+    function pickCategoryFromSheet(cat) { selectedCategory = cat; renderModalPickers(); closeCategorySheet(); }
+    function openAddCategoryFromSheet() { closeCategorySheet(); openDialog({ title: 'إضافة تصنيف جديد', fields: [{ id: 'name', label: 'اسم التصنيف' }], onConfirm: ({ name }) => { const clean = name.trim(); if (!clean) return false; if (!db.categories.includes(clean)) db.categories.push(clean); selectedCategory = clean; saveDB(); renderModalPickers(); } }); }
 
-    function toggleTxSearch() { const box = document.getElementById('txSearchBox'); box.classList.toggle('open'); if (box.classList.contains('open')) document.getElementById('txSearchInput').focus(); }
+    function toggleTxSearch() { const b = document.getElementById('txSearchBox'); b.classList.toggle('open'); if (b.classList.contains('open')) document.getElementById('txSearchInput').focus(); }
     function setTxRange(r) { txRange = r; txCursor = new Date(); document.querySelectorAll('#txRangeRow .range-btn').forEach(b => b.classList.toggle('active', b.dataset.range === r)); renderTransactions(); }
     function stepTxCursor(dir) { const d = new Date(txCursor); if (txRange === 'day') d.setDate(d.getDate() + dir); else if (txRange === 'week') d.setDate(d.getDate() + dir * 7); else if (txRange === 'month') d.setMonth(d.getMonth() + dir); txCursor = d; renderTransactions(); }
     function getWalletName(id) { return db.wallets.find(w => w.id === id)?.name || ''; }
@@ -964,339 +713,214 @@
     function renderTransactions() {
       const q = (document.getElementById('txSearchInput')?.value || '').trim().toLowerCase(), labelEl = document.getElementById('txCursorText'), stepper = document.querySelector('.date-stepper');
       let items = [...db.transactions];
-      if (txRange === 'all') { stepper.style.display = 'none'; }
+      if (txRange === 'all') stepper.style.display = 'none';
       else {
         stepper.style.display = 'flex';
         if (txRange === 'day') { const iso = txCursor.toISOString().split('T')[0]; labelEl.textContent = iso; items = items.filter(t => t.date === iso); }
-        else if (txRange === 'week') { const start = new Date(txCursor); start.setDate(start.getDate() - 6); const sIso = start.toISOString().split('T')[0], eIso = txCursor.toISOString().split('T')[0]; labelEl.textContent = `${sIso} ← ${eIso}`; items = items.filter(t => t.date >= sIso && t.date <= eIso); }
+        else if (txRange === 'week') { const s = new Date(txCursor); s.setDate(s.getDate() - 6); const sIso = s.toISOString().split('T')[0], eIso = txCursor.toISOString().split('T')[0]; labelEl.textContent = `${sIso} ← ${eIso}`; items = items.filter(t => t.date >= sIso && t.date <= eIso); }
         else { const ym = `${txCursor.getFullYear()}-${String(txCursor.getMonth() + 1).padStart(2, '0')}`; labelEl.textContent = txCursor.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' }); items = items.filter(t => t.date.startsWith(ym)); }
       }
-      if (q) items = items.filter(t => (t.category || '').toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q) || getWalletName(t.walletId).toLowerCase().includes(q));
+      if (q) items = items.filter(t => (t.category || '').toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q));
       const groups = {};
       items.forEach(t => { if (!groups[t.date]) groups[t.date] = { inc: 0, exp: 0, items: [] }; if (t.type === 'income') groups[t.date].inc += t.amount; if (t.type === 'expense') groups[t.date].exp += t.amount; groups[t.date].items.push(t); });
       const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
       document.getElementById('dayGroupsList').innerHTML = dates.length ? dates.map(d => {
         const g = groups[d], parts = d.split('-');
-        return `<div class="day-card"><div class="day-head"><div><div class="day-num num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div><div class="day-totals"><div class="day-inc"><span class="num">+${fmt(g.inc)}</span></div><div class="day-exp"><span class="num">-${fmt(g.exp)}</span></div></div></div>${g.items.map(t => `<div class="tx-row"><div class="tx-left"><div class="tx-badge">${getCatSVG(t.category)}</div><div><div style="font-weight:700;">${t.category}</div>${t.note ? `<div style="font-size:12px;color:var(--muted);">${t.note}</div>` : ''}<div class="tx-extra">المحفظة: ${getWalletName(t.walletId)} ${t.time ? '• ' + t.time : ''}</div></div></div><div style="display:flex;align-items:center;"><div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div><button class="tx-edit" onclick="openEditTx(${t.id})" title="تعديل">${SVG_ICONS.edit}</button><button class="tx-del" onclick="confirmDeleteTx(${t.id})" title="حذف">${SVG_ICONS.trash}</button></div></div>`).join('')}<button class="day-more-btn" onclick="toggleDayExpand(this)">المزيد من التفاصيل</button></div>`;
-      }).join('') : `<div class="empty-search-card"><div class="empty-search-ico">${SVG_ICONS.search}</div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">مفيش نتائج في الفترة دى</div><div style="font-size:13px;color:var(--muted);margin-bottom:14px;">وسّع الفترة أو اختَر تاريخ تاني.</div><button class="filter-btn" onclick="setTxRange('all')">عرض كل المعاملات</button></div>`;
+        return `<div class="day-card"><div class="day-head"><div><div class="day-num num">${parts[2] || ''}</div><div class="day-sub">${d}</div></div><div class="day-totals"><div class="day-inc">+${fmt(g.inc)}</div><div class="day-exp">-${fmt(g.exp)}</div></div></div>${g.items.map(t => `<div class="tx-row"><div class="tx-left"><div class="tx-badge" style="background:#38bdf8;">${SVG_ICONS.file}</div><div><div style="font-weight:700;">${t.category}</div>${t.note ? `<div style="font-size:12px;color:var(--muted);">${t.note}</div>` : ''}<div class="tx-extra">المحفظة: ${getWalletName(t.walletId)}</div></div></div><div style="display:flex;align-items:center;"><strong style="color:${t.type === 'income' ? '#16a34a' : '#dc2626'}">${fmt(t.amount)}</strong><button class="tx-edit" onclick="openEditTx(${t.id})">${SVG_ICONS.edit}</button><button class="tx-del" onclick="confirmDeleteTx(${t.id})">${SVG_ICONS.trash}</button></div></div>`).join('')}<button class="day-more-btn" onclick="toggleDayExpand(this)">المزيد من التفاصيل</button></div>`;
+      }).join('') : `<div class="empty-search-card"><div class="empty-search-ico">${SVG_ICONS.search}</div><div style="font-weight:800;margin-bottom:8px;">مفيش نتائج في الفترة دى</div><button class="filter-btn" onclick="setTxRange('all')">عرض كل المعاملات</button></div>`;
     }
 
-    function openEditProfileName() { openDialog({ title: 'تعديل اسم الترحيب', fields: [{ id: 'name', label: 'الاسم', value: db.profileName || 'eslam' }], onConfirm: ({ name }) => { const clean = name.trim(); if (!clean) { showToast('أدخل الاسم'); return false; } db.profileName = clean; saveDB(); render(); showToast('تم التحديث'); } }); }
-    function openCurrencyDialog() { openDialog({ title: 'اختيار العملة', fields: [{ id: 'cur', label: 'العملة', value: db.currency || 'ج.م', options: [{ value: 'ج.م', label: 'الجنيه المصري (ج.م)' }, { value: 'EGP', label: 'EGP' }, { value: 'SAR', label: 'ريال (SAR)' }, { value: 'USD', label: 'USD' }] }], onConfirm: ({ cur }) => { db.currency = cur; saveDB(); render(); showToast('تم تغيير العملة'); } }); }
-
+    function openEditProfileName() { openDialog({ title: 'تعديل اسم الترحيب', fields: [{ id: 'name', label: 'الاسم', value: db.profileName || 'eslam' }], onConfirm: ({ name }) => { if (!name.trim()) return false; db.profileName = name.trim(); saveDB(); render(); } }); }
+    function openCurrencyDialog() { openDialog({ title: 'اختيار العملة', fields: [{ id: 'cur', label: 'العملة', value: db.currency || 'ج.م', options: [{ value: 'ج.م', label: 'الجنيه المصري (ج.م)' }, { value: 'SAR', label: 'ريال (SAR)' }, { value: 'USD', label: 'USD' }] }], onConfirm: ({ cur }) => { db.currency = cur; saveDB(); render(); } }); }
     function syncNavActive(key) { document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === key)); }
 
     function switchTab(tab) {
-      closeFabMenu();
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      closeFabMenu(); document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const subTabs = document.getElementById('homeSubTabs'), title = document.getElementById('sectionTitle');
-      if (tab === 'home') {
-        syncNavActive('home'); subTabs.style.display = 'flex'; title.style.display = 'none'; switchSubTab('stats');
-      } else if (tab === 'tx') {
-        syncNavActive('tx'); subTabs.style.display = 'none'; title.style.display = 'none';
-        document.getElementById('view-tx').classList.add('active'); renderTransactions();
-      } else if (tab === 'commitments') {
-        syncNavActive('commitments'); subTabs.style.display = 'none'; title.style.display = 'block';
-        title.textContent = 'الالتزامات';
-        document.getElementById('view-commitments').classList.add('active'); renderCommitments();
-      } else {
-        syncNavActive(tab); subTabs.style.display = 'none'; title.style.display = 'block';
-        title.textContent = { budget: 'الميزانية', wallets: 'المحافظ', more: 'المزيد' }[tab] || '';
-        document.getElementById('view-' + tab).classList.add('active'); render();
-      }
+      if (tab === 'home') { syncNavActive('home'); subTabs.style.display = 'flex'; title.style.display = 'none'; switchSubTab('stats'); }
+      else { syncNavActive(tab); subTabs.style.display = 'none'; title.style.display = 'block'; title.textContent = { tx: 'المعاملات', commitments: 'الالتزامات', budget: 'الميزانية', wallets: 'المحافظ', more: 'المزيد' }[tab] || ''; document.getElementById('view-' + tab).classList.add('active'); render(); }
     }
-
-    function switchSubTab(sub) {
-      closeFabMenu();
-      document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + sub).classList.add('active');
-      if (sub === 'tx') syncNavActive('tx');
-      else if (sub === 'commitments') syncNavActive('commitments');
-      else syncNavActive('home');
-      render();
-    }
-
+    function switchSubTab(sub) { closeFabMenu(); document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.sub === sub)); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-' + sub).classList.add('active'); syncNavActive(sub === 'tx' ? 'tx' : (sub === 'commitments' ? 'commitments' : 'home')); render(); }
     function setCommitFilter(cf) { commitFilter = cf; document.querySelectorAll('#commitFilterChips .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.cf === cf)); renderCommitments(); }
 
     function openAddCommitmentDialog(defaultKind = 'installment') {
       const walletOpts = [{ value: 'none', label: 'معزول عن الرصيد' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
-      const kindOptions = (defaultKind === 'installment' || defaultKind === "gam'eya")
-        ? [{ value: 'installment', label: 'قسط' }, { value: "gam'eya", label: 'جمعية' }]
-        : [{ value: 'debt_owed', label: 'فلوس عليا' }, { value: 'debt_due', label: 'فلوس ليا' }];
-      const today = new Date();
-      const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
-      const defStart = today.toISOString().split('T')[0];
-      const defDue = nextMonth.toISOString().split('T')[0];
-
+      const today = new Date(), next = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
       openDialog({
-        title: defaultKind === 'debt_owed' ? 'فلوس عليا' : (defaultKind === 'debt_due' ? 'فلوس ليا' : 'إضافة قسط أو جمعية'),
+        title: 'إضافة التزام',
         fields: [
-          { id: 'kind', label: 'النوع', value: defaultKind, options: kindOptions },
-          { id: 'title', label: 'الاسم / الجهة / الشخص', placeholder: 'مثال: قسط موبايل أو جمعية' },
-          { id: 'total', label: `الإجمالي (${db.currency})`, type: 'number', placeholder: '0.00' },
-          { id: 'step', label: `قيمة الدفعة المقترحة (${db.currency})`, type: 'number', placeholder: 'اختياري' },
-          { id: 'count', label: 'عدد الأقساط / الأدوار (اختياري)', type: 'number', placeholder: 'مثال: 12' },
-          { id: 'paidOffset', label: 'أقساط مدفوعة مسبقاً (خارج السجل)', type: 'number', value: 0 },
-          { id: 'startDate', label: 'تاريخ أول قسط / البداية', type: 'date', value: defStart },
-          { id: 'dueDate', label: 'تاريخ الاستحقاق القادم', type: 'date', value: defDue },
-          { id: 'walletId', label: 'الربط بالمحفظة عند السداد', value: db.wallets[0]?.id || 'none', options: walletOpts }
+          { id: 'kind', label: 'النوع', value: defaultKind, options: [{ value: 'installment', label: 'قسط' }, { value: "gam'eya", label: 'جمعية' }, { value: 'debt_owed', label: 'فلوس عليا' }, { value: 'debt_due', label: 'فلوس ليا' }] },
+          { id: 'title', label: 'الاسم', placeholder: 'مثال: قسط موبايل' },
+          { id: 'total', label: `الإجمالي (${db.currency})`, type: 'number' },
+          { id: 'step', label: `قيمة الدفعة (${db.currency})`, type: 'number' },
+          { id: 'count', label: 'عدد الأقساط', type: 'number' },
+          { id: 'paidOffset', label: 'أقساط مدفوعة مسبقاً', type: 'number', value: 0 },
+          { id: 'startDate', label: 'تاريخ البداية', type: 'date', value: today.toISOString().split('T')[0] },
+          { id: 'dueDate', label: 'الاستحقاق القادم', type: 'date', value: next.toISOString().split('T')[0] },
+          { id: 'walletId', label: 'المحفظة', value: db.wallets[0]?.id || 'none', options: walletOpts }
         ],
         onConfirm: ({ kind, title, total, step, count, paidOffset, startDate, dueDate, walletId }) => {
-          const totalNum = parseFloat(total); if (!title.trim() || !totalNum || totalNum <= 0) { showToast('أدخل الاسم والإجمالي الصحيح'); return false; }
-          const stepNum = parseFloat(step) || 0;
-          const countNum = Math.max(0, parseInt(count, 10) || 0);
-          const offsetNum = Math.max(0, parseInt(paidOffset, 10) || 0);
-          db.commitments.unshift({
-            id: Date.now(), kind, title: title.trim(), total: totalNum, paid: 0,
-            stepAmount: stepNum > 0 ? stepNum : totalNum,
-            totalCount: countNum, paidCountOffset: offsetNum,
-            startDate: startDate || '', dueDate: dueDate || '',
-            walletId: walletId || 'none', payments: []
-          });
-          saveDB(); render(); showToast('تمت إضافة الالتزام');
+          const totalNum = parseFloat(total); if (!title.trim() || !totalNum) return false;
+          db.commitments.unshift({ id: Date.now(), kind, title: title.trim(), total: totalNum, paid: 0, stepAmount: parseFloat(step) || totalNum, totalCount: parseInt(count, 10) || 0, paidCountOffset: parseInt(paidOffset, 10) || 0, startDate, dueDate, walletId, payments: [] });
+          saveDB(); render(); showToast('تمت الإضافة');
         }
       });
     }
 
     function openEditCommitmentMeta(id) {
       const c = db.commitments.find(x => x.id === id); if (!c) return;
-      openDialog({
-        title: `تعديل بيانات: ${c.title}`,
-        fields: [
-          { id: 'count', label: 'عدد الأقساط / الأدوار', type: 'number', value: c.totalCount || 0 },
-          { id: 'paidOffset', label: 'أقساط مدفوعة مسبقاً (خارج السجل)', type: 'number', value: c.paidCountOffset || 0 },
-          { id: 'startDate', label: 'تاريخ أول قسط / البداية', type: 'date', value: c.startDate || '' },
-          { id: 'dueDate', label: 'تاريخ الاستحقاق القادم', type: 'date', value: c.dueDate || '' },
-          { id: 'step', label: `قيمة الدفعة المقترحة (${db.currency})`, type: 'number', value: c.stepAmount || 0 }
-        ],
-        onConfirm: ({ count, paidOffset, startDate, dueDate, step }) => {
-          c.totalCount = Math.max(0, parseInt(count, 10) || 0);
-          c.paidCountOffset = Math.max(0, parseInt(paidOffset, 10) || 0);
-          c.startDate = startDate || '';
-          c.dueDate = dueDate || '';
-          const stepNum = parseFloat(step);
-          if (stepNum > 0) c.stepAmount = stepNum;
-          saveDB(); render(); showToast('تم التحديث');
-        }
-      });
+      openDialog({ title: `تعديل: ${c.title}`, fields: [
+        { id: 'count', label: 'عدد الأقساط', type: 'number', value: c.totalCount || 0 },
+        { id: 'paidOffset', label: 'أقساط مدفوعة مسبقاً', type: 'number', value: c.paidCountOffset || 0 },
+        { id: 'startDate', label: 'تاريخ البداية', type: 'date', value: c.startDate || '' },
+        { id: 'dueDate', label: 'الاستحقاق القادم', type: 'date', value: c.dueDate || '' },
+        { id: 'step', label: 'قيمة الدفعة', type: 'number', value: c.stepAmount || 0 }
+      ], onConfirm: ({ count, paidOffset, startDate, dueDate, step }) => {
+        c.totalCount = Math.max(0, parseInt(count, 10) || 0); c.paidCountOffset = Math.max(0, parseInt(paidOffset, 10) || 0);
+        c.startDate = startDate || ''; c.dueDate = dueDate || ''; if (parseFloat(step) > 0) c.stepAmount = parseFloat(step);
+        saveDB(); render(); showToast('تم التحديث');
+      }});
     }
 
     function openPayCommitmentDialog(id, isFull = false) {
       const c = db.commitments.find(x => x.id === id); if (!c) return;
-      const remaining = Math.max(0, c.total - c.paid); if (remaining <= 0) { showToast('الالتزام مكتمل بالفعل'); return; }
-      const defaultAmt = isFull ? remaining : Math.min(remaining, c.stepAmount || remaining);
-      const walletOpts = [{ value: 'none', label: 'بدون تأثير (معزول)' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))];
+      const rem = Math.max(0, c.total - c.paid); if (rem <= 0) return;
       const now = new Date(), todayIso = now.toISOString().split('T')[0];
-      openDialog({
-        title: isFull ? `سداد كامل: ${c.title}` : `تسجيل دفعة: ${c.title}`,
-        message: `المتبقي الحالي: ${fmt(remaining)} ${db.currency}`,
-        fields: [
-          { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', value: defaultAmt },
-          { id: 'payDate', label: 'تاريخ الدفع', type: 'date', value: todayIso },
-          { id: 'walletId', label: 'المحفظة', value: c.walletId || 'none', options: walletOpts },
-          { id: 'note', label: 'ملاحظة', placeholder: 'مثال: قسط شهر 9 أو 12' }
-        ],
-        confirmText: isFull ? 'تأكيد السداد الكامل' : 'تسجيل الدفعة',
-        onConfirm: ({ amount, payDate, walletId, note }) => {
-          const amt = parseFloat(amount); if (!amt || amt <= 0) { showToast('أدخل مبلغاً صحيحاً'); return false; }
-          const applied = Math.min(amt, remaining); c.paid += applied;
-          const date = payDate || todayIso;
-          if (!Array.isArray(c.payments)) c.payments = [];
-          c.payments.unshift({ id: Date.now(), amount: applied, date, walletId, note: note.trim() });
-          if (c.dueDate) {
-            const d = new Date(c.dueDate + 'T00:00:00');
-            if (!isNaN(d.getTime())) { d.setMonth(d.getMonth() + 1); c.dueDate = d.toISOString().split('T')[0]; }
-          }
-          if (walletId && walletId !== 'none') {
-            const w = db.wallets.find(x => x.id === walletId), isIncomeSide = c.kind === 'debt_due';
-            if (w) w.balance += isIncomeSide ? applied : -applied;
-            db.transactions.unshift({ id: Date.now() + 1, type: isIncomeSide ? 'income' : 'expense', source: 'commitment', amount: applied, category: COMMIT_LABELS[c.kind] || 'التزام', walletId, toWalletId: null, note: `${c.title}${note.trim() ? ' • ' + note.trim() : ''}`, date, time: now.toTimeString().slice(0, 5) });
-          }
-          saveDB(); render(); showToast('تم تسجيل السداد');
-        }
-      });
+      openDialog({ title: c.title, message: `المتبقي: ${fmt(rem)} ${db.currency}`, fields: [
+        { id: 'amount', label: 'المبلغ', type: 'number', value: isFull ? rem : Math.min(rem, c.stepAmount || rem) },
+        { id: 'payDate', label: 'تاريخ الدفع', type: 'date', value: todayIso },
+        { id: 'walletId', label: 'المحفظة', value: c.walletId || 'none', options: [{ value: 'none', label: 'معزول' }, ...db.wallets.map(w => ({ value: w.id, label: w.name }))] },
+        { id: 'note', label: 'ملاحظة' }
+      ], onConfirm: ({ amount, payDate, walletId, note }) => {
+        const amt = parseFloat(amount); if (!amt) return false;
+        const applied = Math.min(amt, rem); c.paid += applied; const date = payDate || todayIso;
+        if (!Array.isArray(c.payments)) c.payments = [];
+        c.payments.unshift({ id: Date.now(), amount: applied, date, walletId, note: note.trim() });
+        if (walletId !== 'none') { const w = db.wallets.find(x => x.id === walletId); if (w) w.balance += (c.kind === 'debt_due' ? applied : -applied); db.transactions.unshift({ id: Date.now() + 1, type: c.kind === 'debt_due' ? 'income' : 'expense', source: 'commitment', amount: applied, category: COMMIT_LABELS[c.kind] || 'التزام', walletId, note: c.title, date, time: now.toTimeString().slice(0, 5) }); }
+        saveDB(); render(); showToast('تم السداد');
+      }});
     }
 
-    function deleteCommitment(id) { openDialog({ title: 'حذف الالتزام', message: 'سيتم حذف البند من قائمة الالتزامات فقط دون تعديل سجل المعاملات السابق.', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { db.commitments = db.commitments.filter(c => c.id !== id); saveDB(); render(); showToast('تم الحذف'); } }); }
-    function toggleCommitHistory(btn) { const c = btn.closest('.commit-card'); c.classList.toggle('open'); btn.textContent = c.classList.contains('open') ? 'إخفاء الدفعات' : `الدفعات (${c.querySelectorAll('.commit-pay-row').length})`; }
+    function deleteCommitment(id) { openDialog({ title: 'حذف الالتزام', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { db.commitments = db.commitments.filter(c => c.id !== id); saveDB(); render(); } }); }
+    function toggleCommitHistory(btn) { const c = btn.closest('.commit-card'); c.classList.toggle('open'); }
 
     function renderCommitments() {
       const list = commitFilter === 'all' ? db.commitments : db.commitments.filter(c => c.kind === commitFilter);
       const totalRem = list.reduce((s, c) => s + Math.max(0, c.total - c.paid), 0), totalPaid = list.reduce((s, c) => s + c.paid, 0);
-      document.getElementById('commitmentsSummary').innerHTML = `<div class="stat-box exp" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المتبقي</div><div class="stat-num"><span class="num">${fmt(totalRem)}</span></div></div><div class="stat-box inc" style="margin:0;"><div style="font-size:12px;font-weight:700;">إجمالي المسدد</div><div class="stat-num"><span class="num">${fmt(totalPaid)}</span></div></div>`;
+      document.getElementById('commitmentsSummary').innerHTML = `<div class="stat-box exp" style="margin:0;"><div style="font-size:12px;">المتبقي</div><div class="stat-num">${fmt(totalRem)}</div></div><div class="stat-box inc" style="margin:0;"><div style="font-size:12px;">المسدد</div><div class="stat-num">${fmt(totalPaid)}</div></div>`;
       document.getElementById('commitmentsEmpty').style.display = list.length ? 'none' : 'block';
       document.getElementById('commitmentsList').innerHTML = list.map(c => {
         const rem = Math.max(0, c.total - c.paid), pct = c.total > 0 ? Math.min(100, Math.round((c.paid / c.total) * 100)) : 0, done = rem <= 0;
-        const payments = Array.isArray(c.payments) ? c.payments : [];
-        const effectiveCount = (c.paidCountOffset || 0) + payments.length;
-        const countLabel = c.totalCount > 0
-          ? `${c.kind === "gam'eya" ? 'دور' : 'قسط'} ${Math.min(effectiveCount, c.totalCount)} من ${c.totalCount}`
-          : (effectiveCount > 0 ? `دفعات: ${effectiveCount}` : '');
-        const startLabel = c.startDate ? `بدأ: ${c.startDate}` : '';
-        const dueLabel = c.dueDate ? `استحقاق: ${c.dueDate}` : '';
-        const lastPay = payments[0];
-        const lastPayLabel = lastPay ? `آخر دفع: ${lastPay.date} (${fmt(lastPay.amount)})` : '';
-        return `<div class="card commit-card"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${c.title}</strong><span class="commit-tag ${done ? 'done' : ''}">${done ? 'مكتمل' : (COMMIT_LABELS[c.kind] || c.kind)}</span></div><div class="commit-submeta">${countLabel ? `<span class="commit-pill">${countLabel}</span>` : ''}${startLabel ? `<span class="commit-pill">${startLabel}</span>` : ''}${dueLabel ? `<span class="commit-pill">${dueLabel}</span>` : ''}${lastPayLabel ? `<span class="commit-pill">${lastPayLabel}</span>` : ''}<button type="button" class="edit-btn" style="padding:2px 9px;" onclick="openEditCommitmentMeta(${c.id})">تعديل التاريخ/العدد</button></div><div class="budget-track"><div class="budget-fill" style="width:${pct}%"></div></div><div class="commit-meta"><span>مسدد: <span class="num">${fmt(c.paid)}</span> (${pct}%)</span><span>متبقي: <span class="num">${fmt(rem)}</span> / <span class="num">${fmt(c.total)}</span></span></div><div class="commit-actions"><button class="action-btn" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},false)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد دفعة</button><button class="action-btn secondary" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},true)" ${done ? 'disabled style="opacity:0.45;margin:0;"' : ''}>سداد كامل</button><button class="edit-btn" onclick="toggleCommitHistory(this)">الدفعات (${payments.length})</button></div><div class="commit-history">${payments.length ? payments.map(p => `<div class="commit-pay-row"><span>${p.date} ${p.note ? '• ' + p.note : ''}</span><span class="num">${fmt(p.amount)}</span></div>`).join('') : 'لا توجد دفعات مسجلة بعد'}<div style="text-align:left;margin-top:6px;"><button class="tx-del" style="display:inline-flex;" onclick="deleteCommitment(${c.id})">حذف البند</button></div></div></div>`;
+        const payments = c.payments || [], effCount = (c.paidCountOffset || 0) + payments.length;
+        return `<div class="card commit-card"><div style="display:flex;justify-content:space-between;"><strong>${c.title}</strong><span class="commit-tag ${done ? 'done' : ''}">${done ? 'مكتمل' : COMMIT_LABELS[c.kind]}</span></div><div class="commit-submeta">${c.totalCount ? `<span class="commit-pill">قسط ${Math.min(effCount, c.totalCount)}/${c.totalCount}</span>` : ''}${c.startDate ? `<span class="commit-pill">بدأ: ${c.startDate}</span>` : ''}<button class="edit-btn" style="padding:2px 8px;" onclick="openEditCommitmentMeta(${c.id})">تعديل</button></div><div class="budget-track"><div class="budget-fill" style="width:${pct}%"></div></div><div class="commit-meta"><span>مسدد: ${fmt(c.paid)}</span><span>متبقي: ${fmt(rem)}</span></div><div class="commit-actions"><button class="action-btn" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},false)" ${done ? 'disabled' : ''}>دفعة</button><button class="action-btn secondary" style="margin:0;" onclick="openPayCommitmentDialog(${c.id},true)" ${done ? 'disabled' : ''}>كامل</button><button class="edit-btn" onclick="toggleCommitHistory(this)">(${payments.length})</button></div><div class="commit-history">${payments.map(p => `<div class="commit-pay-row"><span>${p.date}</span><span>${fmt(p.amount)}</span></div>`).join('')}<button class="tx-del" onclick="deleteCommitment(${c.id})">حذف</button></div></div>`;
       }).join('');
     }
 
     function toggleCalc() { document.getElementById('calcGrid').classList.toggle('open'); }
-    function calcAppend(val) { document.getElementById('mAmount').value += val; }
+    function calcAppend(v) { document.getElementById('mAmount').value += v; }
     function calcClear() { document.getElementById('mAmount').value = ''; }
     function calcEval() { const el = document.getElementById('mAmount'); try { const s = el.value.replace(/[^0-9+\-*/.]/g, ''); if (!s) return; const r = Function('"use strict";return (' + s + ')')(); if (isFinite(r)) el.value = Math.round(r * 100) / 100; } catch {} }
 
     function renderModalPickers() {
-      const trig = document.getElementById('mCatTrigger'), txt = document.getElementById('mCatTriggerText');
-      if (selectedCategory) { txt.textContent = selectedCategory; trig.classList.remove('placeholder'); }
-      else { txt.textContent = 'اختار تصنيف'; trig.classList.add('placeholder'); }
-      document.getElementById('mWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn ${w.id === selectedWallet ? 'active' : ''}" onclick="pickModalWallet('${w.id}')">${w.name}</button>`).join('');
-      document.getElementById('mToWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn to ${w.id === selectedToWallet ? 'active' : ''}" onclick="pickModalToWallet('${w.id}')">${w.name}</button>`).join('');
-      updateWalletHint();
+      document.getElementById('mCatTriggerText').textContent = selectedCategory || 'اختار تصنيف';
+      document.getElementById('mWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn ${w.id === selectedWallet ? 'active' : ''}" onclick="selectedWallet='${w.id}';renderModalPickers();">${w.name}</button>`).join('');
+      document.getElementById('mToWalletPills').innerHTML = db.wallets.map(w => `<button type="button" class="pick-btn to ${w.id === selectedToWallet ? 'active' : ''}" onclick="selectedToWallet='${w.id}';renderModalPickers();">${w.name}</button>`).join('');
+      const w = db.wallets.find(x => x.id === selectedWallet);
+      document.getElementById('walletBalHint').textContent = w ? `الرصيد: ${fmt(w.balance)} ${db.currency}` : '';
     }
-    function pickModalWallet(id) { selectedWallet = id; renderModalPickers(); }
-    function pickModalToWallet(id) { selectedToWallet = id; renderModalPickers(); }
-    function updateWalletHint() { const w = db.wallets.find(x => x.id === selectedWallet); document.getElementById('walletBalHint').textContent = w ? `الرصيد المتاح: ${fmt(w.balance)} ${db.currency}` : ''; }
 
     function openAddModal(preset = null) {
       modalType = preset?.type || 'expense';
       document.getElementById('modalTitle').textContent = editingTxId !== null ? 'تعديل معاملة' : 'إضافة معاملة';
-      document.getElementById('mCurLabel').textContent = db.currency || 'ج.م';
-      selectedCategory = (preset?.category && db.categories.includes(preset.category)) ? preset.category : '';
-      selectedWallet = db.wallets[0]?.id || 'cash';
-      selectedToWallet = db.wallets[1]?.id || selectedWallet;
+      selectedCategory = preset?.category || '';
       document.getElementById('mAmount').value = preset?.amount || '';
       document.getElementById('mNote').value = preset?.note || '';
-      document.getElementById('mCatError').classList.remove('show');
-      document.getElementById('mCatTrigger').classList.remove('error');
       const now = new Date(); document.getElementById('mDate').value = now.toISOString().split('T')[0]; document.getElementById('mTime').value = now.toTimeString().slice(0, 5);
-      document.getElementById('calcGrid').classList.remove('open');
       setModalType(modalType); renderModalPickers(); document.getElementById('addModal').classList.add('open');
     }
-
     function closeAddModal() { editingTxId = null; document.getElementById('addModal').classList.remove('open'); }
-    function setModalType(t) { modalType = t; document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === t)); document.getElementById('mCatCard').style.display = t === 'transfer' ? 'none' : 'block'; document.getElementById('mToWalletCard').style.display = t === 'transfer' ? 'block' : 'none'; document.getElementById('mWalletLabel').textContent = t === 'transfer' ? 'من محفظة *' : 'المحفظة *'; }
+    function setModalType(t) { modalType = t; document.querySelectorAll('.type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === t)); document.getElementById('mCatCard').style.display = t === 'transfer' ? 'none' : 'block'; document.getElementById('mToWalletCard').style.display = t === 'transfer' ? 'block' : 'none'; }
 
-    function openEditTx(id) {
-      const tx = db.transactions.find(t => t.id === id); if (!tx) return; editingTxId = id;
-      openAddModal({ type: (tx.type === 'debt_in' || tx.type === 'debt_out') ? (tx.type === 'debt_in' ? 'income' : 'expense') : tx.type, amount: tx.amount, category: tx.category, note: tx.note || '' });
-      selectedWallet = tx.walletId || selectedWallet; if (tx.toWalletId) selectedToWallet = tx.toWalletId;
-      document.getElementById('mDate').value = tx.date || new Date().toISOString().split('T')[0]; document.getElementById('mTime').value = tx.time || ''; renderModalPickers();
-    }
-
+    function openEditTx(id) { const tx = db.transactions.find(t => t.id === id); if (!tx) return; editingTxId = id; openAddModal({ type: tx.type, amount: tx.amount, category: tx.category, note: tx.note }); }
     function saveTxFromModal() {
-      calcEval(); const amount = parseFloat(document.getElementById('mAmount').value); if (!amount || amount <= 0) { showToast('أدخل مبلغاً صحيحاً'); return; }
-      if (modalType !== 'transfer' && !selectedCategory) { document.getElementById('mCatError').classList.add('show'); document.getElementById('mCatTrigger').classList.add('error'); showToast('اختار التصنيف أولاً'); return; }
-      const note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value || new Date().toISOString().split('T')[0], time = document.getElementById('mTime').value || '';
-      if (modalType === 'transfer' && selectedWallet === selectedToWallet) { showToast('اختر محفظتين مختلفتين'); return; }
-      let preservedType = modalType, preservedSource = 'manual';
+      calcEval(); const amount = parseFloat(document.getElementById('mAmount').value); if (!amount) return;
+      if (modalType !== 'transfer' && !selectedCategory) { document.getElementById('mCatError').classList.add('show'); return; }
+      const note = document.getElementById('mNote').value.trim(), date = document.getElementById('mDate').value, time = document.getElementById('mTime').value;
       if (editingTxId !== null) {
-        const oldTx = db.transactions.find(t => t.id === editingTxId);
-        if (oldTx) {
-          if (oldTx.type === 'debt_in' || oldTx.type === 'debt_out') preservedType = oldTx.type;
-          if (oldTx.source) preservedSource = oldTx.source;
-          const owFrom = db.wallets.find(w => w.id === oldTx.walletId), owTo = db.wallets.find(w => w.id === oldTx.toWalletId);
-          if ((oldTx.type === 'income' || oldTx.type === 'debt_in') && owFrom) owFrom.balance -= oldTx.amount;
-          if ((oldTx.type === 'expense' || oldTx.type === 'debt_out') && owFrom) owFrom.balance += oldTx.amount;
-          if (oldTx.type === 'transfer' && owFrom && owTo) { owFrom.balance += oldTx.amount; owTo.balance -= oldTx.amount; }
-        }
+        const old = db.transactions.find(t => t.id === editingTxId);
+        if (old) { const ow = db.wallets.find(w => w.id === old.walletId); if (ow) ow.balance += (old.type === 'income' ? -old.amount : old.amount); }
         db.transactions = db.transactions.filter(t => t.id !== editingTxId); editingTxId = null;
       }
       const wFrom = db.wallets.find(w => w.id === selectedWallet), wTo = db.wallets.find(w => w.id === selectedToWallet);
-      if ((preservedType === 'income' || preservedType === 'debt_in') && wFrom) wFrom.balance += amount;
-      if ((preservedType === 'expense' || preservedType === 'debt_out') && wFrom) wFrom.balance -= amount;
-      if (preservedType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
-      db.transactions.unshift({ id: Date.now(), type: preservedType, source: preservedSource, amount, category: preservedType === 'transfer' ? 'تحويل' : selectedCategory, walletId: selectedWallet, toWalletId: preservedType === 'transfer' ? selectedToWallet : null, note, date, time });
-      saveDB(); closeAddModal(); render(); showToast('تم حفظ المعاملة');
+      if (modalType === 'income' && wFrom) wFrom.balance += amount;
+      if (modalType === 'expense' && wFrom) wFrom.balance -= amount;
+      if (modalType === 'transfer' && wFrom && wTo) { wFrom.balance -= amount; wTo.balance += amount; }
+      db.transactions.unshift({ id: Date.now(), type: modalType, amount, category: modalType === 'transfer' ? 'تحويل' : selectedCategory, walletId: selectedWallet, toWalletId: modalType === 'transfer' ? selectedToWallet : null, note, date, time });
+      saveDB(); closeAddModal(); render(); showToast('تم الحفظ');
     }
 
-    function confirmDeleteTx(id) { openDialog({ title: 'حذف المعاملة', message: 'هل أنت متأكد من حذف هذه المعاملة وتعديل رصيد المحفظة؟', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { const tx = db.transactions.find(t => t.id === id); if (tx) { const wFrom = db.wallets.find(w => w.id === tx.walletId), wTo = db.wallets.find(w => w.id === tx.toWalletId); if ((tx.type === 'income' || tx.type === 'debt_in') && wFrom) wFrom.balance -= tx.amount; if ((tx.type === 'expense' || tx.type === 'debt_out') && wFrom) wFrom.balance += tx.amount; if (tx.type === 'transfer' && wFrom && wTo) { wFrom.balance += tx.amount; wTo.balance -= tx.amount; } } db.transactions = db.transactions.filter(t => t.id !== id); saveDB(); render(); showToast('تم الحذف'); } }); }
-    function toggleDayExpand(btn) { const c = btn.closest('.day-card'); c.classList.toggle('expanded'); btn.textContent = c.classList.contains('expanded') ? 'إخفاء التفاصيل' : 'المزيد من التفاصيل'; }
-    function openEditOpeningBalance() { openDialog({ title: 'تعديل الرصيد الابتدائي', fields: [{ id: 'val', label: `القيمة (${db.currency})`, type: 'number', value: db.openingBalance }], onConfirm: ({ val }) => { const n = parseFloat(val); if (isNaN(n)) { showToast('أدخل رقماً صحيحاً'); return false; } db.openingBalance = n; saveDB(); render(); showToast('تم التحديث'); } }); }
-    function openEditBudget(name) { openDialog({ title: `تعديل ميزانية ${name}`, fields: [{ id: 'val', label: `الحد الشهري (${db.currency})`, type: 'number', value: db.budgets[name] || 0 }], onConfirm: ({ val }) => { const n = parseFloat(val); if (isNaN(n) || n < 0) { showToast('أدخل مبلغاً صحيحاً'); return false; } db.budgets[name] = n; saveDB(); render(); showToast('تم تحديث الميزانية'); } }); }
-    function openAddTemplateDialog() { openDialog({ title: 'إضافة نموذج سريع', fields: [{ id: 'title', label: 'اسم النموذج', placeholder: 'مثال: مواصلات' }, { id: 'amount', label: `المبلغ (${db.currency})`, type: 'number', placeholder: '0.00' }, { id: 'category', label: 'القسم', value: db.categories[0], options: db.categories.map(c => ({ value: c, label: c })) }], onConfirm: ({ title, amount, category }) => { const n = parseFloat(amount); if (!title.trim() || !n || n <= 0) { showToast('أكمل البيانات'); return false; } db.templates.push({ id: Date.now(), title: title.trim(), amount: n, category, type: 'expense' }); saveDB(); render(); showToast('تمت إضافة النموذج'); } }); }
-    function useTemplate(id) { const tpl = db.templates.find(t => t.id === id); if (tpl) { editingTxId = null; openAddModal({ type: tpl.type, amount: tpl.amount, category: tpl.category, note: tpl.title }); } }
-    function openAddWalletDialog() { openDialog({ title: 'إضافة محفظة جديدة', fields: [{ id: 'name', label: 'اسم المحفظة', placeholder: 'مثال: فودافون كاش' }, { id: 'balance', label: `الرصيد الابتدائي (${db.currency})`, type: 'number', value: 0 }], onConfirm: ({ name, balance }) => { if (!name.trim()) { showToast('أدخل اسم المحفظة'); return false; } const colors = ['purple', 'blue', 'teal', 'slate']; db.wallets.push({ id: 'w_' + Date.now(), name: name.trim(), balance: parseFloat(balance) || 0, hidden: false, color: colors[db.wallets.length % colors.length] }); saveDB(); render(); showToast('تمت إضافة المحفظة'); } }); }
+    function confirmDeleteTx(id) { openDialog({ title: 'حذف المعاملة', confirmText: 'حذف', confirmClass: 'danger', onConfirm: () => { const tx = db.transactions.find(t => t.id === id); if (tx) { const ow = db.wallets.find(w => w.id === tx.walletId); if (ow) ow.balance += (tx.type === 'income' ? -tx.amount : tx.amount); } db.transactions = db.transactions.filter(t => t.id !== id); saveDB(); render(); } }); }
+    function toggleDayExpand(btn) { btn.closest('.day-card').classList.toggle('expanded'); }
+    function openEditOpeningBalance() { openDialog({ title: 'الرصيد الابتدائي', fields: [{ id: 'val', label: 'القيمة', type: 'number', value: db.openingBalance }], onConfirm: ({ val }) => { db.openingBalance = parseFloat(val) || 0; saveDB(); render(); } }); }
+    function openEditBudget(name) { openDialog({ title: name, fields: [{ id: 'val', label: 'الحد', type: 'number', value: db.budgets[name] || 0 }], onConfirm: ({ val }) => { db.budgets[name] = parseFloat(val) || 0; saveDB(); render(); } }); }
+    function openAddTemplateDialog() { openDialog({ title: 'نموذج جديد', fields: [{ id: 'title', label: 'الاسم' }, { id: 'amount', label: 'المبلغ', type: 'number' }, { id: 'category', label: 'القسم', value: db.categories[0], options: db.categories.map(c => ({ value: c, label: c })) }], onConfirm: ({ title, amount, category }) => { if (!title.trim() || !parseFloat(amount)) return false; db.templates.push({ id: Date.now(), title: title.trim(), amount: parseFloat(amount), category, type: 'expense' }); saveDB(); render(); } }); }
+    function useTemplate(id) { const tpl = db.templates.find(t => t.id === id); if (tpl) openAddModal({ type: tpl.type, amount: tpl.amount, category: tpl.category, note: tpl.title }); }
+    function openAddWalletDialog() { openDialog({ title: 'محفظة جديدة', fields: [{ id: 'name', label: 'الاسم' }, { id: 'balance', label: 'الرصيد', type: 'number', value: 0 }], onConfirm: ({ name, balance }) => { if (!name.trim()) return false; db.wallets.push({ id: 'w_' + Date.now(), name: name.trim(), balance: parseFloat(balance) || 0, hidden: false, color: 'slate' }); saveDB(); render(); } }); }
     function toggleWalletHide(id) { const w = db.wallets.find(x => x.id === id); if (w) { w.hidden = !w.hidden; saveDB(); render(); } }
-    function openAddCategoryDialog() { openDialog({ title: 'إضافة قسم جديد', fields: [{ id: 'name', label: 'اسم القسم', placeholder: 'مثال: بنزين' }], onConfirm: ({ name }) => { const clean = name.trim(); if (!clean) { showToast('أدخل اسم القسم'); return false; } if (db.categories.includes(clean)) { showToast('القسم موجود'); return false; } db.categories.push(clean); saveDB(); showToast('تمت إضافة القسم'); } }); }
-    function openResetConfirm() { openDialog({ title: 'مسح جميع البيانات', message: 'سيتم حذف كل المعاملات والالتزامات والمحافظ المضافة والرجوع للوضع الافتراضي.', confirmText: 'مسح الكل', confirmClass: 'danger', onConfirm: () => { db = JSON.parse(JSON.stringify(defaultData)); saveDB(); render(); showToast('تم مسح البيانات'); } }); }
+    function openAddCategoryDialog() { openDialog({ title: 'قسم جديد', fields: [{ id: 'name', label: 'الاسم' }], onConfirm: ({ name }) => { if (!name.trim()) return false; if (!db.categories.includes(name.trim())) db.categories.push(name.trim()); saveDB(); } }); }
+    function openResetConfirm() { openDialog({ title: 'مسح الكل', confirmText: 'مسح', confirmClass: 'danger', onConfirm: () => { db = JSON.parse(JSON.stringify(defaultData)); saveDB(); render(); } }); }
 
-    function exportBackup() { const now = new Date(), pad = n => String(n).padStart(2, '0'); const stamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}`; db.lastBackup = `${pad(now.getDate())}/${pad(now.getMonth()+1)} ${pad(now.getHours())}:${pad(now.getMinutes())}`; saveDB(); const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `money_${stamp}.json`; a.click(); render(); showToast('تم حفظ النسخة الاحتياطية'); }
-    function importBackup(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); if (parsed && Array.isArray(parsed.transactions)) { if (!Array.isArray(parsed.commitments)) parsed.commitments = []; db = parsed; saveDB(); applyTheme(); render(); showToast('تم استرجاع البيانات'); } else { showToast('ملف غير صالح'); } } catch { showToast('خطأ في قراءة الملف'); } }; reader.readAsText(file); }
+    function exportBackup() { const now = new Date(), pad = n => String(n).padStart(2, '0'); db.lastBackup = `${pad(now.getDate())}/${pad(now.getMonth()+1)} ${pad(now.getHours())}:${pad(now.getMinutes())}`; saveDB(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `money_${now.toISOString().slice(0,10)}.json`; a.click(); render(); showToast('تم حفظ النسخة'); }
+    function importBackup(e) { const file = e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.transactions)) { db = p; saveDB(); applyTheme(); render(); } } catch {} }; r.readAsText(file); }
 
-    function drawDonut(catSpend, totalExp) { const canvas = document.getElementById('donutCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height); const entries = Object.entries(catSpend).sort((a, b) => b[1] - a[1]).slice(0, 5), cx = 60, cy = 60, r = 46; if (!entries.length || totalExp <= 0) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 18; ctx.stroke(); document.getElementById('donutLegend').innerHTML = '<span style="color:var(--muted);">لا توجد مصاريف لعرض الرسم</span>'; return; } let start = -Math.PI / 2, legendHtml = ''; entries.forEach(([cat, val], i) => { const slice = (val / totalExp) * Math.PI * 2, color = CHART_COLORS[i % CHART_COLORS.length]; ctx.beginPath(); ctx.arc(cx, cy, r, start, start + slice); ctx.strokeStyle = color; ctx.lineWidth = 18; ctx.stroke(); start += slice; legendHtml += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span class="num">${Math.round((val / totalExp) * 100)}%</span></div>`; }); document.getElementById('donutLegend').innerHTML = legendHtml; }
+    function drawDonut(catSpend, totalExp) { const canvas = document.getElementById('donutCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, 120, 120); const entries = Object.entries(catSpend).sort((a, b) => b[1] - a[1]).slice(0, 5); if (!entries.length || totalExp <= 0) { document.getElementById('donutLegend').innerHTML = '<span style="color:var(--muted);">لا توجد مصاريف</span>'; return; } let start = -Math.PI / 2, html = ''; entries.forEach(([cat, val], i) => { const slice = (val / totalExp) * Math.PI * 2, color = CHART_COLORS[i % CHART_COLORS.length]; ctx.beginPath(); ctx.arc(60, 60, 46, start, start + slice); ctx.strokeStyle = color; ctx.lineWidth = 18; ctx.stroke(); start += slice; html += `<div class="legend-row"><span><span class="legend-dot" style="background:${color}"></span>${cat}</span><span>${Math.round((val / totalExp) * 100)}%</span></div>`; }); document.getElementById('donutLegend').innerHTML = html; }
 
     function renderSixMonthBars() {
       const now = new Date(), months = [];
-      for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; const label = d.toLocaleDateString('ar-EG', { month: 'short' }); const sum = db.transactions.filter(t => t.type === 'expense' && t.date.startsWith(ym)).reduce((s, t) => s + t.amount, 0); months.push({ ym, label, sum }); }
+      for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; months.push({ label: d.toLocaleDateString('ar-EG', { month: 'short' }), sum: db.transactions.filter(t => t.type === 'expense' && t.date.startsWith(ym)).reduce((s, t) => s + t.amount, 0) }); }
       const maxVal = Math.max(1, ...months.map(m => m.sum));
       document.getElementById('sixMonthBars').innerHTML = months.map(m => `<div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:${Math.max(5, Math.round((m.sum / maxVal) * 100))}%"></div></div><div class="bar-label">${m.label}</div></div>`).join('');
     }
 
     function renderRecentHorizontal() {
       const recent = db.transactions.slice(0, 6);
-      document.getElementById('recentHorizontalTx').innerHTML = recent.length ? recent.map(t => `<div class="h-tx-card" onclick="openEditTx(${t.id})"><div class="h-tx-top"><span>${getCatSVG(t.category)}</span><span class="h-tx-date">${t.date.slice(5)}</span></div><div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.category}</div><div style="font-weight:800;font-size:15px;margin-top:4px;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}"><span class="num">${fmt(t.amount)}</span></div></div>`).join('') : '<div class="card" style="width:100%;text-align:center;color:var(--muted);">لا توجد معاملات حديثة بعد</div>';
+      document.getElementById('recentHorizontalTx').innerHTML = recent.map(t => `<div class="h-tx-card" onclick="openEditTx(${t.id})"><div class="h-tx-top">${SVG_ICONS.file}<span class="h-tx-date">${t.date.slice(5)}</span></div><div style="font-weight:800;font-size:13px;">${t.category}</div><div style="font-weight:800;color:${t.type === 'income' ? '#16a34a' : '#dc2626'}">${fmt(t.amount)}</div></div>`).join('');
     }
 
     function render() {
       document.getElementById('verBadge').textContent = APP_VERSION;
-      document.getElementById('updateBannerText').textContent = `يتوفر تحديث جديد للتطبيق (${APP_VERSION})`;
-
+      document.getElementById('updateBannerText').textContent = `يتوفر تحديث جديد (${APP_VERSION})`;
       const hr = new Date().getHours();
       document.getElementById('greetingSub').textContent = hr < 12 ? 'صباح الخير،' : (hr < 18 ? 'مساء الخير،' : 'مساء النور،');
       document.getElementById('greetingName').textContent = db.profileName || 'eslam';
       document.querySelector('.avatar-circle').textContent = (db.profileName || 'E').trim().charAt(0).toUpperCase();
-
-      document.getElementById('currencyPill').textContent = `${db.currency || 'ج.م'} ▾`;
-      document.getElementById('monthExpenseCur').textContent = db.currency || 'ج.م';
+      document.getElementById('currencyPill').textContent = `${db.currency} ▾`;
+      document.getElementById('monthExpenseCur').textContent = db.currency;
       document.getElementById('backupBadge').textContent = db.lastBackup ? `نسخة ${db.lastBackup}` : 'محلي';
       const curYM = new Date().toISOString().slice(0, 7);
-      document.getElementById('periodText').textContent = db.filterMonthOnly ? `الشهر الحالي (${curYM})` : 'جميع الفترات';
+      document.getElementById('periodText').textContent = db.filterMonthOnly ? `الشهر (${curYM})` : 'جميع الفترات';
       document.getElementById('filterBtn').textContent = db.filterMonthOnly ? 'تصفية: الشهر' : 'تصفية: الكل';
       const filtered = db.filterMonthOnly ? db.transactions.filter(t => t.date.startsWith(curYM)) : db.transactions;
-
-      const monthExp = db.transactions.filter(t => t.type === 'expense' && t.date.startsWith(curYM)).reduce((s, t) => s + t.amount, 0);
-      document.getElementById('monthExpense').textContent = fmt(monthExp);
-
+      document.getElementById('monthExpense').textContent = fmt(db.transactions.filter(t => t.type === 'expense' && t.date.startsWith(curYM)).reduce((s, t) => s + t.amount, 0));
       let inc = 0, exp = 0, commitExp = 0; const catSpend = {};
-      filtered.forEach(t => {
-        if (t.type === 'income') inc += t.amount;
-        if (t.type === 'expense') {
-          exp += t.amount;
-          catSpend[t.category] = (catSpend[t.category] || 0) + t.amount;
-          if (isCommitExpense(t)) commitExp += t.amount;
-        }
-      });
-      const dailyExp = Math.max(0, exp - commitExp);
-      const debtOwedRem = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0), debtDueRem = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0);
-      const debtOwedPaid = db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + c.paid, 0), debtDuePaid = db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0);
-
+      filtered.forEach(t => { if (t.type === 'income') inc += t.amount; if (t.type === 'expense') { exp += t.amount; catSpend[t.category] = (catSpend[t.category] || 0) + t.amount; if (isCommitExpense(t)) commitExp += t.amount; } });
       const totalWallets = db.wallets.reduce((s, w) => s + Number(w.balance || 0), 0);
-      document.getElementById('totalIncome').textContent = fmt(inc);
-      document.getElementById('totalExpense').textContent = fmt(exp);
-      document.getElementById('dailyExpense').textContent = fmt(dailyExp);
-      document.getElementById('commitExpense').textContent = fmt(commitExp);
-      document.getElementById('openingBalance').textContent = fmt(db.openingBalance);
-      document.getElementById('closingBalance').textContent = fmt(totalWallets);
-      const dirEl = document.getElementById('closingDir'), isUp = totalWallets >= db.openingBalance;
-      dirEl.textContent = isUp ? '▲' : '▼'; dirEl.className = 'metric-dir ' + (isUp ? 'up' : 'down');
-      document.getElementById('debtReceived').textContent = fmt(debtOwedPaid); document.getElementById('debtPaid').textContent = fmt(debtDuePaid);
-      document.getElementById('netOwedToMe').textContent = fmt(debtDueRem); document.getElementById('netIOwe').textContent = fmt(debtOwedRem);
-
-      renderDesktopGrid();
-      renderSixMonthBars(); renderRecentHorizontal(); drawDonut(catSpend, exp); renderCommitments(); renderTransactions();
-
-      document.getElementById('templatesEmpty').style.display = db.templates.length ? 'none' : 'block';
-      document.getElementById('templatesList').innerHTML = db.templates.map(tpl => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${tpl.title}</div><div style="font-size:12px;color:var(--muted);"><span class="num">${fmt(tpl.amount)}</span> ${db.currency}</div></div><button class="action-btn" style="width:auto;padding:8px 14px;margin:0;" onclick="useTemplate(${tpl.id})">إضافة</button></div>`).join('');
-
-      document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => { const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0), rawPct = limit > 0 ? Math.round((spent / limit) * 100) : 0, barW = Math.min(100, rawPct), cls = rawPct >= 100 ? 'over' : (rawPct >= 80 ? 'warn' : ''); return `<div class="budget-card"><div class="budget-head"><div>${name}<span class="budget-pct ${cls} num">${rawPct}%</span></div><button class="edit-btn" onclick="openEditBudget('${name}')">تعديل</button></div><div class="budget-track"><div class="budget-fill ${cls}" style="width:${barW}%"></div></div><div class="budget-nums"><span>المصروف: <span class="num">${fmt(spent)}</span></span><span>الحد: <span class="num">${fmt(limit)}</span></span></div></div>`; }).join('');
-
+      document.getElementById('totalIncome').textContent = fmt(inc); document.getElementById('totalExpense').textContent = fmt(exp);
+      document.getElementById('dailyExpense').textContent = fmt(Math.max(0, exp - commitExp)); document.getElementById('commitExpense').textContent = fmt(commitExp);
+      document.getElementById('openingBalance').textContent = fmt(db.openingBalance); document.getElementById('closingBalance').textContent = fmt(totalWallets);
+      document.getElementById('debtReceived').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + c.paid, 0));
+      document.getElementById('debtPaid').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + c.paid, 0));
+      document.getElementById('netOwedToMe').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_due').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0));
+      document.getElementById('netIOwe').textContent = fmt(db.commitments.filter(c => c.kind === 'debt_owed').reduce((s, c) => s + Math.max(0, c.total - c.paid), 0));
+      renderDesktopGrid(); renderSixMonthBars(); renderRecentHorizontal(); drawDonut(catSpend, exp); renderCommitments(); renderTransactions();
+      document.getElementById('templatesList').innerHTML = db.templates.map(tpl => `<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${tpl.title}</strong><div style="font-size:12px;color:var(--muted);">${fmt(tpl.amount)}</div></div><button class="action-btn" style="width:auto;padding:8px 14px;margin:0;" onclick="useTemplate(${tpl.id})">إضافة</button></div>`).join('');
+      document.getElementById('budgetsList').innerHTML = Object.entries(db.budgets).map(([name, limit]) => { const spent = name === 'جميع الأقسام' ? exp : (catSpend[name] || 0), pct = limit > 0 ? Math.round((spent / limit) * 100) : 0; return `<div class="budget-card"><div class="budget-head"><div>${name}<span class="budget-pct">${pct}%</span></div><button class="edit-btn" onclick="openEditBudget('${name}')">تعديل</button></div><div class="budget-track"><div class="budget-fill" style="width:${Math.min(100, pct)}%"></div></div><div class="budget-nums"><span>${fmt(spent)}</span><span>${fmt(limit)}</span></div></div>`; }).join('');
       document.getElementById('walletsTotal').textContent = `${db.currency} ${fmt(totalWallets)}`;
-      document.getElementById('walletsList').innerHTML = db.wallets.map(w => `<div class="wallet-card ${w.color || 'slate'}"><div class="wallet-top"><strong style="font-size:18px;">${w.name}</strong><div class="wallet-ico">${getWalletSVG(w.id)}</div></div><div class="wallet-bal"><span class="num">${w.hidden ? '••••' : fmt(w.balance)}</span></div><div style="font-size:12px;opacity:0.9;">الرصيد المتاح</div><div class="wallet-actions"><button onclick="toggleWalletHide('${w.id}')">${w.hidden ? 'إظهار' : 'إخفاء'}</button></div></div>`).join('');
+      document.getElementById('walletsList').innerHTML = db.wallets.map(w => `<div class="wallet-card ${w.color || 'slate'}"><div class="wallet-top"><strong>${w.name}</strong><div class="wallet-ico">${SVG_ICONS.wallet}</div></div><div class="wallet-bal">${w.hidden ? '••••' : fmt(w.balance)}</div><div class="wallet-actions"><button onclick="toggleWalletHide('${w.id}')">${w.hidden ? 'إظهار' : 'إخفاء'}</button></div></div>`).join('');
     }
 
     function applyUpdate() { if (waitingSW) waitingSW.postMessage({ type: 'SKIP_WAITING' }); window.location.reload(); }
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').then(reg => { reg.addEventListener('updatefound', () => { const newSW = reg.installing; newSW.addEventListener('statechange', () => { if (newSW.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = newSW; document.getElementById('updateBanner').classList.add('show'); } }); }); }).catch(() => {}); }
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').then(reg => { reg.addEventListener('updatefound', () => { const s = reg.installing; s.addEventListener('statechange', () => { if (s.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = s; document.getElementById('updateBanner').classList.add('show'); } }); }); }).catch(() => {}); }
     hydrateIcons(); applyTheme(); render();
   </script>
 </body>
