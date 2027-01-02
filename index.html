@@ -51,8 +51,8 @@
     .view.active { display: block; animation: viewEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt, .launcher-tile { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease; }
-    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active, .launcher-tile:active { transform: scale(0.96); }
+    .action-btn, .fab, .chip-btn, .edit-btn, .nav-item, .more-item, .calc-btn, .seg-btn, .pick-btn, .range-btn, .fab-card-opt, .desk-tile { transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.2s ease, border-color 0.2s ease; }
+    .action-btn:active, .chip-btn:active, .edit-btn:active, .calc-btn:active, .seg-btn:active, .pick-btn:active, .range-btn:active, .fab-card-opt:active, .desk-tile:active { transform: scale(0.96); }
     .fab:active { transform: translateY(-15px) scale(0.93) rotate(15deg); }
 
     .update-banner { display: none; background: #1e293b; color: #fff; padding: 10px 14px; font-size: 13px; font-weight: 700; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 60; }
@@ -78,12 +78,20 @@
     .sub-tab.active { color: #fff; border-bottom-color: #fff; }
     .page-title { padding: 12px 16px; font-size: 18px; font-weight: 800; }
 
-    /* Launcher Grid (Phone icon tiles) */
-    .launcher-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
-    .launcher-tile { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer; box-shadow: var(--shadow); color: var(--text); }
-    .launcher-ico { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--income-bg); color: var(--green-dark); }
-    body.dark .launcher-ico { color: #4ade80; }
-    .launcher-label { font-size: 11.5px; font-weight: 800; text-align: center; line-height: 1.25; }
+    /* Desktop-style Grid */
+    .desk-bar { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 8px; }
+    .desk-bar-title { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .desk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .desk-tile { position: relative; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 5px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; box-shadow: var(--shadow); color: var(--text); min-height: 92px; }
+    .desk-tile.editing { border-style: dashed; border-color: var(--green); }
+    .desk-ico { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--income-bg); color: var(--green-dark); }
+    body.dark .desk-ico { color: #4ade80; }
+    .desk-label { font-size: 11px; font-weight: 800; text-align: center; line-height: 1.25; }
+    .desk-badge { position: absolute; top: 5px; left: 5px; background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; direction: ltr; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .desk-badge.ok { background: var(--green); }
+    .desk-move-row { display: none; gap: 4px; margin-top: 2px; }
+    .desk-tile.editing .desk-move-row { display: flex; }
+    .desk-move-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
     #view-more .more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     #view-more .more-item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 96px; font-weight: 800; cursor: pointer; color: var(--text); box-shadow: var(--shadow); }
@@ -374,40 +382,11 @@
       <div class="avatar-circle" onclick="openEditProfileName()">E</div>
     </div>
 
-    <div class="launcher-grid" id="homeLauncherGrid">
-      <button type="button" class="launcher-tile" onclick="switchSubTab('tx')">
-        <span class="launcher-ico" id="tileIcoTx"></span>
-        <span class="launcher-label">المعاملات</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="switchSubTab('commitments')">
-        <span class="launcher-ico" id="tileIcoCommit" style="background:#fef3c7;color:#b45309;"></span>
-        <span class="launcher-label">الالتزامات</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="switchTab('budget')">
-        <span class="launcher-ico" id="tileIcoBudget"></span>
-        <span class="launcher-label">الميزانية</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="switchSubTab('templates')">
-        <span class="launcher-ico" id="tileIcoTpl" style="background:rgba(2,132,199,0.14);color:#0284c7;"></span>
-        <span class="launcher-label">النماذج</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="switchTab('wallets')">
-        <span class="launcher-ico" id="tileIcoWallets" style="background:rgba(124,58,237,0.14);color:#7c3aed;"></span>
-        <span class="launcher-label">المحافظ</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="openAddCategoryDialog()">
-        <span class="launcher-ico" id="tileIcoCats"></span>
-        <span class="launcher-label">الأقسام</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="exportBackup()">
-        <span class="launcher-ico" id="tileIcoBackup" style="background:rgba(2,132,199,0.14);color:#0284c7;"></span>
-        <span class="launcher-label">نسخة JSON</span>
-      </button>
-      <button type="button" class="launcher-tile" onclick="toggleTheme()">
-        <span class="launcher-ico" id="tileIcoTheme" style="background:var(--expense-bg);color:#dc2626;"></span>
-        <span class="launcher-label">الوضع الليلي</span>
-      </button>
+    <div class="desk-bar">
+      <span class="desk-bar-title">اختصارات سطح المكتب</span>
+      <button type="button" class="edit-btn" id="deskEditBtn" onclick="toggleDeskEdit()">ترتيب الأيقونات</button>
     </div>
+    <div class="desk-grid" id="desktopGrid"></div>
 
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -532,7 +511,7 @@
       <button class="stepper-btn" onclick="stepTxCursor(-1)" aria-label="السابق">‹</button>
       <div class="stepper-label" id="txCursorLabel">
         <svg class="svg-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span id="txCursorText">ديسمبر 2026</span>
+        <span id="txCursorText">يناير 2027</span>
       </div>
       <button class="stepper-btn" onclick="stepTxCursor(1)" aria-label="التالي">›</button>
     </div>
@@ -803,6 +782,8 @@
   <script>
     const APP_VERSION = 'v__VER__';
     const KEY = 'money_master_v18';
+    const DESK_ORDER_KEY = 'money_desktop_order_v1';
+
     const SVG_ICONS = {
       food: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>',
       transport: '<svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="7.5" cy="15.5" r="1.5"/><circle cx="16.5" cy="15.5" r="1.5"/></svg>',
@@ -823,20 +804,61 @@
     const COMMIT_LABELS = { installment: 'قسط', "gam'eya": 'جمعية', debt_owed: 'فلوس عليا', debt_due: 'فلوس ليا' };
     const COMMIT_CATS = ['اقساط شهرية', 'الجمعيات', 'فلوس عليا', 'فلوس ليا', 'التزام'];
 
+    const DESK_TILES = {
+      tx: { label: 'المعاملات', icon: 'transfer', style: '', action: () => switchSubTab('tx') },
+      commitments: { label: 'الالتزامات', icon: 'group', style: 'background:#fef3c7;color:#b45309;', action: () => switchSubTab('commitments') },
+      budget: { label: 'الميزانية', icon: 'bill', style: '', action: () => switchTab('budget') },
+      templates: { label: 'النماذج', icon: 'zap', style: 'background:rgba(2,132,199,0.14);color:#0284c7;', action: () => switchSubTab('templates') },
+      wallets: { label: 'المحافظ', icon: 'wallet', style: 'background:rgba(124,58,237,0.14);color:#7c3aed;', action: () => switchTab('wallets') },
+      cats: { label: 'الأقسام', icon: 'box', style: '', action: () => openAddCategoryDialog() },
+      backup: { label: 'نسخة JSON', icon: 'salary', style: 'background:rgba(2,132,199,0.14);color:#0284c7;', action: () => exportBackup() },
+      theme: { label: 'الوضع الليلي', icon: 'moon', style: 'background:var(--expense-bg);color:#dc2626;', action: () => toggleTheme() }
+    };
+    const DEFAULT_DESK_ORDER = ['tx', 'commitments', 'budget', 'templates', 'wallets', 'cats', 'backup', 'theme'];
+    let deskOrder = JSON.parse(localStorage.getItem(DESK_ORDER_KEY) || 'null');
+    if (!Array.isArray(deskOrder) || deskOrder.length !== DEFAULT_DESK_ORDER.length) deskOrder = [...DEFAULT_DESK_ORDER];
+    let deskEditing = false;
+
+    function toggleDeskEdit() {
+      deskEditing = !deskEditing;
+      document.getElementById('deskEditBtn').textContent = deskEditing ? 'تم الحفظ' : 'ترتيب الأيقونات';
+      renderDesktopGrid();
+    }
+
+    function moveDeskTile(idx, dir, ev) {
+      ev.stopPropagation();
+      const target = idx + dir;
+      if (target < 0 || target >= deskOrder.length) return;
+      [deskOrder[idx], deskOrder[target]] = [deskOrder[target], deskOrder[idx]];
+      localStorage.setItem(DESK_ORDER_KEY, JSON.stringify(deskOrder));
+      renderDesktopGrid();
+    }
+
+    function renderDesktopGrid() {
+      const openCommits = db.commitments.filter(c => (c.total - c.paid) > 0).length;
+      const backupShort = db.lastBackup ? db.lastBackup.split(' ')[0] : '';
+      document.getElementById('desktopGrid').innerHTML = deskOrder.map((key, idx) => {
+        const t = DESK_TILES[key]; if (!t) return '';
+        let badge = '';
+        if (key === 'commitments' && openCommits > 0) badge = `<span class="desk-badge">${openCommits}</span>`;
+        if (key === 'backup' && backupShort) badge = `<span class="desk-badge ok">${backupShort}</span>`;
+        return `<div class="desk-tile ${deskEditing ? 'editing' : ''}" onclick="if(!deskEditing) DESK_TILES['${key}'].action()">
+          ${badge}
+          <span class="desk-ico" style="${t.style}">${SVG_ICONS[t.icon]}</span>
+          <span class="desk-label">${t.label}</span>
+          <div class="desk-move-row">
+            <button type="button" class="desk-move-btn" onclick="moveDeskTile(${idx},-1,event)" aria-label="يمين">›</button>
+            <button type="button" class="desk-move-btn" onclick="moveDeskTile(${idx},1,event)" aria-label="يسار">‹</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function hydrateIcons() {
       document.getElementById('fabIcoTx').innerHTML = SVG_ICONS.wallet;
       document.getElementById('fabIcoInstallment').innerHTML = SVG_ICONS.group;
       document.getElementById('fabIcoDebtOwed').innerHTML = SVG_ICONS.bill;
       document.getElementById('fabIcoDebtDue').innerHTML = SVG_ICONS.salary;
-
-      document.getElementById('tileIcoTx').innerHTML = SVG_ICONS.transfer;
-      document.getElementById('tileIcoCommit').innerHTML = SVG_ICONS.group;
-      document.getElementById('tileIcoBudget').innerHTML = SVG_ICONS.bill;
-      document.getElementById('tileIcoTpl').innerHTML = SVG_ICONS.zap;
-      document.getElementById('tileIcoWallets').innerHTML = SVG_ICONS.wallet;
-      document.getElementById('tileIcoCats').innerHTML = SVG_ICONS.box;
-      document.getElementById('tileIcoBackup').innerHTML = SVG_ICONS.salary;
-      document.getElementById('tileIcoTheme').innerHTML = SVG_ICONS.moon;
     }
 
     function getCatSVG(cat) {
@@ -1261,6 +1283,7 @@
       document.getElementById('debtReceived').textContent = fmt(debtOwedPaid); document.getElementById('debtPaid').textContent = fmt(debtDuePaid);
       document.getElementById('netOwedToMe').textContent = fmt(debtDueRem); document.getElementById('netIOwe').textContent = fmt(debtOwedRem);
 
+      renderDesktopGrid();
       renderSixMonthBars(); renderRecentHorizontal(); drawDonut(catSpend, exp); renderCommitments(); renderTransactions();
 
       document.getElementById('templatesEmpty').style.display = db.templates.length ? 'none' : 'block';
